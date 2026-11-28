@@ -1,0 +1,44 @@
+
+DROP TABLE IF EXISTS picture_tags, pictures, tags, users CASCADE;
+
+-- 1. users
+CREATE TABLE IF NOT EXISTS users (
+    id            BIGSERIAL    PRIMARY KEY,
+    username      VARCHAR(50)  NOT NULL UNIQUE,
+    full_name     VARCHAR(100) NOT NULL,             
+    password_hash VARCHAR(255) NOT NULL,             
+    role          VARCHAR(20)  NOT NULL DEFAULT 'USER' CHECK (role IN ('ADMIN', 'USER')),
+    created_at    TIMESTAMP    NOT NULL DEFAULT NOW()
+);
+
+-- 2. tags
+CREATE TABLE IF NOT EXISTS tags (
+    id   BIGSERIAL   PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE
+);
+
+-- UNIQUE untuk membedakan huruf besar/kecil ("Sunset" != "sunset").
+CREATE UNIQUE INDEX IF NOT EXISTS ux_tags_name_lower ON tags (LOWER(name));
+
+-- 3. pictures
+CREATE TABLE IF NOT EXISTS pictures (
+    id          BIGSERIAL    PRIMARY KEY,
+    user_id     BIGINT       NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+    image_path  VARCHAR(255) NOT NULL UNIQUE,               
+    description VARCHAR(120) NOT NULL,               
+    created_at  TIMESTAMP    NOT NULL DEFAULT NOW(),
+    updated_at  TIMESTAMP    NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS ix_pictures_user_id    ON pictures (user_id);        -- gambar milik user X
+CREATE INDEX IF NOT EXISTS ix_pictures_created_at ON pictures (created_at DESC); -- gallery terbaru dulu
+
+
+-- 4. picture_tags  (tabel penghubung)
+CREATE TABLE IF NOT EXISTS picture_tags (
+    picture_id BIGINT NOT NULL REFERENCES pictures (id) ON DELETE CASCADE,
+    tag_id     BIGINT NOT NULL REFERENCES tags (id)     ON DELETE CASCADE,
+    PRIMARY KEY (picture_id, tag_id)
+);
+
+CREATE INDEX IF NOT EXISTS ix_picture_tags_tag_id ON picture_tags (tag_id);
