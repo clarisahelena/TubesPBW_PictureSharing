@@ -61,7 +61,7 @@ public class PictureController {
         model.addAttribute("picture", picture);
         model.addAttribute("currentUserId", currentUserId());
 
-        return "picture/detail";
+        return "pictures/detail";
     }
 
     //upload
@@ -70,7 +70,7 @@ public class PictureController {
         model.addAttribute("form", new PictureForm());
         model.addAttribute("allTags", service.getAllTags());
         model.addAttribute("editing", false);
-        return "picture-form";
+        return "pictures/form";
     }
 
     @PostMapping("/pictures")
@@ -88,7 +88,7 @@ public class PictureController {
 
         model.addAttribute("allTags", service.getAllTags());
         model.addAttribute("editing", false);
-        return "picture/form";
+        return "pictures/form";
     }
 
     //edit
@@ -114,7 +114,7 @@ public class PictureController {
         model.addAttribute("picture", picture);
         model.addAttribute("allTags", service.getAllTags());
         model.addAttribute("editing", true);
-        return "picture/form";
+        return "pictures/form";
     }
 
     @PostMapping("/pictures/{id}/edit")
@@ -141,7 +141,7 @@ public class PictureController {
         model.addAttribute("allTags", service.getAllTags());
         model.addAttribute("editing", true);
 
-        return "picture/form";
+        return "pictures/form";
     }
 
     //hapus

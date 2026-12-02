@@ -1,11 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>Fragment layout</title>
-</head>
-<body>
-    <header th:fragment="layout">
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+    />
+  </head>
+  <body>
+    <header class="site-header" th:fragment="layout(activeMenu)">
+      <nav class="navbar">
+        <div class="navbar-left">
+          <a href="#" th:href="@{/}" class="brand-logo">Picture Sharing</a>
+          <ul class="nav-links">
+            <li>
+              <a
+                href="#"
+                th:href="@{/gallery}"
+                th:classappend="${activeMenu == 'gallery'} ? 'active'"
+                >Gallery</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                th:href="@{/my-pictures}"
+                th:classappend="${activeMenu == 'my-pictures'} ? 'active'"
+                >My Pictures</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                th:href="@{/pictures/new}"
+                th:classappend="${activeMenu == 'upload'} ? 'active'"
+                >Upload</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                th:href="@{/stories}"
+                th:classappend="${activeMenu == 'stories'} ? 'active'"
+                >Curated Stories</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="navbar-right">
+          <form class="search-bar" th:action="@{/gallery}" method="get">
+            <span class="material-symbols-outlined icon">search</span>
+
+            <input
+              type="search"
+              name="q"
+              placeholder="Search visual archives, tags, curators..."
+              aria-label="Search"
+            />
+          </form>
+
+          <button type="button" class="profile-btn" aria-label="User profile">
+            <span class="material-symbols-outlined icon">person</span>
+          </button>
+        </div>
+      </nav>
     </header>
-</body>
+  </body>
 </html>
