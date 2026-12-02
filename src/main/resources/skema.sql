@@ -1,5 +1,5 @@
-
-DROP TABLE IF EXISTS picture_tags, pictures, tags, users CASCADE;
+-- command ini bakal ngapus gambar yang di upload kalau misal abis restart
+-- DROP TABLE IF EXISTS picture_tags, pictures, tags, users CASCADE;
 
 -- 1. users
 CREATE TABLE IF NOT EXISTS users (
