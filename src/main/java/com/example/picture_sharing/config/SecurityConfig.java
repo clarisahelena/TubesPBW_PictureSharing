@@ -9,14 +9,31 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 public class SecurityConfig {
-    // ini buat sementara aja, semua link bisa di akses, biar bisa di test
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
+        http
+            .authorizeHttpRequests(auth -> auth
+                // ini maksudnya bisa diakses tanpa login
+                .requestMatchers("/", "/login", "/register", "/css/**", "/js/**", "/uploads/**").permitAll()
+                // ini cuma bisa diakses admin
+                .requestMatchers("/admin/**").hasRole("ADMIN")
+                // sisanya harus login
+                .anyRequest().authenticated()
+            )
+            .formLogin(form -> form
+                .loginPage("/login")
+                .defaultSuccessUrl("/gallery", true)
+                .failureUrl("/login?error")
+                .permitAll()
+            )
+            .logout(logout -> logout
+                .logoutSuccessUrl("/login?logout")
+                .permitAll()
+            );
         return http.build();
     }
 
-    // dipake buat hash password (BCrypt, sesuai data.sql yang udah ada)
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
