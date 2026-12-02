@@ -1,5 +1,6 @@
 package com.example.picture_sharing.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 // Membungkus parameter pencarian gallery.
@@ -11,7 +12,13 @@ public class GalleryQuery {
 
     public GalleryQuery(String q, List<String> tagIds, int page, int size) {
         this.q = q;
-        this.tagIds = tagIds;
+
+        if (tagIds == null) {
+            this.tagIds = new ArrayList<>();
+        } else {
+            this.tagIds = tagIds;
+        }
+        
         this.page = page;
         this.size = size;
     }
