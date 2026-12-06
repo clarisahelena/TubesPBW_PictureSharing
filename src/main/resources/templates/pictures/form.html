@@ -43,6 +43,58 @@
   <body>
     <main>
       <header th:replace="~{fragments/layout :: layout('upload')}"></header>
+      <section
+        class="upload-page"
+        th:unless="${editing}"
+        aria-labelledby="upload-title"
+      >
+        <h1 id="upload-title">Upload Foto</h1>
+
+        <div class="upload-layout">
+          <div class="upload-photo">
+            <input id="photo-file" name="file" type="file" accept="image/*" />
+            <label for="photo-file">
+              <span
+                class="material-symbols-outlined upload-icon"
+                aria-hidden="true"
+                >add_photo_alternate</span
+              >
+              Pilih foto
+            </label>
+          </div>
+
+          <div class="upload-details">
+            <label for="photo-title">Photo / Visual Series Title</label>
+            <input
+              id="photo-title"
+              type="text"
+              placeholder="Evening Serenity at the North Pavilion"
+            />
+            <label for="photo-description">Description</label>
+            <textarea
+              id="photo-description"
+              rows="5"
+              placeholder="Golden light sweeps across colossal marble pillars"
+            ></textarea>
+            <label for="photo-tag">Categories and Curated Tags</label>
+            <div class="photo-tag-controls">
+              <div class="photo-tag-field">
+                <span aria-hidden="true">#</span>
+                <input
+                  id="photo-tag"
+                  type="text"
+                  maxlength="50"
+                  placeholder="senja"
+                />
+              </div>
+              <button id="photo-tag-add" type="button">Tambah tag</button>
+            </div>
+            <ul id="photo-tags" class="photo-tags" aria-label="Tag foto"></ul>
+            <p id="photo-tag-status" class="photo-tag-status" role="status"></p>
+          </div>
+        </div>
+        <script src="../../static/js/photo-tags.js" th:src="@{/js/photo-tags.js}"></script>
+      </section>
     </main>
   </body>
 </html>
