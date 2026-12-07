@@ -4,8 +4,8 @@
   padding: 12px 24px;
 }
 
-.gaellery-masonry {
-  column-count: 4;
+.gallery-masonry {
+  column-count: 5;
   column-gap: 12px;
 }
 
@@ -14,6 +14,13 @@
   margin-bottom: 12px;
   border-radius: 8px;
   overflow: hidden;
+}
+
+/* Laptop */
+@media (max-width: 1280px) {
+  .gallery-masonry {
+    column-count: 4;
+  }
 }
 
 .gallery-item img {
