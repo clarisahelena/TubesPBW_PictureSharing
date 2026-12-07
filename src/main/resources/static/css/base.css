@@ -277,3 +277,114 @@ h6 {
     max-width: none;
   }
 }
+
+/* komponen yang dipakai banyak halaman */
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.navbar-username {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.logout-form button {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.flash {
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.flash-success {
+  background: #dbe9d4;
+  color: #26471c;
+}
+
+.flash-error {
+  background: #f2d4d4;
+  color: #6b1b1b;
+}
+
+.field-error {
+  margin-top: 4px;
+  color: #8a1c1c;
+  font-size: 0.85rem;
+}
+
+.btn-primary,
+.btn-danger {
+  display: inline-block;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--burgundy);
+}
+
+.btn-primary:hover {
+  background: #461722;
+}
+
+.btn-danger {
+  background: #8a1c1c;
+}
+
+.btn-danger:hover {
+  background: #6b1414;
+}
+
+.btn-link {
+  color: var(--ink-navy);
+  font-size: 0.9rem;
+}
+
+/* pilihan tag (checkbox) dipakai di filter gallery dan form upload */
+.tag-chip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.tag-chip input[type="checkbox"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.tag-chip span {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid #cfc29d;
+  border-radius: 20px;
+  background: #f4edd9;
+  font-size: 0.85rem;
+}
+
+.tag-chip input:checked + span {
+  border-color: var(--burgundy);
+  background: var(--burgundy);
+  color: #ffffff;
+}
+
+.tag-chip input:focus-visible + span {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 2px;
+}

@@ -53,7 +53,8 @@
   gap: 8px;
 }
 
-.detail-tags span {
+.detail-tags a {
+  text-decoration: none;
   background-color: var(--burgundy);
   color: #ffffff;
   padding: 6px 12px;
@@ -65,4 +66,19 @@
   .detail-layout {
     grid-template-columns: 1fr;
   }
+}
+
+/* tombol edit / hapus (hanya pemilik gambar) */
+.detail-tags {
+  margin-bottom: 24px;
+}
+
+.detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.detail-info h1 {
+  overflow-wrap: anywhere;
 }

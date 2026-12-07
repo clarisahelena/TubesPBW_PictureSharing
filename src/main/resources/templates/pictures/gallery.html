@@ -17,117 +17,90 @@
   </head>
   <body>
     <header th:replace="~{fragments/layout :: layout('gallery')}"></header>
+
     <main class="gallery-page">
-      <section class="gallery-masonry" aria-label="Galeri foto">
-        <div class="gallery-item">
-          <a href="detail.html">
-            <img
-              src="../../../../../uploads/sample1.png"
-              th:src="@{/uploads/sample1.png}"
-              alt="sample foto"
+      <!-- pesan dari redirect (upload/edit/hapus berhasil, dll.) -->
+      <div
+        class="flash flash-success"
+        role="status"
+        th:if="${successMessage}"
+        th:text="${successMessage}"
+      ></div>
+      <div
+        class="flash flash-error"
+        role="alert"
+        th:if="${errorMessage}"
+        th:text="${errorMessage}"
+      ></div>
+
+      <!-- filter tag. kata kunci pencarian (q) dibawa lewat input hidden -->
+      <form
+        class="filter-bar"
+        method="get"
+        th:action="@{${basePath != null ? basePath : '/gallery'}}"
+        th:if="${!#lists.isEmpty(allTags)}"
+      >
+        <input
+          type="hidden"
+          name="q"
+          th:if="${!#strings.isEmpty(keyword)}"
+          th:value="${keyword}"
+        />
+        <fieldset class="filter-tags">
+          <legend>Filter tag</legend>
+          <label class="tag-chip" th:each="tag : ${allTags}">
+            <input
+              type="checkbox"
+              name="tags"
+              th:value="${tag.id}"
+              th:checked="${selectedTags != null and #lists.contains(selectedTags, tag.id)}"
             />
-          </a>
+            <span th:text="'#' + ${tag.name}">#tag</span>
+          </label>
+        </fieldset>
+        <div class="filter-actions">
+          <button type="submit" class="btn-primary">Terapkan</button>
+          <a
+            class="btn-link"
+            th:href="@{${basePath != null ? basePath : '/gallery'}}"
+            >Reset</a
+          >
         </div>
-        <div class="gallery-item">
-          <a href="detail.html">
-            <img
-              src="../../../../../uploads/sample2.png"
-              th:src="@{/uploads/sample2.png}"
+      </form>
+
+      <p
+        class="gallery-info"
+        th:if="${!#strings.isEmpty(keyword) or !#lists.isEmpty(selectedTags)}"
+      >
+        <span th:text="${totalItems}">0</span> gambar ditemukan
+      </p>
+
+      <section
+        class="gallery-masonry"
+        aria-label="Galeri foto"
+        th:if="${!#lists.isEmpty(pictures)}"
+      >
+        <div class="gallery-item" th:each="picture : ${pictures}">
+          <a th:href="@{/pictures/{id}(id=${picture.id})}" href="detail.html">
+            <img src="../../../../../uploads/sample1.png" th:src="@{'/uploads/' + ${picture.imagePath}}"
+              th:alt="${picture.description}"
               alt="sample foto"
+              loading="lazy"
             />
           </a>
-        </div>
-        <div class="gallery-item">
-          <a href="detail.html">
-            <img
-              src="../../../../../uploads/sample3.png"
-              th:src="@{/uploads/sample3.png}"
-              alt="sample foto"
-            />
-          </a>
-        </div>
-        <div class="gallery-item">
-          <a href="detail.html">
-            <img
-              src="../../../../../uploads/sample4.png"
-              th:src="@{/uploads/sample4.png}"
-              alt="sample foto"
-            />
-          </a>
-        </div>
-        <div class="gallery-item">
-          <a href="detail.html">
-            <img
-              src="../../../../../uploads/sample5.png"
-              th:src="@{/uploads/sample5.png}"
-              alt="sample foto"
-            />
-          </a>
-        </div>
-        <div class="gallery-item">
-          <a href="detail.html">
-            <img
-              src="../../../../../uploads/sample6.png"
-              th:src="@{/uploads/sample6.png}"
-              alt="sample foto"
-            />
-          </a>
-        </div>
-        <div class="gallery-item">
-          <a href="detail.html">
-            <img
-              src="../../../../../uploads/sample1.png"
-              th:src="@{/uploads/sample1.png}"
-              alt="sample foto"
-            />
-          </a>
-        </div>
-        <div class="gallery-item">
-          <a href="detail.html">
-            <img
-              src="../../../../../uploads/sample2.png"
-              th:src="@{/uploads/sample2.png}"
-              alt="sample foto"
-            />
-          </a>
-        </div>
-        <div class="gallery-item">
-          <a href="detail.html">
-            <img
-              src="../../../../../uploads/sample3.png"
-              th:src="@{/uploads/sample3.png}"
-              alt="sample foto"
-            />
-          </a>
-        </div>
-        <div class="gallery-item">
-          <a href="detail.html">
-            <img
-              src="../../../../../uploads/sample4.png"
-              th:src="@{/uploads/sample4.png}"
-              alt="sample foto"
-            />
-          </a>
-        </div>
-        <div class="gallery-item">
-          <a href="detail.html">
-            <img
-              src="../../../../../uploads/sample6.png"
-              th:src="@{/uploads/sample6.png}"
-              alt="sample foto"
-            />
-          </a>
-        </div>
-        <div class="gallery-item">
-          <a href="detail.html">
-            <img
-              src="../../../../../uploads/sample5.png"
-              th:src="@{/uploads/sample5.png}"
-              alt="sample foto"
-            />
-          </a>
+          <div class="gallery-caption">
+            <p th:text="${picture.description}">Deskripsi gambar</p>
+            <ul class="gallery-tags" th:if="${!#lists.isEmpty(picture.tags)}">
+              <li th:each="tag : ${picture.tags}" th:text="'#' + ${tag.name}">
+                #tag
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
+
+      <p class="gallery-empty" th:if="${#lists.isEmpty(pictures)}">Tidak ada gambar yang cocok.</p>
+
       <nav th:replace="~{fragments/pagination :: pagination}"></nav>
     </main>
   </body>

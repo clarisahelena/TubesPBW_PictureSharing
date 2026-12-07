@@ -4,10 +4,8 @@
     <meta charset="UTF-8" />
     <title>Fragment layout</title>
 
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
-    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"/>
+
   </head>
   <body>
     <header class="site-header" th:fragment="layout(activeMenu)">
@@ -16,22 +14,13 @@
           <a href="#" th:href="@{/}" class="brand-logo">Picture Sharing</a>
           <ul class="nav-links">
             <li>
-              <a
-                href="#"
-                th:href="@{/home}"
-                th:classappend="${activeMenu == 'home'} ? 'active'"
-                >Home</a
-              >
+              <a href="#" th:href="@{/}" th:classappend="${activeMenu == 'home'} ? 'active'">Home</a>
             </li>
-            <li>
-              <a
-                href="#"
-                th:href="@{/gallery}"
-                th:classappend="${activeMenu == 'gallery'} ? 'active'"
-                >Gallery</a
-              >
+            <li sec:authorize="isAuthenticated()">
+              <a href="#" th:href="@{/gallery}" th:classappend="${activeMenu == 'gallery'} ? 'active'">Gallery</a>
             </li>
-            <li>
+
+            <li sec:authorize="isAuthenticated()">
               <a
                 href="#"
                 th:href="@{/my-pictures}"
@@ -39,7 +28,8 @@
                 >My Pictures</a
               >
             </li>
-            <li>
+
+            <li sec:authorize="isAuthenticated()">
               <a
                 href="#"
                 th:href="@{/pictures/new}"
@@ -47,37 +37,71 @@
                 >Upload</a
               >
             </li>
-            <li>
+            <li sec:authorize="hasRole('ADMIN')">
               <a
                 href="#"
-                th:href="@{/stories}"
-                th:classappend="${activeMenu == 'stories'} ? 'active'"
-                >Curated Stories</a
+                th:href="@{/admin/users}"
+                th:classappend="${activeMenu == 'admin-users'} ? 'active'"
+                >Users</a
+              >
+            </li>
+            <li sec:authorize="hasRole('ADMIN')">
+              <a
+                href="#"
+                th:href="@{/admin/tags}"
+                th:classappend="${activeMenu == 'admin-tags'} ? 'active'"
+                >Tags</a
               >
             </li>
           </ul>
         </div>
 
         <div class="navbar-right">
-          <form class="search-bar" th:action="@{/gallery}" method="get">
+          <!-- mencari deskripsi gambar; filter tag yang sedang dipilih ikut dibawa -->
+          <form
+            class="search-bar"
+            th:action="@{${basePath != null ? basePath : '/gallery'}}"
+            method="get"
+            sec:authorize="isAuthenticated()"
+          >
             <span class="material-symbols-outlined icon">search</span>
 
             <input
               type="search"
               name="q"
-              placeholder="Search visual archives, tags, curators..."
+              placeholder="Cari deskripsi gambar..."
               aria-label="Search"
+              th:value="${keyword}"
+            />
+            <input
+              type="hidden"
+              name="tags"
+              th:each="selected : ${selectedTags}"
+              th:value="${selected}"
             />
           </form>
 
           <div class="navbar-auth" sec:authorize="isAnonymous()">
             <a class="navbar-auth-link" th:href="@{/login}">Login</a>
-            <a class="navbar-auth-link navbar-auth-register" th:href="@{/register}">Register</a>
+            <a
+              class="navbar-auth-link navbar-auth-register"
+              th:href="@{/register}"
+              >Register</a
+            >
           </div>
 
-          <button type="button" class="profile-btn" aria-label="User profile" sec:authorize="isAuthenticated()">
-            <span class="material-symbols-outlined icon">person</span>
-          </button>
+          <div class="navbar-user" sec:authorize="isAuthenticated()">
+            <span
+              class="navbar-username"
+              sec:authentication="name"
+              aria-label="User profile"
+              >user</span
+            >
+            <!-- logout harus POST (Spring Security 6); th:action menambah token CSRF -->
+            <form th:action="@{/logout}" method="post" class="logout-form">
+              <button type="submit" class="navbar-auth-link">Logout</button>
+            </form>
+          </div>
         </div>
       </nav>
     </header>
