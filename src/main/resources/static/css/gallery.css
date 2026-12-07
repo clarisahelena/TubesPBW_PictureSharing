@@ -29,6 +29,19 @@
   height: auto;
 }
 
+.gallery-item a {
+  display: block;
+  cursor: pointer;
+}
+
+.gallery-item img {
+  transition: filter 0.2s;
+}
+
+.gallery-item:hover img {
+  filter: brightness(0.85);
+}
+
 /* Tablet */
 @media (max-width: 1024px) {
   .gallery-masonry {
