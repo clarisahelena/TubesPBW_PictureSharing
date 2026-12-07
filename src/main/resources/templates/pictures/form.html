@@ -18,6 +18,11 @@
       th:href="@{/css/form.css}"
     />
     <script
+      src="../../static/js/photo-tags.js"
+      th:src="@{/js/photo-tags.js}"
+      defer
+    ></script>
+    <script
       src="../../static/js/upload-preview.js"
       th:src="@{/js/upload-preview.js}"
       defer
@@ -88,7 +93,22 @@
             </div>
 
             <div class="upload-details">
-              <label for="photo-description">Deskripsi</label>
+              <label for="photo-title">Photo/Visual Title</label>
+              <input
+                id="photo-title"
+                type="text"
+                maxlength="100"
+                required
+                placeholder="Evening Serenity at the North Pavilion"
+                th:field="*{title}"
+              />
+              <p
+                class="field-error"
+                th:if="${#fields.hasErrors('title')}"
+                th:errors="*{title}"
+              ></p>
+
+              <label for="photo-description">Description</label>
               <textarea
                 id="photo-description"
                 rows="5"
@@ -104,25 +124,34 @@
                 th:errors="*{description}"
               ></p>
 
-              <fieldset class="tag-picker">
-                <legend>Tag (pilih minimal satu)</legend>
-                <div class="tag-picker-list">
-                  <label class="tag-chip" th:each="tag : ${allTags}">
-                    <input
-                      type="checkbox"
-                      name="tagIds"
-                      th:value="${tag.id}"
-                      th:checked="${form.tagIds != null and #lists.contains(form.tagIds, tag.id)}"
-                    />
-                    <span th:text="'#' + ${tag.name}">#senja</span>
-                  </label>
+              <label for="photo-tag">Categories and Curated Tags</label>
+              <div class="photo-tag-controls">
+                <div class="photo-tag-field">
+                  <span aria-hidden="true">#</span>
+                  <input
+                    id="photo-tag"
+                    type="text"
+                    maxlength="50"
+                    placeholder="senja"
+                    autocomplete="off"
+                  />
                 </div>
-                <p
-                  class="field-error"
-                  th:if="${#fields.hasErrors('tagIds')}"
-                  th:errors="*{tagIds}"
-                ></p>
-              </fieldset>
+                <button id="photo-tag-add" type="button">Tambah tag</button>
+              </div>
+
+              <ul id="photo-tags" class="photo-tags" aria-label="Tag foto">
+                <li th:each="name : ${form.tagNames}">
+                  <span th:text="'#' + ${name}">#tag</span>
+                  <input type="hidden" name="tagNames" th:value="${name}" />
+                  <button type="button" th:aria-label="'Hapus tag ' + ${name}">x</button>
+                </li>
+              </ul>
+              <p id="photo-tag-status" class="photo-tag-status" role="status"></p>
+              <p
+                class="field-error"
+                th:if="${#fields.hasErrors('tagNames')}"
+                th:errors="*{tagNames}"
+              ></p>
             </div>
 
             <button id="photo-add" type="submit">

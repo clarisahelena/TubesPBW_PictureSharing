@@ -41,13 +41,13 @@
           <img
             src="../../../../../uploads/sample1.png"
             th:src="@{'/uploads/' + ${picture.imagePath}}"
-            th:alt="${picture.description}"
+            th:alt="${picture.title}"
             alt="Foto"
           />
         </div>
         <div class="detail-info">
-          <!-- database tidak punya kolom judul, jadi deskripsi dipakai sebagai judul -->
-          <h1 th:text="${picture.description}">Deskripsi gambar</h1>
+          <h1 th:text="${picture.title}">Judul foto</h1>
+          <p class="detail-description" th:text="${picture.description}">Deskripsi gambar</p>
           <p class="detail-author">
             Uploaded by <span th:text="${picture.username}">anna</span> &middot;
             <span th:text="${picture.createdAt}">2026-01-01 10:00</span>

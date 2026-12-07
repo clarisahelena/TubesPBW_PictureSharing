@@ -43,6 +43,18 @@ public class TagRepository {
         return count != null && count > 0;
     }
 
+    // Mengembalikan id tag (String) atau null kalau belum ada.
+    public String findIdByNameIgnoreCase(String name) {
+        List<Map<String, Object>> rows = jdbc.queryForList(
+                "SELECT id FROM tags WHERE LOWER(name) = LOWER(?)", name);
+        return rows.isEmpty() ? null : rows.get(0).get("id").toString();
+    }
+
+    // Aman kalau dua pengguna membuat tag yang sama bersamaan (konflik diabaikan).
+    public void insertIfAbsent(String name) {
+        jdbc.update("INSERT INTO tags (name) VALUES (?) ON CONFLICT DO NOTHING", name);
+    }
+
     public void insert(String name) {
         jdbc.update("INSERT INTO tags (name) VALUES (?)", name);
     }

@@ -83,12 +83,13 @@
         <div class="gallery-item" th:each="picture : ${pictures}">
           <a th:href="@{/pictures/{id}(id=${picture.id})}" href="detail.html">
             <img src="../../../../../uploads/sample1.png" th:src="@{'/uploads/' + ${picture.imagePath}}"
-              th:alt="${picture.description}"
+              th:alt="${picture.title}"
               alt="sample foto"
               loading="lazy"
             />
           </a>
           <div class="gallery-caption">
+            <h3 class="gallery-title" th:text="${picture.title}">Judul foto</h3>
             <p th:text="${picture.description}">Deskripsi gambar</p>
             <ul class="gallery-tags" th:if="${!#lists.isEmpty(picture.tags)}">
               <li th:each="tag : ${picture.tags}" th:text="'#' + ${tag.name}">

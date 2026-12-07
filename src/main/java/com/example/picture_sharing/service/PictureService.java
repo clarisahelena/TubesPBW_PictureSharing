@@ -50,8 +50,8 @@ public class PictureService {
     public String upload(String userId, PictureForm form) {
         String filename = storage.save(form.getFile());   // simpan file dulu (menolak file tidak valid)
         try {
-            String id = repo.insert(userId, filename, form.getDescription());
-            repo.saveTags(id, form.getTagIds());
+            String id = repo.insert(userId, filename, form.getTitle().trim(), form.getDescription().trim());
+            repo.saveTags(id, tagService.resolveNames(form.getTagNames()));
             return id;
         } catch (RuntimeException e) {
             storage.delete(filename);   // database gagal -> buang file yang baru disimpan
@@ -73,8 +73,8 @@ public class PictureService {
         }
 
         try {
-            repo.update(id, imagePath, form.getDescription());
-            repo.saveTags(id, form.getTagIds());
+            repo.update(id, imagePath, form.getTitle().trim(), form.getDescription().trim());
+            repo.saveTags(id, tagService.resolveNames(form.getTagNames()));
         } catch (RuntimeException e) {
             if (replaced) {
                 storage.delete(imagePath);   // database gagal -> buang file baru
