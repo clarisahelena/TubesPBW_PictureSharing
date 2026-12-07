@@ -1,0 +1,41 @@
+.gallery-page {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 12px 24px;
+}
+
+.gaellery-masonry {
+  column-count: 4;
+  column-gap: 12px;
+}
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .gallery-masonry {
+    column-count: 3;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .gallery-masonry {
+    column-count: 2;
+  }
+
+  .gallery-page {
+    padding: 12px;
+  }
+}
