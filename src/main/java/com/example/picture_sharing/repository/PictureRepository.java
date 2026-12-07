@@ -175,11 +175,6 @@ public class PictureRepository {
         return toTags(rows);
     }
 
-    // Sementara di sini; pindahkan ke milik Sheryl (TagService) nanti.
-    public List<Tag> findAllTags() {
-        return toTags(jdbc.queryForList("SELECT id, name FROM tags ORDER BY name"));
-    }
-
     private List<Tag> toTags(List<Map<String, Object>> rows) {
         List<Tag> tags = new ArrayList<>();
         for (var row : rows) {

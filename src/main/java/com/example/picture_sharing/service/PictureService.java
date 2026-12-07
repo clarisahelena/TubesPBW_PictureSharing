@@ -13,17 +13,21 @@ import org.springframework.transaction.annotation.Transactional;
 //   - file tidak valid          -> IllegalArgumentException (pesan untuk ditampilkan di form)
 //   - gambar tidak ada/bukan milik user -> edit() dan delete() mengembalikan false
 //   - gambar tidak ditemukan    -> getDetail() mengembalikan null
+
 @Service
 @Transactional
 public class PictureService {
 
     private final PictureRepository repo;
     private final FileStorageService storage;
+    private final TagService tagService;
 
-    public PictureService(PictureRepository repo, FileStorageService storage) {
+    public PictureService(PictureRepository repo, FileStorageService storage, TagService tagService) {
         this.repo = repo;
         this.storage = storage;
+        this.tagService = tagService;
     }
+
 
     @Transactional(readOnly = true)
     public PageResult<PictureView> getGallery(GalleryQuery query) {
@@ -39,7 +43,7 @@ public class PictureService {
 
     @Transactional(readOnly = true)
     public List<Tag> getAllTags() {
-        return repo.findAllTags();
+        return tagService.findAll();
     }
 
     // Mengembalikan id gambar yang baru.
