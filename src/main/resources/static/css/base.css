@@ -155,6 +155,35 @@ h6 {
   color: #4a586a;
 }
 
+.navbar-auth {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.navbar-auth-link {
+  padding: 0.5rem 0.75rem;
+  border-radius: 20px;
+  color: var(--ink-navy);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navbar-auth-link:hover {
+  background-color: #dfd2ae;
+}
+
+.navbar-auth-register {
+  background-color: var(--burgundy);
+  color: #ffffff;
+}
+
+.navbar-auth-register:hover {
+  background-color: #461722;
+}
+
 .profile-btn {
   width: 38px;
   height: 38px;
@@ -175,6 +204,7 @@ h6 {
 
 .nav-links a:focus-visible,
 .brand-logo:focus-visible,
+.navbar-auth-link:focus-visible,
 .profile-btn:focus-visible {
   outline: 2px solid var(--burgundy);
   outline-offset: 2px;

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<html lang="id" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
   <head>
     <meta charset="UTF-8" />
     <title>Fragment layout</title>
@@ -70,7 +70,12 @@
             />
           </form>
 
-          <button type="button" class="profile-btn" aria-label="User profile">
+          <div class="navbar-auth" sec:authorize="isAnonymous()">
+            <a class="navbar-auth-link" th:href="@{/login}">Login</a>
+            <a class="navbar-auth-link navbar-auth-register" th:href="@{/register}">Register</a>
+          </div>
+
+          <button type="button" class="profile-btn" aria-label="User profile" sec:authorize="isAuthenticated()">
             <span class="material-symbols-outlined icon">person</span>
           </button>
         </div>

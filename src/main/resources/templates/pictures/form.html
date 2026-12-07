@@ -22,8 +22,8 @@
     ></script>
   </head>
   <body>
+    <header th:replace="~{fragments/layout :: layout('upload')}"></header>
     <main>
-      <header th:replace="~{fragments/layout :: layout('upload')}"></header>
       <section
         class="upload-page"
         th:unless="${editing}"
