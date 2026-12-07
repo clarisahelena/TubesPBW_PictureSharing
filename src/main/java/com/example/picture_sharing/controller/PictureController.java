@@ -131,7 +131,9 @@ public class PictureController {
                 return "redirect:/pictures/" + id;
             } catch (IllegalArgumentException e) {
                 // file tidak valid: tampilkan pesannya di dekat field file
-                result.rejectValue("file", "invalid", e.getMessage());
+                // pesan tag ke field tag, selain itu (file tidak valid) ke field file
+                String field = e.getMessage() != null && e.getMessage().contains("tag") ? "tagNames" : "file";
+                result.rejectValue(field, "invalid", e.getMessage());
             }
         }
 
@@ -153,12 +155,13 @@ public class PictureController {
 
         // isi form dengan data lama
         PictureForm form = new PictureForm();
+        form.setTitle(picture.getTitle());
         form.setDescription(picture.getDescription());
-        List<String> tagIds = new ArrayList<>();
+        List<String> tagNames = new ArrayList<>();
         for (Tag tag : picture.getTags()) {
-            tagIds.add(tag.getId());
+            tagNames.add(tag.getName());
         }
-        form.setTagIds(tagIds);
+        form.setTagNames(tagNames);
 
         model.addAttribute("form", form);
         model.addAttribute("picture", picture);
@@ -187,7 +190,9 @@ public class PictureController {
                 redirect.addFlashAttribute("errorMessage", "Gambar tidak ditemukan");
                 return "redirect:/gallery";
             } catch (IllegalArgumentException e) {
-                result.rejectValue("file", "invalid", e.getMessage());
+                // pesan tag ke field tag, selain itu (file tidak valid) ke field file
+                String field = e.getMessage() != null && e.getMessage().contains("tag") ? "tagNames" : "file";
+                result.rejectValue(field, "invalid", e.getMessage());
             }
         }
 

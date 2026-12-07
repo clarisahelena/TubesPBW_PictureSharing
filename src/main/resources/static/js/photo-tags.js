@@ -1,49 +1,101 @@
-const tagInput = document.getElementById("photo-tag");
-const addButton = document.getElementById("photo-tag-add");
-const tagList = document.getElementById("photo-tags");
-const status = document.getElementById("photo-tag-status");
-const tags = new Set();
+// Input tag bebas: pengguna mengetik tag sendiri, tiap tag jadi chip + hidden input "tagNames".
+(function () {
+  const MAX_TAGS = 10;
 
-function addTag() {
-  const name = tagInput.value.trim().replace(/^#+/, "").trim();
-  const key = name.toLowerCase();
-  tagInput.focus();
+  const tagInput = document.getElementById("photo-tag");
+  const addButton = document.getElementById("photo-tag-add");
+  const tagList = document.getElementById("photo-tags");
+  const statusBox = document.getElementById("photo-tag-status");
+  const form = document.getElementById("picture-form");
 
-  if (!name) {
-    status.textContent = "Masukkan nama tag.";
-    return;
-  }
-  if (tags.has(key)) {
-    status.textContent = "Tag ini sudah ditambahkan.";
+  if (!tagInput || !addButton || !tagList) {
     return;
   }
 
-  const item = document.createElement("li");
-  const label = document.createElement("span");
-  label.textContent = "#" + name;
+  const tags = new Set(); // nama tag huruf kecil, untuk cek duplikat
 
-  const remove = document.createElement("button");
-  remove.type = "button";
-  remove.textContent = "x";
-  remove.setAttribute("aria-label", "Hapus tag " + name);
-  remove.addEventListener("click", () => {
-    tags.delete(key);
-    tagInput.focus();
-    item.remove();
-    status.textContent = "";
+  function normalize(raw) {
+    return raw.trim().replace(/^#+/, "").trim().toLowerCase();
+  }
+
+  // Tag yang sudah dirender server (mode edit / form dikembalikan karena error).
+  tagList.querySelectorAll("li").forEach((item) => {
+    const hidden = item.querySelector('input[name="tagNames"]');
+    if (hidden) {
+      tags.add(normalize(hidden.value));
+    }
   });
 
-  tags.add(key);
-  item.append(label, remove);
-  tagList.append(item);
-  tagInput.value = "";
-  status.textContent = "";
-}
+  function addTag() {
+    const name = normalize(tagInput.value);
+    tagInput.focus();
 
-addButton.addEventListener("click", addTag);
-tagInput.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && !event.isComposing) {
-    event.preventDefault();
-    addTag();
+    if (!name) {
+      statusBox.textContent = "Masukkan nama tag.";
+      return false;
+    }
+    if (tags.has(name)) {
+      statusBox.textContent = "Tag ini sudah ditambahkan.";
+      return false;
+    }
+    if (tags.size >= MAX_TAGS) {
+      statusBox.textContent = "Maksimal " + MAX_TAGS + " tag.";
+      return false;
+    }
+
+    const item = document.createElement("li");
+
+    const label = document.createElement("span");
+    label.textContent = "#" + name;
+
+    const hidden = document.createElement("input");
+    hidden.type = "hidden";
+    hidden.name = "tagNames";
+    hidden.value = name;
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "x";
+    remove.setAttribute("aria-label", "Hapus tag " + name);
+
+    item.append(label, hidden, remove);
+    tagList.append(item);
+    tags.add(name);
+    tagInput.value = "";
+    statusBox.textContent = "";
+    return true;
   }
-});
+
+  // Hapus tag (event delegation supaya tag dari server juga bisa dihapus).
+  tagList.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) {
+      return;
+    }
+    const item = button.closest("li");
+    const hidden = item.querySelector('input[name="tagNames"]');
+    if (hidden) {
+      tags.delete(normalize(hidden.value));
+    }
+    item.remove();
+    tagInput.focus();
+    statusBox.textContent = "";
+  });
+
+  addButton.addEventListener("click", addTag);
+  tagInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.isComposing) {
+      event.preventDefault(); // jangan submit form, cukup tambah tag
+      addTag();
+    }
+  });
+
+  // Kalau pengguna sudah mengetik tag tapi lupa klik "Tambah tag", tambahkan saat submit.
+  if (form) {
+    form.addEventListener("submit", () => {
+      if (tagInput.value.trim() !== "") {
+        addTag();
+      }
+    });
+  }
+})();

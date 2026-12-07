@@ -2,10 +2,12 @@
 const MAX_SIZE = 5 * 1024 * 1024; // 5 MB, sama dengan batas di server
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/gif"];
 const MAX_DESCRIPTION = 120;
+const MAX_TITLE = 100;
 
 const form = document.getElementById("picture-form");
 const fileInput = document.getElementById("photo-file");
 const preview = document.getElementById("photo-preview");
+const title = document.getElementById("photo-title");
 const description = document.getElementById("photo-description");
 const counter = document.getElementById("description-count");
 const errorBox = document.getElementById("client-error");
@@ -70,6 +72,17 @@ if (form) {
       }
     }
 
+    if (title.value.trim() === "") {
+      event.preventDefault();
+      showError("Judul wajib diisi.");
+      title.focus();
+      return;
+    }
+    if (title.value.length > MAX_TITLE) {
+      event.preventDefault();
+      showError("Judul maksimal 100 karakter.");
+      return;
+    }
     if (description.value.trim() === "") {
       event.preventDefault();
       showError("Deskripsi wajib diisi.");
@@ -82,9 +95,9 @@ if (form) {
       return;
     }
 
-    if (!form.querySelector('input[name="tagIds"]:checked')) {
+    if (!form.querySelector('input[name="tagNames"]')) {
       event.preventDefault();
-      showError("Pilih minimal satu tag.");
+      showError("Tambahkan minimal satu tag.");
     }
   });
 }

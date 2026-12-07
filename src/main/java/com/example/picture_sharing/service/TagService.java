@@ -4,7 +4,10 @@ import com.example.picture_sharing.model.PageResult;
 import com.example.picture_sharing.model.Tag;
 import com.example.picture_sharing.model.TagStat;
 import com.example.picture_sharing.repository.TagRepository;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,6 +27,40 @@ public class TagService {
     // dipake anna buat form upload dan filter gallery
     public List<Tag> findAll() {
         return repo.findAll();
+    }
+
+    // Mengubah nama tag yang diketik pengguna menjadi daftar id.
+    // Tag yang belum ada dibuat otomatis. Duplikat (tanpa membedakan huruf besar/kecil) digabung.
+    @Transactional
+    public List<String> resolveNames(List<String> rawNames) {
+        List<String> ids = new ArrayList<>();
+        Set<String> seen = new LinkedHashSet<>();
+
+        if (rawNames == null) {
+            return ids;
+        }
+
+        for (String raw : rawNames) {
+            String name = raw == null ? "" : raw.trim().replaceFirst("^#+", "").trim().toLowerCase();
+            if (name.isEmpty() || !seen.add(name)) {
+                continue;
+            }
+            if (name.length() > MAX_NAME_LENGTH) {
+                throw new IllegalArgumentException("Nama tag maksimal 50 karakter.");
+            }
+
+            String id = repo.findIdByNameIgnoreCase(name);
+            if (id == null) {
+                repo.insertIfAbsent(name);
+                id = repo.findIdByNameIgnoreCase(name);
+            }
+            ids.add(id);
+        }
+
+        if (ids.isEmpty()) {
+            throw new IllegalArgumentException("Tambahkan minimal satu tag.");
+        }
+        return ids;
     }
 
     // ini buat halaman admin: cari, urutkan, dan paginasi

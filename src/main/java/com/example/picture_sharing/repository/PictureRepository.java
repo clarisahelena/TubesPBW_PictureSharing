@@ -15,23 +15,23 @@ public class PictureRepository {
     }
 
     private static final String VIEW_SQL =
-        "SELECT p.id, p.user_id, p.image_path, p.description, p.created_at, u.username "
+        "SELECT p.id, p.user_id, p.image_path, p.title, p.description, p.created_at, u.username "
       + "FROM pictures p JOIN users u ON u.id = p.user_id";
 
     //tambah / ubah / hapus
 
-    public String insert(String userId, String imagePath, String description) {
+    public String insert(String userId, String imagePath, String title, String description) {
         return jdbc.queryForObject(
-            "INSERT INTO pictures (user_id, image_path, description) "
-          + "VALUES (CAST(? AS BIGINT), ?, ?) RETURNING id",
-            String.class, userId, imagePath, description);
+            "INSERT INTO pictures (user_id, image_path, title, description) "
+          + "VALUES (CAST(? AS BIGINT), ?, ?, ?) RETURNING id",
+            String.class, userId, imagePath, title, description);
     }
 
-    public void update(String id, String imagePath, String description) {
+    public void update(String id, String imagePath, String title, String description) {
         jdbc.update(
-            "UPDATE pictures SET image_path = ?, description = ?, updated_at = NOW() "
+            "UPDATE pictures SET image_path = ?, title = ?, description = ?, updated_at = NOW() "
           + "WHERE CAST(id AS VARCHAR) = ?",
-            imagePath, description, id);
+            imagePath, title, description, id);
     }
 
     public void delete(String id) {
@@ -41,7 +41,7 @@ public class PictureRepository {
     // Mengembalikan null kalau tidak ditemukan.
     public Picture findById(String id) {
         var rows = jdbc.queryForList(
-            "SELECT id, user_id, image_path, description, created_at, updated_at "
+            "SELECT id, user_id, image_path, title, description, created_at, updated_at "
           + "FROM pictures WHERE CAST(id AS VARCHAR) = ?", id);
         if (rows.isEmpty()) {
             return null;
@@ -51,6 +51,7 @@ public class PictureRepository {
             row.get("id").toString(),
             row.get("user_id").toString(),
             (String) row.get("image_path"),
+            (String) row.get("title"),
             (String) row.get("description"),
             cutTime(row.get("created_at")),
             cutTime(row.get("updated_at")));
@@ -104,8 +105,10 @@ public class PictureRepository {
 
         String q = query.getQ();
         if (q != null && !q.isBlank()) {
-            where += " AND LOWER(p.description) LIKE ?";
-            args.add("%" + q.trim().toLowerCase() + "%");
+            where += " AND (LOWER(p.description) LIKE ? OR LOWER(p.title) LIKE ?)";
+            String pattern = "%" + q.trim().toLowerCase() + "%";
+            args.add(pattern);
+            args.add(pattern);
         }
 
         // khusus halaman My Pictures: hanya gambar milik user tertentu
@@ -150,6 +153,7 @@ public class PictureRepository {
             id,
             row.get("user_id").toString(),
             (String) row.get("image_path"),
+            (String) row.get("title"),
             (String) row.get("description"),
             (String) row.get("username"),
             cutTime(row.get("created_at")),
