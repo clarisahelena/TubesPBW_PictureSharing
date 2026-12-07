@@ -218,6 +218,45 @@ h6 {
   overflow: hidden;
 }
 
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.pagination a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink-navy);
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.pagination a:hover {
+  background-color: #dfd2ae;
+  width: 36px;
+  height: 36px;
+}
+
+.pagination a.active {
+  background-color: var(--ink-navy);
+  width: 36px;
+  height: 36px;
+  color: #ffffff;
+}
+
+.pagination .material-symbols-outlined {
+  font-size: 22px;
+}
+
 @media (max-width: 900px) {
   .navbar {
     flex-wrap: wrap;
