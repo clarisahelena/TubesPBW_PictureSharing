@@ -24,7 +24,7 @@ function addTag() {
 
   const remove = document.createElement("button");
   remove.type = "button";
-  remove.textContent = "×";
+  remove.textContent = "x";
   remove.setAttribute("aria-label", "Hapus tag " + name);
   remove.addEventListener("click", () => {
     tags.delete(key);
