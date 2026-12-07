@@ -156,6 +156,22 @@
   justify-content: center;
 }
 
+#photo-add {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: inline-flex;
+  justify-content: center;
+  width: 50%;
+  margin-top: 0.5rem;
+  color: #fff;
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.45rem 0.65rem;
+  background: var(--burgundy);
+  font: inherit;
+}
+
 @media (max-width: 680px) {
   .upload-layout {
     grid-template-columns: minmax(0, 1fr);
