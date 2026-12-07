@@ -2,6 +2,7 @@ package com.example.picture_sharing.model;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.NotEmpty;
 import java.util.List;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -13,6 +14,7 @@ public class PictureForm {
 
     private String description;
 
+    @NotEmpty(message = "Pilih minimal satu tag")
     private List<String> tagIds = List.of();
 
     private MultipartFile file;
