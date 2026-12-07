@@ -1,14 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gallery</title>
-    <link rel="stylesheet" href="../../static/css/base.css" th:href="@{/css/base.css}">
-    <link rel="stylesheet" href="../../static/css/gallery.css" th:href="@{/css/gallery.css}">
-</head>
-<body>
+    <link
+      rel="stylesheet"
+      href="../../static/css/base.css"
+      th:href="@{/css/base.css}"
+    />
+    <link
+      rel="stylesheet"
+      href="../../static/css/gallery.css"
+      th:href="@{/css/gallery.css}"
+    />
+  </head>
+  <body>
     <main>
+      <header th:replace="~{fragments/layout :: layout('gallery')}"></header>
     </main>
-</body>
+  </body>
 </html>
