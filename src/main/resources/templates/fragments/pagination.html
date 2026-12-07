@@ -5,16 +5,63 @@
     <title>Fragment pagination</title>
   </head>
   <body>
-    <nav class="pagination" th:fragment="pagination" aria-label="Pagination">
-      <a href="#" aria-label="Halaman sebelumnya">
-        <span class="material-symbols-outlined"> chevron_left </span>
+    <!--
+      Memakai atribut model dari controller: basePath, currentPage, totalPages,
+      hasPrevious, hasNext, filterQuery (q & tags yang sudah di-encode).
+      Ditampilkan hanya kalau halaman lebih dari satu.
+    -->
+    <nav
+      class="pagination"
+      th:fragment="pagination"
+      th:if="${totalPages != null and totalPages > 1}"
+      aria-label="Pagination"
+    >
+      <a
+        th:if="${hasPrevious}"
+        th:href="@{${basePath} + '?page=' + ${currentPage - 1} + ${filterQuery}}"
+        href="#"
+        aria-label="Halaman sebelumnya"
+      >
+        <span class="material-symbols-outlined">chevron_left</span>
       </a>
-      <a href="#" class="active" aria-current="page">1</a>
-      <a href="#">2</a>
-      <a href="#">3</a>
-      <span>...</span>
-      <a href="#">10</a>
-      <a href="#" aria-label="Halaman berikutnya">
+
+      <th:block
+        th:with="start=${currentPage > 3 ? currentPage - 2 : 1},
+                 end=${currentPage + 2 < totalPages ? currentPage + 2 : totalPages}"
+      >
+        <a
+          th:if="${start > 1}"
+          th:href="@{${basePath} + '?page=1' + ${filterQuery}}"
+          href="#"
+          >1</a
+        >
+        <span th:if="${start > 2}">...</span>
+
+        <a
+          th:each="n : ${#numbers.sequence(start, end)}"
+          th:href="@{${basePath} + '?page=' + ${n} + ${filterQuery}}"
+          th:text="${n}"
+          th:classappend="${n == currentPage} ? 'active'"
+          href="#"
+          >1</a
+        >
+
+        <span th:if="${end < totalPages - 1}">...</span>
+        <a
+          th:if="${end < totalPages}"
+          th:href="@{${basePath} + '?page=' + ${totalPages} + ${filterQuery}}"
+          th:text="${totalPages}"
+          href="#"
+          >10</a
+        >
+      </th:block>
+
+      <a
+        th:if="${hasNext}"
+        th:href="@{${basePath} + '?page=' + ${currentPage + 1} + ${filterQuery}}"
+        href="#"
+        aria-label="Halaman berikutnya"
+      >
         <span class="material-symbols-outlined">chevron_right</span>
       </a>
     </nav>
