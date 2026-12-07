@@ -5,6 +5,10 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.io.InputStream;
+import javax.imageio.ImageIO;
+
 // Menyimpan dan menghapus file gambar di folder uploads/.
 // Sheryl juga memakai delete() saat menghapus user.
 @Service
@@ -38,6 +42,15 @@ public class FileStorageService {
             ext = ".gif";
         } else {
             throw new IllegalArgumentException("File harus berupa gambar JPG, PNG, atau GIF");
+        }
+
+        // pastikan isinya benar-benar gambar (Content-Type dari browser bisa dipalsukan)
+        try (InputStream in = file.getInputStream()) {
+            if (ImageIO.read(in) == null) {
+                throw new IllegalArgumentException("File bukan gambar yang valid");
+            }
+        } catch (IOException e) {
+            throw new IllegalArgumentException("File gambar tidak dapat dibaca");
         }
 
         folder.mkdirs();   // buat folder uploads kalau belum ada

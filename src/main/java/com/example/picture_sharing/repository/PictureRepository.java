@@ -108,6 +108,12 @@ public class PictureRepository {
             args.add("%" + q.trim().toLowerCase() + "%");
         }
 
+        // khusus halaman My Pictures: hanya gambar milik user tertentu
+        if (query.getUserId() != null) {
+            where += " AND CAST(p.user_id AS VARCHAR) = ?";
+            args.add(query.getUserId());
+        }
+
         // buang tag kembar (tags=1&tags=1), kalau tidak hitungannya tidak pernah cocok
         List<String> tagIds = new ArrayList<>();
         for (String tagId : query.getTagIds()) {
