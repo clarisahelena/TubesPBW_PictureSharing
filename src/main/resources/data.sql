@@ -53,3 +53,6 @@ FROM (VALUES
 JOIN pictures p ON p.image_path = v.image_path
 JOIN tags t     ON t.name = v.tag_name
 ON CONFLICT DO NOTHING;
+
+--judul deskripsi untuk gambar
+UPDATE pictures SET title = LEFT(description, 100) WHERE title = '';

@@ -30,6 +30,9 @@ CREATE TABLE IF NOT EXISTS pictures (
     updated_at  TIMESTAMP    NOT NULL DEFAULT NOW()
 );
 
+--kolom title
+ALTER TABLE pictures ADD COLUMN IF NOT EXISTS title VARCHAR(100) NOT NULL DEFAULT '';
+
 CREATE INDEX IF NOT EXISTS ix_pictures_user_id    ON pictures (user_id);        -- gambar milik user X
 CREATE INDEX IF NOT EXISTS ix_pictures_created_at ON pictures (created_at DESC); -- gallery terbaru dulu
 
