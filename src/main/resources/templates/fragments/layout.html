@@ -18,6 +18,14 @@
             <li>
               <a
                 href="#"
+                th:href="@{/home}"
+                th:classappend="${activeMenu == 'home'} ? 'active'"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
                 th:href="@{/gallery}"
                 th:classappend="${activeMenu == 'gallery'} ? 'active'"
                 >Gallery</a
