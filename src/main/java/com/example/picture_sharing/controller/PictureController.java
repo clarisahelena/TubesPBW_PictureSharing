@@ -12,6 +12,9 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+
 @Controller
 public class PictureController {
 
@@ -79,6 +82,19 @@ public class PictureController {
         model.addAttribute("selectedTags", query.getTagIds());
         model.addAttribute("allTags", service.getAllTags());
         model.addAttribute("currentUserId", userId);
+
+        // q & tags yang sudah di-encode, dipakai link paginasi
+        String filter = "";
+
+        if (query.getQ() != null && !query.getQ().isBlank()) {
+            filter += "&q=" + URLEncoder.encode(query.getQ().trim(), StandardCharsets.UTF_8);
+        }
+
+        for (String tagId : query.getTagIds()) {
+            filter += "&tags=" + URLEncoder.encode(tagId, StandardCharsets.UTF_8);
+        }
+
+        model.addAttribute("filterQuery", filter);    
     }
 
     @GetMapping("/pictures/{id}")
