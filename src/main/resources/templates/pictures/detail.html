@@ -1,14 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Detail Gambar</title>
-    <link rel="stylesheet" href="../../static/css/base.css" th:href="@{/css/base.css}">
-    <link rel="stylesheet" href="../../static/css/detail.css" th:href="@{/css/detail.css}">
-</head>
-<body>
-    <main>
+    <link
+      rel="stylesheet"
+      href="../../static/css/base.css"
+      th:href="@{/css/base.css}"
+    />
+    <link
+      rel="stylesheet"
+      href="../../static/css/detail.css"
+      th:href="@{/css/detail.css}"
+    />
+  </head>
+  <body>
+    <header th:replace="~{fragments/layout :: layout('gallery')}"></header>
+    <main class="detail-page">
+      <a class="back-link" href="gallery.html" th:href="@{/gallery}">
+        <span class="material-symbols-outlined"> arrow_back </span>
+        Back to Gallery
+      </a>
+
+      <div class="detail-layout">
+        <div class="detail-photo">
+          <img
+            src="../../../../../uploads/sample1.png"
+            th:src="@{/uploads/sample1.png}"
+            alt="Evening Serenity"
+          />
+        </div>
+        <div class="detail-info">
+          <h1>Evening Serenity</h1>
+          <p class="detail-author">Uploaded by Anna</p>
+          <p class="detail-description">
+            Golden sunlight illumination the ocean during a peaceful evening.
+          </p>
+
+          <div class="detail-tags">
+            <span>#senja</span>
+            <span>#nature</span>
+            <span>#photo</span>
+          </div>
+        </div>
+      </div>
     </main>
-</body>
+  </body>
 </html>
