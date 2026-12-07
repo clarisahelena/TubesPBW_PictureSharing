@@ -1,11 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>Fragment pagination</title>
-</head>
-<body>
-    <nav th:fragment="pagination">
+  </head>
+  <body>
+    <nav class="pagination" th:fragment="pagination" aria-label="Pagination">
+      <a href="#" aria-label="Halaman sebelumnya">
+        <span class="material-symbols-outlined"> chevron_left </span>
+      </a>
+      <a href="#" class="active" aria-current="page">1</a>
+      <a href="#">2</a>
+      <a href="#">3</a>
+      <span>...</span>
+      <a href="#">10</a>
+      <a href="#" aria-label="Halaman berikutnya">
+        <span class="material-symbols-outlined">chevron_right</span>
+      </a>
     </nav>
-</body>
+  </body>
 </html>
