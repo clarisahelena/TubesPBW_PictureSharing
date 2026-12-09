@@ -4,6 +4,8 @@ import com.example.picture_sharing.model.*;
 import com.example.picture_sharing.repository.UserRepository;
 import com.example.picture_sharing.service.PictureService;
 import jakarta.validation.Valid;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.security.Principal;
 import java.util.*;
 import org.springframework.stereotype.Controller;
@@ -11,9 +13,6 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 
 @Controller
 public class PictureController {
@@ -28,24 +27,37 @@ public class PictureController {
         this.userRepository = userRepository;
     }
 
-    // Mengambil id user yang sedang login dari username-nya.
+    // ngambil id user yang lagi login dari username-nya.
+    // kalau guest (belum login), principal-nya null, jadi balikin null aja.
     private String currentUserId(Principal principal) {
+        if (principal == null) {
+            return null;
+        }
         return userRepository.findByUsername(principal.getName())
-            .map(user -> user.id().toString())
-            .orElseThrow(() -> new IllegalStateException("User tidak ditemukan"));
+                .map(user -> user.id().toString())
+                .orElseThrow(() -> new IllegalStateException("User not found"));
     }
 
+    // ngecek apakah gambar ini punya user yang lagi login.
+    // kalau userId null (guest), langsung false, jadi guest ga bisa edit atau hapus.
     private boolean isOwner(PictureView picture, String userId) {
-        return picture != null && picture.getUserId().equals(userId);
+        return picture != null && userId != null && picture.getUserId().equals(userId);
     }
 
-    // gallery, my-pictures & detail
+    // nentuin field mana yang nampilin error.
+    // kalau pesannya nyebut tag, errornya ditaruh di field tag. selain itu di field file
+    private String errorFieldFor(IllegalArgumentException e) {
+        String message = e.getMessage() == null ? "" : e.getMessage().toLowerCase();
+        return message.contains("tag") ? "tagNames" : "file";
+    }
+
+    // gallery, my pictures, detail
 
     @GetMapping("/gallery")
     public String gallery(@RequestParam(required = false) String q,
-                          @RequestParam(name = "tags", required = false) List<String> tags,
-                          @RequestParam(defaultValue = "1") int page,
-                          Model model, Principal principal) {
+            @RequestParam(name = "tags", required = false) List<String> tags,
+            @RequestParam(defaultValue = "1") int page,
+            Model model, Principal principal) {
         String userId = currentUserId(principal);
         GalleryQuery query = new GalleryQuery(q, tags, page, PAGE_SIZE);
         fillGalleryModel(model, query, userId);
@@ -56,18 +68,19 @@ public class PictureController {
 
     @GetMapping("/my-pictures")
     public String myPictures(@RequestParam(required = false) String q,
-                             @RequestParam(name = "tags", required = false) List<String> tags,
-                             @RequestParam(defaultValue = "1") int page,
-                             Model model, Principal principal) {
+            @RequestParam(name = "tags", required = false) List<String> tags,
+            @RequestParam(defaultValue = "1") int page,
+            Model model, Principal principal) {
         String userId = currentUserId(principal);
         GalleryQuery query = new GalleryQuery(q, tags, userId, page, PAGE_SIZE);
         fillGalleryModel(model, query, userId);
         model.addAttribute("basePath", "/my-pictures");
         model.addAttribute("myPictures", true);
-        return "pictures/gallery";   // memakai template yang sama dengan gallery
+        // pakai template yang sama kayak gallery
+        return "pictures/gallery";
     }
 
-    // Isi model yang sama untuk /gallery dan /my-pictures.
+    // isi model yang sama buat /gallery dan /my-pictures.
     private void fillGalleryModel(Model model, GalleryQuery query, String userId) {
         PageResult<PictureView> result = service.getGallery(query);
 
@@ -83,7 +96,7 @@ public class PictureController {
         model.addAttribute("allTags", service.getAllTags());
         model.addAttribute("currentUserId", userId);
 
-        // q & tags yang sudah di-encode, dipakai link paginasi
+        // q & tags yang udah di-encode, dipakai buat link paginasi
         String filter = "";
 
         if (query.getQ() != null && !query.getQ().isBlank()) {
@@ -94,19 +107,21 @@ public class PictureController {
             filter += "&tags=" + URLEncoder.encode(tagId, StandardCharsets.UTF_8);
         }
 
-        model.addAttribute("filterQuery", filter);    
+        model.addAttribute("filterQuery", filter);
     }
 
     @GetMapping("/pictures/{id}")
     public String detail(@PathVariable String id, Model model,
-                         RedirectAttributes redirect, Principal principal) {
+            RedirectAttributes redirect, Principal principal) {
         PictureView picture = service.getDetail(id);
         if (picture == null) {
-            redirect.addFlashAttribute("errorMessage", "Gambar tidak ditemukan");
+            redirect.addFlashAttribute("errorMessage", "Picture not found");
             return "redirect:/gallery";
         }
 
         model.addAttribute("picture", picture);
+        // guest dapet null di sini, jadi template harus ngecek dulu sebelum nampilin
+        // tombol edit/hapus
         model.addAttribute("currentUserId", currentUserId(principal));
         return "pictures/detail";
     }
@@ -123,17 +138,15 @@ public class PictureController {
 
     @PostMapping("/pictures")
     public String upload(@Valid @ModelAttribute("form") PictureForm form, BindingResult result,
-                         Model model, RedirectAttributes redirect, Principal principal) {
+            Model model, RedirectAttributes redirect, Principal principal) {
         if (!result.hasErrors()) {
             try {
                 String id = service.upload(currentUserId(principal), form);
-                redirect.addFlashAttribute("successMessage", "Gambar berhasil diunggah");
+                redirect.addFlashAttribute("successMessage", "Picture uploaded successfully");
                 return "redirect:/pictures/" + id;
             } catch (IllegalArgumentException e) {
-                // file tidak valid: tampilkan pesannya di dekat field file
-                // pesan tag ke field tag, selain itu (file tidak valid) ke field file
-                String field = e.getMessage() != null && e.getMessage().contains("tag") ? "tagNames" : "file";
-                result.rejectValue(field, "invalid", e.getMessage());
+                // file ga valid atau tag bermasalah, tampilin errornya di field yang sesuai
+                result.rejectValue(errorFieldFor(e), "invalid", e.getMessage());
             }
         }
 
@@ -146,14 +159,14 @@ public class PictureController {
 
     @GetMapping("/pictures/{id}/edit")
     public String editForm(@PathVariable String id, Model model,
-                           RedirectAttributes redirect, Principal principal) {
+            RedirectAttributes redirect, Principal principal) {
         PictureView picture = service.getDetail(id);
         if (!isOwner(picture, currentUserId(principal))) {
-            redirect.addFlashAttribute("errorMessage", "Gambar tidak ditemukan");
+            redirect.addFlashAttribute("errorMessage", "Picture not found");
             return "redirect:/gallery";
         }
 
-        // isi form dengan data lama
+        // isi form pake data lama
         PictureForm form = new PictureForm();
         form.setTitle(picture.getTitle());
         form.setDescription(picture.getDescription());
@@ -172,27 +185,26 @@ public class PictureController {
 
     @PostMapping("/pictures/{id}/edit")
     public String edit(@PathVariable String id, @Valid @ModelAttribute("form") PictureForm form,
-                       BindingResult result, Model model,
-                       RedirectAttributes redirect, Principal principal) {
+            BindingResult result, Model model,
+            RedirectAttributes redirect, Principal principal) {
         String userId = currentUserId(principal);
         PictureView picture = service.getDetail(id);
         if (!isOwner(picture, userId)) {
-            redirect.addFlashAttribute("errorMessage", "Gambar tidak ditemukan");
+            redirect.addFlashAttribute("errorMessage", "Picture not found");
             return "redirect:/gallery";
         }
 
         if (!result.hasErrors()) {
             try {
                 if (service.edit(id, userId, form)) {
-                    redirect.addFlashAttribute("successMessage", "Gambar berhasil diperbarui");
+                    redirect.addFlashAttribute("successMessage", "Picture updated successfully");
                     return "redirect:/pictures/" + id;
                 }
-                redirect.addFlashAttribute("errorMessage", "Gambar tidak ditemukan");
+                redirect.addFlashAttribute("errorMessage", "Picture not found");
                 return "redirect:/gallery";
             } catch (IllegalArgumentException e) {
-                // pesan tag ke field tag, selain itu (file tidak valid) ke field file
-                String field = e.getMessage() != null && e.getMessage().contains("tag") ? "tagNames" : "file";
-                result.rejectValue(field, "invalid", e.getMessage());
+                // sama kayak upload, error ditampilin di field yang sesuai
+                result.rejectValue(errorFieldFor(e), "invalid", e.getMessage());
             }
         }
 
@@ -202,14 +214,14 @@ public class PictureController {
         return "pictures/form";
     }
 
-    // hapus
+    // delete
 
     @PostMapping("/pictures/{id}/delete")
     public String delete(@PathVariable String id, RedirectAttributes redirect, Principal principal) {
         if (service.delete(id, currentUserId(principal))) {
-            redirect.addFlashAttribute("successMessage", "Gambar berhasil dihapus");
+            redirect.addFlashAttribute("successMessage", "Picture deleted successfully");
         } else {
-            redirect.addFlashAttribute("errorMessage", "Gambar tidak ditemukan");
+            redirect.addFlashAttribute("errorMessage", "Picture not found");
         }
         return "redirect:/gallery";
     }
