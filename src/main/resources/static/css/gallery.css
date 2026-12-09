@@ -14,6 +14,8 @@
   margin-bottom: 12px;
   border-radius: 8px;
   overflow: hidden;
+  background-color: #f8f3e4;
+  border: #cfc29d 1px solid;
 }
 
 /* Laptop */
@@ -101,7 +103,7 @@
 }
 
 .gallery-caption {
-  padding: 8px 4px 0;
+  padding: 18px;
 }
 
 .gallery-caption p {
