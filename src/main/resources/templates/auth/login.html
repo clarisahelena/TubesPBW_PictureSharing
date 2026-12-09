@@ -5,31 +5,62 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Log in</title>
-    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link
+      rel="stylesheet"
+      href="../../static/css/base.css"
+      th:href="@{/css/base.css}"
+    />
+    <link
+      rel="stylesheet"
+      href="../../static/css/auth.css"
+      th:href="@{/css/auth.css}"
+    />
 </head>
 
 <body>
-    <main>
-        <h1>Log in</h1>
-
-        <p th:if="${successMessage}" th:text="${successMessage}"></p>
-        <p th:if="${param.error}">Wrong username or password.</p>
-        <p th:if="${param.logout}">You have been logged out.</p>
-
-        <form th:action="@{/login}" method="post">
-            <div>
-                <label for="username">Username</label>
-                <input type="text" id="username" name="username" required>
+    <header class="auth-header">
+        <a class="auth-logo" th:href="@{/}">Picture Sharing</a>
+        <a class="auth-back" th:href="@{/gallery}">Return to Gallery</a>
+    </header>
+    <main class="auth-page">
+        <section class="auth-card">
+            <div class="auth-heading">
+                <p class="auth-eyebrow">Tapeer</p>
+                <h1>Log into your account</h1>
             </div>
-            <div>
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
-            </div>
-            <button type="submit">Log in</button>
-        </form>
 
-        <p>Don't have an account? <a th:href="@{/register}">Register</a></p>
+            <div class="auth-response" th:if="${successMessage != null or param.error != null or param.logout != null}">
+                <p th:if="${successMessage}" th:text="${successMessage}"></p>
+                <p th:if="${param.error}">Wrong username or password.</p>
+                <p th:if="${param.logout}">You have been logged out.</p>
+            </div>
+            
+            <form class="auth-form" th:action="@{/login}" method="post">
+                <div class="auth-field">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="e.g. kimoru_s" required>
+                </div>
+                <div class="auth-field">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit">Log in to gallery →</button>
+            </form>
+            <div class="auth-register">
+                <p>Don't have an account? <a th:href="@{/register}">Create an Account</a></p>
+            </div>
+        </section>
     </main>
+    <footer class="auth-footer">
+        <div class ="auth-footer-container">
+            <p>© 2026 Picture Sharing. All rights reserved.</p>
+            <div class ="auth-policies">
+                <p>Privacy Policy</p>
+                <p>Terms of Service</p>
+                <p>Editorial Standards</p>
+            </div>
+        </div>
+    </footer>
 </body>
 
 </html>

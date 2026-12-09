@@ -5,41 +5,72 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register</title>
-    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link
+      rel="stylesheet"
+      href="../../static/css/base.css"
+      th:href="@{/css/base.css}"
+    />
+    <link
+      rel="stylesheet"
+      href="../../static/css/auth.css"
+      th:href="@{/css/auth.css}"
+    />
 </head>
 
 <body>
-    <main>
-        <h1>Create account</h1>
+    <header class="auth-header">
+        <a class="auth-logo" th:href="@{/}">Picture Sharing</a>
+        <a class="auth-back" th:href="@{/gallery}">Return to Gallery</a>
+    </header>
+    <main class="auth-page">
+        <section class="auth-card">
+            <div class="auth-heading">
+                <p class="auth-eyebrow">Tapeer</p>
+                <h1>Create your account</h1>
+            </div>
 
-        <p th:if="${errorMessage}" th:text="${errorMessage}"></p>
+            <div class="auth-response" th:if="${errorMessage != null}">
+                <p th:text="${errorMessage}"></p>
+            </div>
 
-        <form th:action="@{/register}" th:object="${registerForm}" method="post">
-            <div>
-                <label for="username">Username</label>
-                <input type="text" id="username" th:field="*{username}">
-                <p th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></p>
+            <form class="auth-form" th:action="@{/register}" th:object="${registerForm}" method="post">
+                <div class="auth-field">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" th:field="*{username}" placeholder="e.g. kimoru_s" required>
+                    <p class="auth-field-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></p>
+                </div>
+                <div class="auth-field">
+                    <label for="fullName">Full name</label>
+                    <input type="text" id="fullName" th:field="*{fullName}" placeholder="e.g. Kimora Sheryl" required>
+                    <p class="auth-field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></p>
+                </div>
+                <div class="auth-field">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" th:field="*{password}" placeholder="At least 6 characters" required>
+                    <p class="auth-field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+                </div>
+                <div class="auth-field">
+                    <label for="confirmPassword">Confirm password</label>
+                    <input type="password" id="confirmPassword" th:field="*{confirmPassword}" placeholder="Repeat your password" required>
+                    <p class="auth-field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></p>
+                </div>
+                <button type="submit">Create account →</button>
+            </form>
+            <div class="auth-register">
+                <p>Already have an account? <a th:href="@{/login}">Log in</a></p>
             </div>
-            <div>
-                <label for="fullName">Full name</label>
-                <input type="text" id="fullName" th:field="*{fullName}">
-                <p th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></p>
-            </div>
-            <div>
-                <label for="password">Password</label>
-                <input type="password" id="password" th:field="*{password}">
-                <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
-            </div>
-            <div>
-                <label for="confirmPassword">Confirm password</label>
-                <input type="password" id="confirmPassword" th:field="*{confirmPassword}">
-                <p th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></p>
-            </div>
-            <button type="submit">Register</button>
-        </form>
-
-        <p>Already have an account? <a th:href="@{/login}">Log in</a></p>
+        </section>
     </main>
+    <footer class="auth-footer">
+        <div class ="auth-footer-container">
+            <p>© 2026 Picture Sharing. All rights reserved.</p>
+            <div class ="auth-policies">
+                <p>Privacy Policy</p>
+                <p>Terms of Service</p>
+                <p>Editorial Standards</p>
+            </div>
+        </div>
+    </footer>
 </body>
 
 </html>
