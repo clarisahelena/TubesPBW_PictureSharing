@@ -16,8 +16,8 @@
     />
   </head>
   <body>
-    <header th:replace="~{fragments/layout :: layout('gallery')}"></header>
-
+    <header th:replace="~{fragments/layout :: layout(${myPictures == true ? 'my-pictures' : 'gallery'})}"></header>
+    
     <main class="gallery-page">
       <!-- pesan dari redirect (upload/edit/hapus berhasil, dll.) -->
       <div
@@ -104,5 +104,8 @@
 
       <nav th:replace="~{fragments/pagination :: pagination}"></nav>
     </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+
   </body>
 </html>

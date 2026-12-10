@@ -144,7 +144,7 @@
       <section class="profile-section profile-gallery" aria-labelledby="mypics-title">
         <div class="section-head">
           <h2 id="mypics-title">My Pictures</h2>
-          <a class="btn-link" th:href="@{/my-pictures}" href="#" th:if="${profile.totalPictures() > 0}">
+          <a class="btn-primary" th:href="@{/my-pictures}" href="#" th:if="${profile.totalPictures() > 0}">
             Lihat semua (<span th:text="${profile.totalPictures()}">0</span>) &rarr;
           </a>
         </div>
@@ -166,5 +166,6 @@
         </p>
       </section>
     </main>
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
   </body>
 </html>
