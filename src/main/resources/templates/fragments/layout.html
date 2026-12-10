@@ -93,14 +93,27 @@
           <div class="navbar-user" sec:authorize="isAuthenticated()">
             <!-- klik nama -> halaman profil -->
             <a
-              class="navbar-username"
+              class="navbar-avatar"
               th:href="@{/profile}"
               th:classappend="${activeMenu == 'profile'} ? 'active'"
               href="#"
               aria-label="Profil saya"
               title="Lihat profil"
-              ><span sec:authentication="name">user</span></a
             >
+              <!-- punya foto: tampilkan foto -->
+              <img
+                th:if="${navUser != null and navUser.avatarPath() != null}"
+                th:src="@{'/uploads/' + ${navUser.avatarPath()}}"
+                alt=""
+              />
+
+              <!-- belum punya foto: huruf pertama nama (sama seperti di halaman profil) -->
+              <span
+                th:if="${navUser != null and navUser.avatarPath() == null}"
+                th:text="${#strings.toUpperCase(#strings.substring(navUser.fullName(), 0, 1))}"
+              >A</span>
+            </a>
+            
             <!-- logout harus POST (Spring Security 6); th:action menambah token CSRF -->
             <form th:action="@{/logout}" method="post" class="logout-form">
               <button type="submit" class="navbar-auth-link">Logout</button>

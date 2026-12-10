@@ -286,12 +286,37 @@ h6 {
   flex-shrink: 0;
 }
 
-/* tambahan untuk profile */
-.navbar-username {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: inherit;
+/* lingkaran profil di navbar */
+.navbar-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  overflow: hidden;              /* supaya foto terpotong membulat */
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background-color: var(--burgundy);
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
   text-decoration: none;
+  transition: box-shadow 0.2s;
+}
+
+.navbar-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;             /* biar foto ga gepeng */
+}
+
+.navbar-avatar:hover,
+.navbar-avatar.active {
+  box-shadow: 0 0 0 3px #cfc29d;  /* cincin tanda hover / sedang di halaman profil */
+}
+
+.navbar-avatar:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 2px;
 }
 
 .navbar-username:hover,
@@ -396,4 +421,38 @@ h6 {
 .tag-chip input:focus-visible + span {
   outline: 2px solid var(--burgundy);
   outline-offset: 2px;
+}
+
+/* footer selalu menempel di bawah layar, walau isi halaman pendek */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body > main {
+  flex: 1 0 auto;   /* main mengambil sisa ruang -> footer terdorong ke bawah */
+  width: 100%;      /* wajib: di dalam flex, margin auto membuat lebar main menyusut */
+}
+
+.site-footer {
+  border-top: 1px solid #cfc29d;
+  padding: 24px 0;
+}
+
+.site-footer-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.site-footer-policies {
+  display: flex;
+  align-items: center;
+  gap: 24px;
 }
