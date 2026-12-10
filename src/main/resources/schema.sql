@@ -44,4 +44,6 @@ CREATE TABLE IF NOT EXISTS picture_tags (
     PRIMARY KEY (picture_id, tag_id)
 );
 
+ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_path VARCHAR(255);
+
 CREATE INDEX IF NOT EXISTS ix_picture_tags_tag_id ON picture_tags (tag_id);

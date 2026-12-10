@@ -67,6 +67,7 @@ public class UserService {
 
         // 1. ambil nama file gambar punya user, sebelum datanya hilang
         List<String> files = userRepository.findImagePathsByUserId(id);
+        String avatar = userRepository.findAvatarPathById(id);   // foto profil juga file di uploads/
 
         // 2. hapus user. baris pictures dan picture_tags ikut kehapus otomatis (CASCADE)
         userRepository.deleteById(id);
@@ -75,5 +76,6 @@ public class UserService {
         for (String file : files) {
             fileStorage.delete(file);
         }
+        fileStorage.delete(avatar);   // delete() aman dipanggil dengan null
     }
 }

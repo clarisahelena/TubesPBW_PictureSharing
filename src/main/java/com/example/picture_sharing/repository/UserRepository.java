@@ -1,10 +1,15 @@
 package com.example.picture_sharing.repository;
 
 import com.example.picture_sharing.model.AppUser;
+import com.example.picture_sharing.model.ProfileView;
+import com.example.picture_sharing.model.UploadStat;
 import com.example.picture_sharing.model.UserSummary;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -80,6 +85,64 @@ public class UserRepository {
                 "SELECT image_path FROM pictures WHERE user_id = ?", String.class, userId);
     }
 
+    // ===== buat halaman profil =====
+
+    private static final DateTimeFormatter JOIN_DATE =
+            DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.forLanguageTag("id-ID"));
+
+    // satu query: data user + jumlah gambar yang diunggahnya
+    public Optional<ProfileView> findProfileByUsername(String username) {
+        return jdbc.query(
+                "SELECT u.id, u.username, u.full_name, u.role, u.avatar_path, u.created_at, "
+                        + "(SELECT COUNT(*) FROM pictures p WHERE p.user_id = u.id) AS total_pictures "
+                        + "FROM users u WHERE u.username = ?",
+                this::mapProfile, username)
+                .stream()
+                .findFirst();
+    }
+
+    public void updateFullName(String username, String fullName) {
+        jdbc.update("UPDATE users SET full_name = ? WHERE username = ?", fullName, username);
+    }
+
+    public void updatePasswordHash(String username, String passwordHash) {
+        jdbc.update("UPDATE users SET password_hash = ? WHERE username = ?", passwordHash, username);
+    }
+
+    // null kalau user belum punya foto profil
+    public String findAvatarPath(String username) {
+        List<String> rows = jdbc.queryForList(
+                "SELECT avatar_path FROM users WHERE username = ?", String.class, username);
+        return rows.isEmpty() ? null : rows.get(0);
+    }
+
+    // dipakai UserService.deleteUser supaya file foto profil ikut terhapus dari disk
+    public String findAvatarPathById(long id) {
+        List<String> rows = jdbc.queryForList(
+                "SELECT avatar_path FROM users WHERE id = ?", String.class, id);
+        return rows.isEmpty() ? null : rows.get(0);
+    }
+
+    // avatarPath boleh null (= hapus foto profil)
+    public void updateAvatarPath(String username, String avatarPath) {
+        jdbc.update("UPDATE users SET avatar_path = ? WHERE username = ?", avatarPath, username);
+    }
+
+    // jumlah upload per bulan, 6 bulan terakhir (termasuk bulan ini).
+    // generate_series bikin 6 baris bulan, LEFT JOIN supaya bulan tanpa upload tetap muncul dengan nilai 0
+    public List<UploadStat> findMonthlyUploads(long userId) {
+        return jdbc.query(
+                "SELECT to_char(m.month, 'Mon YYYY') AS label, COUNT(p.id) AS total "
+                        + "FROM generate_series("
+                        + "date_trunc('month', LOCALTIMESTAMP) - INTERVAL '5 months', "
+                        + "date_trunc('month', LOCALTIMESTAMP), INTERVAL '1 month') AS m(month) "
+                        + "LEFT JOIN pictures p ON p.user_id = ? "
+                        + "AND date_trunc('month', p.created_at) = m.month "
+                        + "GROUP BY m.month ORDER BY m.month",
+                (rs, rowNum) -> new UploadStat(rs.getString("label"), rs.getLong("total")),
+                userId);
+    }
+
     // helper
 
     private String toLikePattern(String keyword) {
@@ -94,6 +157,18 @@ public class UserRepository {
                 rs.getString("full_name"),
                 rs.getString("password_hash"),
                 rs.getString("role"));
+    }
+
+    private ProfileView mapProfile(ResultSet rs, int rowNum) throws SQLException {
+        Timestamp created = rs.getTimestamp("created_at");
+        return new ProfileView(
+                rs.getLong("id"),
+                rs.getString("username"),
+                rs.getString("full_name"),
+                rs.getString("role"),
+                rs.getString("avatar_path"),
+                created.toLocalDateTime().format(JOIN_DATE),
+                rs.getLong("total_pictures"));
     }
 
     private UserSummary mapSummary(ResultSet rs, int rowNum) throws SQLException {

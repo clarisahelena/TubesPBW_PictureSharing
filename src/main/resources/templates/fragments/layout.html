@@ -91,11 +91,15 @@
           </div>
 
           <div class="navbar-user" sec:authorize="isAuthenticated()">
-            <span
+            <!-- klik nama -> halaman profil -->
+            <a
               class="navbar-username"
-              sec:authentication="name"
-              aria-label="User profile"
-              >user</span
+              th:href="@{/profile}"
+              th:classappend="${activeMenu == 'profile'} ? 'active'"
+              href="#"
+              aria-label="Profil saya"
+              title="Lihat profil"
+              ><span sec:authentication="name">user</span></a
             >
             <!-- logout harus POST (Spring Security 6); th:action menambah token CSRF -->
             <form th:action="@{/logout}" method="post" class="logout-form">
