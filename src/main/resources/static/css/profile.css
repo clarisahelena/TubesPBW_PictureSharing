@@ -1,0 +1,234 @@
+/* halaman profil (templates/profile/profile.html) */
+.profile-page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.profile-card,
+.profile-section {
+  padding: 1.5rem;
+  border: 1px solid #cfc29d;
+  border-radius: 14px;
+  background: #f8f3e4;
+}
+
+.profile-section h2 {
+  margin-bottom: 0.25rem;
+  color: var(--burgundy);
+  font-size: 1.25rem;
+}
+
+.section-note {
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: #4a586a;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* ---- kartu identitas ---- */
+.profile-card {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.avatar-box {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  width: 10rem;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #cfc29d;
+}
+
+.avatar-placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--burgundy);
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+}
+
+.avatar-btn {
+  font-size: 0.8rem;
+  padding: 0.35rem 0.8rem;
+}
+
+.avatar-remove {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.profile-info h1 {
+  font-size: 1.8rem;
+  color: var(--ink-navy);
+  overflow-wrap: anywhere;
+}
+
+.profile-username {
+  margin-bottom: 0.5rem;
+  color: #4a586a;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.role-admin {
+  background: var(--burgundy);
+  color: #ffffff;
+}
+
+.role-user {
+  background: #dbe3ee;
+  color: var(--ink-navy);
+}
+
+.profile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  margin-top: 1.25rem;
+}
+
+.profile-meta dt {
+  font-size: 0.8rem;
+  color: #4a586a;
+}
+
+.profile-meta dd {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* ---- grafik ---- */
+.chart-box {
+  width: 100%;
+}
+
+.chart-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart-axis {
+  stroke: #8a7f5d;
+  stroke-width: 1;
+}
+
+.chart-grid {
+  stroke: #cfc29d;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.chart-bar {
+  fill: var(--burgundy);
+  transition: fill 0.15s;
+}
+
+.chart-bar:hover {
+  fill: #8a2c42;
+}
+
+.chart-text {
+  fill: var(--ink-navy);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.chart-value {
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.chart-label {
+  text-anchor: middle;
+}
+
+.chart-ytick {
+  text-anchor: end;
+}
+
+/* ---- form ---- */
+.profile-forms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.9rem;
+}
+
+.form-row label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.form-row input {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #cfc29d;
+  border-radius: 8px;
+  background: #ffffff;
+  font: inherit;
+}
+
+.form-row input:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 1px;
+}
+
+/* ---- pratinjau gallery di profil: kolom lebih sedikit dari gallery utama ---- */
+.profile-gallery .gallery-masonry {
+  column-count: 3;
+}
+
+@media (max-width: 760px) {
+  .profile-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .profile-meta {
+    justify-content: center;
+  }
+
+  .profile-forms {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-gallery .gallery-masonry {
+    column-count: 2;
+  }
+}

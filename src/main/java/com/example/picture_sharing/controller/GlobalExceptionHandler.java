@@ -15,6 +15,12 @@ public class GlobalExceptionHandler {
         redirect.addFlashAttribute("errorMessage", "Ukuran file terlalu besar (maksimal 5 MB)");
 
         String path = request.getServletPath();   
+
+        //upload foto profil kebesaran maka kembali ke halaman profil
+        if (path.startsWith("/profile")) {
+            return "redirect:/profile";
+        }
+
         if (path.endsWith("/edit")) {
             return "redirect:" + path;           
         }
