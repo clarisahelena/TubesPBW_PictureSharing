@@ -146,6 +146,43 @@ body {
             align-items: flex-start;
             align-self: stretch;
 
+            .password-wrap {
+                position: relative;
+                align-self: stretch;
+
+                input {
+                    padding-right: 2.75rem;
+                }
+
+                .password-toggle {
+                    position: absolute;
+                    top: 50%;
+                    right: 0.4rem;
+                    translate: 0 -50%;
+                    display: grid;
+                    place-items: center;
+                    width: 2rem;
+                    height: 2rem;
+                    padding: 0;
+                    border-radius: 50%;
+                    background: transparent;
+                    color: #6b6b6b;
+
+                    &:hover {
+                        background: #e8dfc4;
+                        color: var(--ink-navy);
+                    }
+
+                    &:focus-visible {
+                        outline: 2px solid var(--burgundy);
+                    }
+
+                    .material-symbols-outlined {
+                        font-size: 20px;
+                    }
+                }
+            }
+
             .auth-field-error {
                 margin-top: 0.3rem;
                 font-size: 0.8rem;

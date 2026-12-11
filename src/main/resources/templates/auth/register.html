@@ -16,6 +16,7 @@
       th:href="@{/css/auth.css}"
     />
     <script src="../../static/js/register.js" th:src="@{/js/register.js}" defer></script>
+    <script src="../../static/js/password-toggle.js" th:src="@{/js/password-toggle.js}" defer></script>
 </head>
 
 <body>
@@ -49,14 +50,24 @@
                 </div>
                 <div class="auth-field">
                     <label for="password">Password</label>
-                    <input type="password" id="password" th:field="*{password}" placeholder="8 to 20 characters"
-                           minlength="8" maxlength="20" autocomplete="new-password" required>
+                    <div class="password-wrap">
+                        <input type="password" id="password" th:field="*{password}" placeholder="8 to 20 characters"
+                               minlength="8" maxlength="20" autocomplete="new-password" required>
+                        <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false">
+                            <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+                        </button>
+                    </div>
                     <p class="auth-field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
                 </div>
                 <div class="auth-field">
                     <label for="confirmPassword">Confirm password</label>
-                    <input type="password" id="confirmPassword" th:field="*{confirmPassword}" placeholder="Repeat your password"
-                           maxlength="20" autocomplete="new-password" aria-describedby="confirmStatus" required>
+                    <div class="password-wrap">
+                        <input type="password" id="confirmPassword" th:field="*{confirmPassword}" placeholder="Repeat your password"
+                               maxlength="20" autocomplete="new-password" aria-describedby="confirmStatus" required>
+                        <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false">
+                            <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+                        </button>
+                    </div>
                     <p class="auth-hint" id="confirmStatus" aria-live="polite"></p>
                     <p class="auth-field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></p>
                 </div>

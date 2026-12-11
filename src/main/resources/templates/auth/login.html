@@ -15,6 +15,7 @@
       href="../../static/css/auth.css"
       th:href="@{/css/auth.css}"
     />
+    <script src="../../static/js/password-toggle.js" th:src="@{/js/password-toggle.js}" defer></script>
 </head>
 
 <body>
@@ -49,8 +50,13 @@
                 </div>
                 <div class="auth-field">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Enter your password"
-                           autocomplete="current-password" required>
+                    <div class="password-wrap">
+                        <input type="password" id="password" name="password" placeholder="Enter your password"
+                               autocomplete="current-password" required>
+                        <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false">
+                            <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+                        </button>
+                    </div>
                 </div>
                 <button type="submit">Log in to gallery →</button>
             </form>
