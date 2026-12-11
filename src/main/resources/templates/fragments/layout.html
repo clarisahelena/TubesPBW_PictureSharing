@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="id" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html
+  lang="id"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
   <head>
     <meta charset="UTF-8" />
     <title>Fragment layout</title>
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"/>
-
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+    />
   </head>
   <body>
     <header class="site-header" th:fragment="layout(activeMenu)">
@@ -14,13 +20,23 @@
           <a href="#" th:href="@{/}" class="brand-logo">Picture Sharing</a>
           <ul class="nav-links">
             <li>
-              <a href="#" th:href="@{/}" th:classappend="${activeMenu == 'home'} ? 'active'">Home</a>
+              <a
+                href="#"
+                th:href="@{/}"
+                th:classappend="${activeMenu == 'home'} ? 'active'"
+                >Home</a
+              >
             </li>
-            <li sec:authorize="isAuthenticated()">
-              <a href="#" th:href="@{/gallery}" th:classappend="${activeMenu == 'gallery'} ? 'active'">Gallery</a>
+            <li>
+              <a
+                href="#"
+                th:href="@{/gallery}"
+                th:classappend="${activeMenu == 'gallery'} ? 'active'"
+                >Gallery</a
+              >
             </li>
 
-            <li sec:authorize="isAuthenticated()">
+            <li>
               <a
                 href="#"
                 th:href="@{/my-pictures}"
@@ -29,7 +45,7 @@
               >
             </li>
 
-            <li sec:authorize="isAuthenticated()">
+            <li>
               <a
                 href="#"
                 th:href="@{/pictures/new}"
@@ -111,9 +127,10 @@
               <span
                 th:if="${navUser != null and navUser.avatarPath() == null}"
                 th:text="${#strings.toUpperCase(#strings.substring(navUser.fullName(), 0, 1))}"
-              >A</span>
+                >A</span
+              >
             </a>
-            
+
             <!-- logout harus POST (Spring Security 6); th:action menambah token CSRF -->
             <form th:action="@{/logout}" method="post" class="logout-form">
               <button type="submit" class="navbar-auth-link">Logout</button>
