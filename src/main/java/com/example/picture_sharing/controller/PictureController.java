@@ -9,6 +9,7 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.security.Principal;
 import java.util.*;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -145,6 +146,20 @@ public class PictureController {
         model.addAttribute("favorited", userId != null && favoriteService.isFavorite(userId, id));
         return "pictures/detail";
     }
+
+    @GetMapping("/pictures/{id}/metadata")
+    @ResponseBody
+    public ResponseEntity<PictureMetadata> pictureMetadata(@PathVariable String id) {
+        PictureView picture = service.getDetail(id);
+        if (picture == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        List<String> tags = picture.getTags().stream().map(Tag::getName).toList();
+        return ResponseEntity.ok(new PictureMetadata(picture.getDescription(), tags));
+    }
+
+    public record PictureMetadata(String description, List<String> tags) {}
 
     // upload
     @GetMapping("/pictures/new")

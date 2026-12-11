@@ -31,7 +31,7 @@
             th:attr="aria-pressed=${#lists.contains(favoriteIds, picture.id)}"
             aria-label="Simpan foto"
           >
-            <span class="material-symbols-outlined"> bookmark </span>
+            <span class="material-symbols-outlined">bookmark</span>
           </button>
         </div>
 
@@ -44,6 +44,19 @@
             #tag
           </li>
         </ul>
+
+        <!-- Add to Collection -->
+        <button
+          type="button"
+          class="add-to-collection-btn"
+          th:if="${myPictures == true and tab == 'favorites'}"
+          th:data-id="${picture.id}"
+          th:data-title="${picture.title}"
+          th:data-image="@{'/uploads/' + ${picture.imagePath}}"
+        >
+          <span class="material-symbols-outlined"> create_new_folder </span>
+          Add to collection
+        </button>
       </div>
     </article>
   </body>
