@@ -111,9 +111,14 @@ public class PictureRepository {
             args.add(pattern);
         }
 
-        // khusus halaman My Pictures: hanya gambar milik user tertentu
+        // khusus halaman My Pictures: gambar milik user, atau gambar yang difavoritkan user
         if (query.getUserId() != null) {
-            where += " AND CAST(p.user_id AS VARCHAR) = ?";
+            if (query.isFavoritesOnly()) {
+                where += " AND p.id IN (SELECT picture_id FROM favorites"
+                       + " WHERE CAST(user_id AS VARCHAR) = ?)";
+            } else {
+                where += " AND CAST(p.user_id AS VARCHAR) = ?";
+            }
             args.add(query.getUserId());
         }
 
@@ -200,4 +205,5 @@ public class PictureRepository {
                 pictureId, tagId);
         }
     }
+    
 }

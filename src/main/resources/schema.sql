@@ -36,6 +36,13 @@ ALTER TABLE pictures ADD COLUMN IF NOT EXISTS title VARCHAR(100) NOT NULL DEFAUL
 CREATE INDEX IF NOT EXISTS ix_pictures_user_id    ON pictures (user_id);        -- gambar milik user X
 CREATE INDEX IF NOT EXISTS ix_pictures_created_at ON pictures (created_at DESC); -- gallery terbaru dulu
 
+-- tabel favorite
+CREATE TABLE IF NOT EXISTS favorites (
+    user_id    INT NOT NULL REFERENCES users(id)    ON DELETE CASCADE,
+    picture_id INT NOT NULL REFERENCES pictures(id) ON DELETE CASCADE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, picture_id)
+);
 
 -- 4. picture_tags  (tabel penghubung)
 CREATE TABLE IF NOT EXISTS picture_tags (

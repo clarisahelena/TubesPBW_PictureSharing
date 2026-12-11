@@ -2,6 +2,7 @@ package com.example.picture_sharing.controller;
 
 import com.example.picture_sharing.model.*;
 import com.example.picture_sharing.repository.UserRepository;
+import com.example.picture_sharing.service.FavoriteService;
 import com.example.picture_sharing.service.PictureService;
 import jakarta.validation.Valid;
 import java.net.URLEncoder;
@@ -21,10 +22,13 @@ public class PictureController {
 
     private final PictureService service;
     private final UserRepository userRepository;
+    private final FavoriteService favoriteService;
 
-    public PictureController(PictureService service, UserRepository userRepository) {
+    public PictureController(PictureService service, UserRepository userRepository,
+            FavoriteService favoriteService) {
         this.service = service;
         this.userRepository = userRepository;
+        this.favoriteService = favoriteService;
     }
 
     // ngambil id user yang lagi login dari username-nya.
@@ -69,13 +73,17 @@ public class PictureController {
     @GetMapping("/my-pictures")
     public String myPictures(@RequestParam(required = false) String q,
             @RequestParam(name = "tags", required = false) List<String> tags,
+            @RequestParam(defaultValue = "uploads") String tab,
             @RequestParam(defaultValue = "1") int page,
             Model model, Principal principal) {
         String userId = currentUserId(principal);
         GalleryQuery query = new GalleryQuery(q, tags, userId, page, PAGE_SIZE);
+        // tab "favorites" = gambar yang difavoritkan, selain itu = gambar yang diupload sendiri
+        query.setFavoritesOnly(tab.equals("favorites"));
         fillGalleryModel(model, query, userId);
         model.addAttribute("basePath", "/my-pictures");
         model.addAttribute("myPictures", true);
+        model.addAttribute("tab", tab);
         // pakai template yang sama kayak gallery
         return "pictures/gallery";
     }
@@ -96,6 +104,10 @@ public class PictureController {
         model.addAttribute("allTags", service.getAllTags());
         model.addAttribute("currentUserId", userId);
 
+        // id gambar yang difavoritkan user ini (guest = kosong), buat ikon hati
+        model.addAttribute("favoriteIds",
+                userId == null ? List.of() : favoriteService.getFavoriteIds(userId));
+
         // q & tags yang udah di-encode, dipakai buat link paginasi
         String filter = "";
 
@@ -105,6 +117,11 @@ public class PictureController {
 
         for (String tagId : query.getTagIds()) {
             filter += "&tags=" + URLEncoder.encode(tagId, StandardCharsets.UTF_8);
+        }
+
+        // supaya pindah halaman tetap di tab favorit
+        if (query.isFavoritesOnly()) {
+            filter += "&tab=favorites";
         }
 
         model.addAttribute("filterQuery", filter);
