@@ -15,7 +15,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-// homepage (punya Ejan): banner, kategori populer, about us, statistik
+// homepage: banner, kategori populer, about us, statistik
 @Controller
 public class HomeController {
 

@@ -1,188 +1,125 @@
 <!doctype html>
 <html lang="id" xmlns:th="http://www.thymeleaf.org">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gallery</title>
 
-    <link
-      rel="stylesheet"
-      href="../../static/css/base.css"
-      th:href="@{/css/base.css}"
-    />
-    <link
-      rel="stylesheet"
-      href="../../static/css/gallery.css"
-      th:href="@{/css/gallery.css}"
-    />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery</title>
 
-    <script
-      src="../../static/js/favorite.js"
-      th:src="@{/js/favorite.js}"
-      defer
-    ></script>
+  <link rel="stylesheet" href="../../static/css/base.css" th:href="@{/css/base.css}" />
+  <link rel="stylesheet" href="../../static/css/gallery.css" th:href="@{/css/gallery.css}" />
 
-    <meta name="_csrf" th:content="${_csrf.token}" />
-    <meta name="_csrf_header" th:content="${_csrf.headerName}" />
-  </head>
+  <script src="../../static/js/favorite.js" th:src="@{/js/favorite.js}" defer></script>
 
-  <body>
-    <header
-      th:replace="~{fragments/layout :: layout(${myPictures == true ? 'my-pictures' : 'gallery'})}"
-    ></header>
+  <meta name="_csrf" th:content="${_csrf.token}" />
+  <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+</head>
 
-    <main class="gallery-page">
-      <!-- Notifikasi -->
-      <div
-        class="flash flash-success"
-        role="status"
-        th:if="${successMessage}"
-        th:text="${successMessage}"
-      ></div>
+<body>
+  <header th:replace="~{fragments/layout :: layout(${myPictures == true ? 'my-pictures' : 'gallery'})}"></header>
 
-      <div
-        class="flash flash-error"
-        role="alert"
-        th:if="${errorMessage}"
-        th:text="${errorMessage}"
-      ></div>
+  <main class="gallery-page">
+    <!-- Notifikasi -->
+    <div class="flash flash-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
 
-      <!-- Tab khusus My Pictures -->
-      <div class="picture-tabs" th:if="${myPictures == true}">
-        <a
-          th:href="@{/my-pictures(tab='uploads')}"
-          th:classappend="${tab != 'favorites'} ? 'active' : ''"
-          href="#"
-        >
-          Uploads
-        </a>
+    <div class="flash flash-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
 
-        <a
-          th:href="@{/my-pictures(tab='favorites')}"
-          th:classappend="${tab == 'favorites'} ? 'active' : ''"
-          href="#"
-        >
-          Saved
+    <!-- Tab khusus My Pictures -->
+    <div class="picture-tabs" th:if="${myPictures == true}">
+      <a th:href="@{/my-pictures(tab='uploads')}" th:classappend="${tab != 'favorites'} ? 'active' : ''" href="#">
+        Uploads
+      </a>
+
+      <a th:href="@{/my-pictures(tab='favorites')}" th:classappend="${tab == 'favorites'} ? 'active' : ''" href="#">
+        Saved
+      </a>
+    </div>
+
+    <!-- Filter tag -->
+    <form class="filter-bar" method="get" th:action="@{${basePath != null ? basePath : '/gallery'}}"
+      th:if="${!#lists.isEmpty(allTags)}">
+      <input type="hidden" name="tab" value="favorites" th:if="${tab == 'favorites'}" />
+
+      <input type="hidden" name="q" th:if="${!#strings.isEmpty(keyword)}" th:value="${keyword}" />
+
+      <fieldset class="filter-tags">
+        <legend>Filter tag</legend>
+
+        <label class="tag-chip" th:each="tag : ${allTags}">
+          <input type="checkbox" name="tags" th:value="${tag.id}"
+            th:checked="${selectedTags != null and #lists.contains(selectedTags, tag.id)}" />
+          <span th:text="'#' + ${tag.name}">#tag</span>
+        </label>
+      </fieldset>
+
+      <div class="filter-actions">
+        <button type="submit" class="btn-primary">Terapkan</button>
+
+        <a class="btn-link"
+          th:href="@{${basePath != null ? basePath : '/gallery'}(tab=${tab == 'favorites' ? 'favorites' : null})}">
+          Reset
         </a>
       </div>
+    </form>
 
-      <!-- Filter tag -->
-      <form
-        class="filter-bar"
-        method="get"
-        th:action="@{${basePath != null ? basePath : '/gallery'}}"
-        th:if="${!#lists.isEmpty(allTags)}"
-      >
-        <input
-          type="hidden"
-          name="tab"
-          value="favorites"
-          th:if="${tab == 'favorites'}"
-        />
+    <!-- Jumlah hasil pencarian -->
+    <p class="gallery-info" th:if="${!#strings.isEmpty(keyword) or !#lists.isEmpty(selectedTags)}">
+      <span th:text="${totalItems}">0</span> gambar ditemukan
+    </p>
 
-        <input
-          type="hidden"
-          name="q"
-          th:if="${!#strings.isEmpty(keyword)}"
-          th:value="${keyword}"
-        />
+    <!-- Gallery -->
+    <section class="gallery-masonry" aria-label="Galeri foto" th:if="${!#lists.isEmpty(pictures)}">
+      <th:block th:each="picture : ${pictures}">
+        <article th:replace="~{fragments/picture-card :: picture-card(${picture})}"></article>
+      </th:block>
+    </section>
 
-        <fieldset class="filter-tags">
-          <legend>Filter tag</legend>
+    <!-- Empty state -->
+    <div class="gallery-empty" th:if="${#lists.isEmpty(pictures)}">
+      <!-- Saved -->
+      <div class="picture-empty" th:if="${myPictures == true and tab == 'favorites'
+       and #strings.isEmpty(keyword) and #lists.isEmpty(selectedTags)}">
+        <span class="material-symbols-outlined empty-icon"> bookmark </span>
 
-          <label class="tag-chip" th:each="tag : ${allTags}">
-            <input
-              type="checkbox"
-              name="tags"
-              th:value="${tag.id}"
-              th:checked="${selectedTags != null and #lists.contains(selectedTags, tag.id)}"
-            />
-            <span th:text="'#' + ${tag.name}">#tag</span>
-          </label>
-        </fieldset>
+        <h2>Belum ada foto tersimpan</h2>
+        <p>Simpan foto yang kamu sukai dari Gallery.</p>
 
-        <div class="filter-actions">
-          <button type="submit" class="btn-primary">Terapkan</button>
-
-          <a
-            class="btn-link"
-            th:href="@{${basePath != null ? basePath : '/gallery'}(tab=${tab == 'favorites' ? 'favorites' : null})}"
-          >
-            Reset
-          </a>
-        </div>
-      </form>
-
-      <!-- Jumlah hasil pencarian -->
-      <p
-        class="gallery-info"
-        th:if="${!#strings.isEmpty(keyword) or !#lists.isEmpty(selectedTags)}"
-      >
-        <span th:text="${totalItems}">0</span> gambar ditemukan
-      </p>
-
-      <!-- Gallery -->
-      <section
-        class="gallery-masonry"
-        aria-label="Galeri foto"
-        th:if="${!#lists.isEmpty(pictures)}"
-      >
-        <th:block th:each="picture : ${pictures}">
-          <article
-            th:replace="~{fragments/picture-card :: picture-card(${picture})}"
-          ></article>
-        </th:block>
-      </section>
-
-      <!-- Empty state -->
-      <div class="gallery-empty" th:if="${#lists.isEmpty(pictures)}">
-        <!-- Saved -->
-        <div
-          class="picture-empty"
-          th:if="${myPictures == true and tab == 'favorites'
-       and #strings.isEmpty(keyword) and #lists.isEmpty(selectedTags)}"
-        >
-          <span class="material-symbols-outlined empty-icon"> bookmark </span>
-
-          <h2>Belum ada foto tersimpan</h2>
-          <p>Simpan foto yang kamu sukai dari Gallery.</p>
-
-          <a class="btn-primary" th:href="@{/gallery}"> Explore Gallery </a>
-        </div>
-
-        <!-- Uploads -->
-        <div
-          class="picture-empty"
-          th:if="${myPictures == true and tab != 'favorites'
-       and #strings.isEmpty(keyword) and #lists.isEmpty(selectedTags)}"
-        >
-          <span class="material-symbols-outlined empty-icon">
-            photo_library
-          </span>
-
-          <h2>Belum ada foto</h2>
-          <p>Mulai koleksimu dengan mengunggah foto pertama.</p>
-
-          <a class="btn-primary" th:href="@{/pictures/new}"> Upload foto </a>
-        </div>
-
-        <!-- Pencarian tidak ditemukan -->
-        <div
-          class="picture-empty"
-          th:if="${myPictures != true or !#strings.isEmpty(keyword)
-       or !#lists.isEmpty(selectedTags)}"
-        >
-          <span class="material-symbols-outlined empty-icon"> search_off </span>
-
-          <h2>Tidak ada gambar yang cocok</h2>
-          <p>Coba gunakan kata kunci atau filter tag lainnya.</p>
-        </div>
+        <a class="btn-primary" th:href="@{/gallery}"> Explore Gallery </a>
       </div>
 
-      <!-- Pagination -->
-      <nav th:replace="~{fragments/pagination :: pagination}"></nav>
-    </main>
+      <!-- Uploads -->
+      <div class="picture-empty" th:if="${myPictures == true and tab != 'favorites'
+       and #strings.isEmpty(keyword) and #lists.isEmpty(selectedTags)}">
+        <span class="material-symbols-outlined empty-icon">
+          photo_library
+        </span>
 
-    <footer th:replace="~{fragments/footer :: footer}"></footer>
-  </body>
+        <h2>Belum ada foto</h2>
+        <p>Mulai koleksimu dengan mengunggah foto pertama.</p>
+
+        <a class="btn-primary" th:href="@{/pictures/new}"> Upload foto </a>
+      </div>
+
+      <!-- Pencarian tidak ditemukan -->
+      <div class="picture-empty" th:if="${myPictures != true or !#strings.isEmpty(keyword)
+       or !#lists.isEmpty(selectedTags)}">
+        <span class="material-symbols-outlined empty-icon"> search_off </span>
+
+        <h2>Tidak ada gambar yang cocok</h2>
+        <p>Coba gunakan kata kunci atau filter tag lainnya.</p>
+      </div>
+    </div>
+
+    <form sec:authorize="hasRole('ADMIN')" method="post" th:action="@{/admin/pictures/{id}/delete(id=${picture.id})}"
+      data-confirm="Delete this picture? This cannot be undone.">
+      <button type="submit" class="btn-danger">Delete (admin)</button>
+    </form>
+
+    <!-- Pagination -->
+    <nav th:replace="~{fragments/pagination :: pagination}"></nav>
+  </main>
+
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+
 </html>
