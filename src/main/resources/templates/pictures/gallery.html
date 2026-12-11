@@ -158,8 +158,8 @@
 
       <!-- Gallery -->
       <section
-        class="gallery-masonry"
-        th:classappend="${myPictures == true and tab == 'favorites'} ? 'gallery-card-grid' : ''"
+        class="gallery-card-grid"
+        th:classappend="${myPictures != true} ? 'public-gallery-grid' : ''"
         aria-label="Galeri foto"
         th:if="${!#lists.isEmpty(pictures) and tab != 'collections'}"
       >
