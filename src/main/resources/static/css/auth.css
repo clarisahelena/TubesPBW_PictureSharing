@@ -151,6 +151,47 @@ body {
                 font-size: 0.8rem;
                 color: var(--burgundy);
             }
+
+            .auth-hint {
+                margin-top: 0.3rem;
+                font-size: 0.8rem;
+                color: #6b6b6b;
+
+                &:empty {
+                    display: none;
+                }
+
+                &.success {
+                    color: #2f5d34;
+                }
+
+                &.error {
+                    color: var(--burgundy);
+                }
+            }
+
+            .auth-rules {
+                margin-top: 0.3rem;
+                list-style: none;
+                font-size: 0.8rem;
+                color: #6b6b6b;
+
+                li::before {
+                    content: "• ";
+                }
+
+                li.valid {
+                    color: #2f5d34;
+
+                    &::before {
+                        content: "✓ ";
+                    }
+                }
+
+                li.invalid {
+                    color: var(--burgundy);
+                }
+            }
         }
     }
 

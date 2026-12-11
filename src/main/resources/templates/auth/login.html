@@ -25,24 +25,32 @@
     <main class="auth-page">
         <section class="auth-card">
             <div class="auth-heading">
-                <p class="auth-eyebrow">Tapeer</p>
                 <h1>Log into your account</h1>
             </div>
 
-            <div class="auth-response" th:if="${successMessage != null or param.error != null or param.logout != null}">
-                <p th:if="${successMessage}" th:text="${successMessage}"></p>
-                <p th:if="${param.error}">Wrong username or password.</p>
-                <p th:if="${param.logout}">You have been logged out.</p>
+            <div class="auth-response auth-response--success" th:if="${successMessage != null}" role="status">
+                <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                <p th:text="${successMessage}">Account created.</p>
+            </div>
+            <div class="auth-response auth-response--error" th:if="${param.error != null}" role="alert">
+                <span class="material-symbols-outlined" aria-hidden="true">error</span>
+                <p>Wrong username or password.</p>
+            </div>
+            <div class="auth-response auth-response--info" th:if="${param.logout != null}" role="status">
+                <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+                <p>You have been logged out.</p>
             </div>
             
             <form class="auth-form" th:action="@{/login}" method="post">
                 <div class="auth-field">
                     <label for="username">Username</label>
-                    <input type="text" id="username" name="username" placeholder="e.g. kimoru_s" required>
+                    <input type="text" id="username" name="username" placeholder="e.g. kimoru_s"
+                           maxlength="50" autocomplete="username" autofocus required>
                 </div>
                 <div class="auth-field">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    <input type="password" id="password" name="password" placeholder="Enter your password"
+                           autocomplete="current-password" required>
                 </div>
                 <button type="submit">Log in to gallery →</button>
             </form>
