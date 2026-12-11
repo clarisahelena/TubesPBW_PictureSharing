@@ -1,0 +1,86 @@
+.admin-page {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 12px 24px;
+
+    h1 {
+        margin-bottom: 12px;
+        font-size: 1.6rem;
+        color: var(--ink-navy);
+    }
+
+    .admin-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        padding: 12px 16px;
+        border: 1px solid #cfc29d;
+        border-radius: 12px;
+        background: #f8f3e4;
+
+        input,
+        select {
+            padding: 8px 12px;
+            border: 1px solid #cfc29d;
+            border-radius: 8px;
+            background: #fff;
+            font: inherit;
+        }
+
+        input {
+            flex: 1;
+            min-width: 200px;
+        }
+    }
+
+    .admin-info {
+        margin-bottom: 12px;
+        font-size: 0.9rem;
+        color: #4a586a;
+    }
+
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #cfc29d;
+        background: #f8f3e4;
+
+        th,
+        td {
+            padding: 10px 16px;
+            border-bottom: 1px solid #cfc29d;
+            text-align: left;
+        }
+
+        th {
+            background: #dfd2ae;
+            font-size: 0.85rem;
+            color: var(--ink-navy);
+        }
+
+        td:last-child {
+            text-align: right;
+        }
+    }
+
+    .admin-empty {
+        padding: 48px 0;
+        text-align: center;
+        color: #4a586a;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-page {
+        padding: 12px;
+
+        .admin-table {
+            th,
+            td {
+                padding: 8px;
+            }
+        }
+    }
+}

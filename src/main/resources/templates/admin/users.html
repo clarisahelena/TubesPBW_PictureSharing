@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users</title>
+    <link rel="stylesheet" href="../../static/css/base.css" th:href="@{/css/base.css}">
+    <link rel="stylesheet" href="../../static/css/admin.css" th:href="@{/css/admin.css}">
+</head>
+
+<body>
+    <header th:replace="~{fragments/layout :: layout('admin-users')}"></header>
+
+    <main class="admin-page">
+        <h1>Users</h1>
+
+        <!-- messages after deleting (styles from base.css) -->
+        <div class="flash flash-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
+        <div class="flash flash-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+        <!-- search + sort -->
+        <form class="admin-toolbar" th:action="@{/admin/users}" method="get">
+            <input type="search" name="search" th:value="${keyword}" placeholder="Search username or name">
+            <select name="sort" aria-label="Sort by">
+                <option value="username" th:selected="${sort == 'username'}">Username</option>
+                <option value="name" th:selected="${sort == 'name'}">Full name</option>
+            </select>
+            <select name="order" aria-label="Order">
+                <option value="asc" th:selected="${order == 'asc'}">A–Z</option>
+                <option value="desc" th:selected="${order == 'desc'}">Z–A</option>
+            </select>
+            <button type="submit" class="btn-primary">Search</button>
+            <a class="btn-link" th:href="@{/admin/users}">Reset</a>
+        </form>
+
+        <p class="admin-info" th:text="${totalItems} + ' users'">0 users</p>
+
+        <table class="admin-table" th:unless="${#lists.isEmpty(users)}">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Full name</th>
+                    <th>Role</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="u : ${users}">
+                    <td th:text="${u.username}">username</td>
+                    <td th:text="${u.fullName}">Full Name</td>
+                    <td th:text="${u.role}">USER</td>
+                    <td>
+                        <!-- POST form, so Spring adds the CSRF token -->
+                        <form th:action="@{/admin/users/{id}/delete(id=${u.id})}" method="post"
+                              onsubmit="return confirm('Delete this user and all their pictures?');">
+                            <button type="submit" class="btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="admin-empty" th:if="${#lists.isEmpty(users)}">No users found.</p>
+
+        <!-- Sasa's pagination fragment; it needs basePath and filterQuery -->
+        <th:block th:with="basePath='/admin/users',
+                           filterQuery=${'&sort=' + sort + '&order=' + order
+                                         + (#strings.isEmpty(keyword) ? '' : '&search=' + #uris.escapeQueryParam(keyword))}">
+            <nav th:replace="~{fragments/pagination :: pagination}"></nav>
+        </th:block>
+    </main>
+</body>
+</html>
