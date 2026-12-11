@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const slides = banner.querySelectorAll(".banner-slide");
     const categoryWord = banner.querySelector(".banner-category");
     const tagLinks = banner.querySelectorAll(".home-tags .tags");
+    const tagIds = window.TAG_IDS || {};
 
     let current = 0;
     let timer = null;
@@ -24,6 +25,9 @@ document.addEventListener("DOMContentLoaded", () => {
         tagLinks.forEach((link, i) => {
             link.textContent = "#" + (tags[i] || "");
             link.hidden = !tags[i];
+
+            const id = tagIds[tags[i]];
+            link.href = id ? "/gallery?tags=" + id : "/gallery";
         });
     }
 

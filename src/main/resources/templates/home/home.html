@@ -14,6 +14,9 @@
             href="../../static/css/home.css"
             th:href="@{/css/home.css}"
         />
+        <script th:inline="javascript">
+            window.TAG_IDS = /*[[${tagIds}]]*/ {};
+        </script>
         <script
             src="../../static/js/home.js"
             th:src="@{/js/home.js}"
@@ -81,19 +84,64 @@
                         <h2>Customize Your Categories</h2>
                     </div>
 
-                    <div class="home-cards" th:unless="${#lists.isEmpty(categories)}">
-                        <a class="home-card" th:each="c : ${categories}" th:href="@{/gallery(tags=${c.id})}">
-                            <img th:if="${c.imagePath != null}" th:src="@{/uploads/{f}(f=${c.imagePath})}" alt="" loading="lazy">
-                            <span class="home-card-count" th:text="${c.total} + (${c.total == 1} ? ' work' : ' works')">0 works</span>
+                    <div class="home-cards">
+                        <a class="home-card" th:href="${tagIds['sunset'] != null} ? @{/gallery(tags=${tagIds['sunset']})} : @{/gallery}" href="#">
+                            <img th:src="@{/uploads/sample1.png}" src="../../../../uploads/sample1.png" alt="" loading="lazy">
                             <span class="home-card-label">
-                                <span class="home-card-name" th:text="'#' + ${c.name}">#tag</span>
+                                <span class="home-card-name">#sunset</span>
+                                <span class="home-card-arrow material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                            </span>
+                        </a>
+                        <a class="home-card" th:href="${tagIds['beach'] != null} ? @{/gallery(tags=${tagIds['beach']})} : @{/gallery}" href="#">
+                            <img th:src="@{/uploads/sample2.png}" src="../../../../uploads/sample2.png" alt="" loading="lazy">
+                            <span class="home-card-label">
+                                <span class="home-card-name">#beach</span>
+                                <span class="home-card-arrow material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                            </span>
+                        </a>
+                        <a class="home-card" th:href="${tagIds['mountain'] != null} ? @{/gallery(tags=${tagIds['mountain']})} : @{/gallery}" href="#">
+                            <img th:src="@{/uploads/sample3.png}" src="../../../../uploads/sample3.png" alt="" loading="lazy">
+                            <span class="home-card-label">
+                                <span class="home-card-name">#mountain</span>
+                                <span class="home-card-arrow material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                            </span>
+                        </a>
+                        <a class="home-card" th:href="${tagIds['city'] != null} ? @{/gallery(tags=${tagIds['city']})} : @{/gallery}" href="#">
+                            <img th:src="@{/uploads/sample4.png}" src="../../../../uploads/sample4.png" alt="" loading="lazy">
+                            <span class="home-card-label">
+                                <span class="home-card-name">#city</span>
+                                <span class="home-card-arrow material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                            </span>
+                        </a>
+                        <a class="home-card" th:href="${tagIds['food'] != null} ? @{/gallery(tags=${tagIds['food']})} : @{/gallery}" href="#">
+                            <img th:src="@{/uploads/sample5.png}" src="../../../../uploads/sample5.png" alt="" loading="lazy">
+                            <span class="home-card-label">
+                                <span class="home-card-name">#food</span>
+                                <span class="home-card-arrow material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                            </span>
+                        </a>
+                        <a class="home-card" th:href="${tagIds['cat'] != null} ? @{/gallery(tags=${tagIds['cat']})} : @{/gallery}" href="#">
+                            <img th:src="@{/uploads/sample6.png}" src="../../../../uploads/sample6.png" alt="" loading="lazy">
+                            <span class="home-card-label">
+                                <span class="home-card-name">#cat</span>
+                                <span class="home-card-arrow material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                            </span>
+                        </a>
+                        <a class="home-card" th:href="${tagIds['nature'] != null} ? @{/gallery(tags=${tagIds['nature']})} : @{/gallery}" href="#">
+                            <img th:src="@{/uploads/sample7.jpg}" src="../../../../uploads/sample7.jpg" alt="" loading="lazy">
+                            <span class="home-card-label">
+                                <span class="home-card-name">#nature</span>
+                                <span class="home-card-arrow material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                            </span>
+                        </a>
+                        <a class="home-card" th:href="${tagIds['street'] != null} ? @{/gallery(tags=${tagIds['street']})} : @{/gallery}" href="#">
+                            <img th:src="@{/uploads/sample8.jpg}" src="../../../../uploads/sample8.jpg" alt="" loading="lazy">
+                            <span class="home-card-label">
+                                <span class="home-card-name">#street</span>
                                 <span class="home-card-arrow material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                             </span>
                         </a>
                     </div>
-                    <p class="home-empty" th:if="${#lists.isEmpty(categories)}">
-                        No categories yet. Upload a picture with tags to start one.
-                    </p>
 
                     <a class="home-more" th:href="@{/gallery}">Browse the full gallery</a>
                 </div>
@@ -143,16 +191,6 @@
                             Here, you can explore freely, learn techniques from one another, and discover fresh perspectives
                             on the world’s beauty, without the distraction of noisy algorithms.
                         </p>
-                        <div class="home-stats">
-                            <div>
-                                <strong th:text="${totalPictures}">0</strong>
-                                <span>Pictures shared</span>
-                            </div>
-                            <div>
-                                <strong th:text="${totalTags}">0</strong>
-                                <span>Tags</span>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </section>
@@ -174,7 +212,7 @@
             </section>
         </main>
 
-        <footer class="home-footer">
+        <div class="home-footer">
             <div class="home-section-inner">
                 <div class="home-footer-grid">
                     <div>
@@ -202,11 +240,9 @@
                         <a href="#about-us">Our values</a>
                     </div>
                 </div>
-                <div class="home-footer-bottom">
-                    <p>© 2026 Picture Sharing. All rights reserved.</p>
-                    <div><p>Privacy Policy</p><p>Terms of Service</p></div>
-                </div>
             </div>
-        </footer>
+        </div>
+
+        <footer th:replace="~{fragments/footer :: footer}"></footer>
     </body>
 </html>

@@ -15,7 +15,15 @@ INSERT INTO tags (name) VALUES
     ('mountain'),
     ('city'),
     ('food'),
-    ('cat')
+    ('cat'),
+    ('goldenhour'),
+    ('weekend'),
+    ('morning'),
+    ('hiking'),
+    ('night'),
+    ('lights'),
+    ('nature'),
+    ('street')
 ON CONFLICT DO NOTHING;   
 
 -- 3. Pictures
@@ -27,7 +35,9 @@ FROM (VALUES
     ('sheryl', 'sample3.png', 'Mountain view in the morning'),
     ('sheryl', 'sample4.png', 'City lights at night'),
     ('ejan',   'sample5.png', 'Dinner with friends'),
-    ('sasa',   'sample6.png', 'Cat sleeping on the sofa')
+    ('sasa',   'sample6.png', 'Cat sleeping on the sofa'),
+    ('ejan',   'sample7.jpg', 'Wildflower meadow below the mountains'),
+    ('ejan',   'sample8.jpg', 'Busy city street between skyscrapers')
 ) AS v (username, image_path, description)
 JOIN users u ON u.username = v.username
 WHERE NOT EXISTS (
@@ -48,7 +58,16 @@ FROM (VALUES
     ('sample3.png', 'vacation'),
     ('sample4.png', 'city'),
     ('sample5.png', 'food'),
-    ('sample6.png', 'cat')
+    ('sample6.png', 'cat'),
+    ('sample1.png', 'goldenhour'),
+    ('sample2.png', 'weekend'),
+    ('sample3.png', 'morning'),
+    ('sample3.png', 'hiking'),
+    ('sample4.png', 'night'),
+    ('sample4.png', 'lights'),
+    ('sample7.jpg', 'nature'),
+    ('sample8.jpg', 'street'),
+    ('sample8.jpg', 'city')
 ) AS v (image_path, tag_name)
 JOIN pictures p ON p.image_path = v.image_path
 JOIN tags t     ON t.name = v.tag_name

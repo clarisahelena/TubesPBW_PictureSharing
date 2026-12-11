@@ -1,18 +1,13 @@
 /* Homepage (Ejan) - from Figma "Beranda" */
 
 :root {
-    --cream-1: #fff9ee;
-    --cream-2: #fdf3d7;
-    --cream-3: #f8edd2;
-    --cream-4: #f2e8cc;
-    --cream-5: #ece2c7;
-    --muted: #44474c;
-    --wine: #904857;
-    --deep-navy: #051528;
+    --cream-light: #fff9ee;
+    --cream: #f8edd2;
+    --muted: #4a586a;
 }
 
 .home-body {
-    background: var(--cream-1);
+    background: var(--cream-light);
 }
 
 .home-section-inner {
@@ -24,7 +19,7 @@
     a:focus-visible,
     button:focus-visible,
     input:focus-visible {
-        outline: 2px solid var(--wine);
+        outline: 2px solid var(--burgundy);
         outline-offset: 2px;
     }
 }
@@ -76,7 +71,7 @@
         font-size: 50px;
         line-height: 1.1;
         letter-spacing: -1.2px;
-        color: var(--cream-1);
+        color: var(--cream-light);
     }
 
     .banner-subtitle {
@@ -97,7 +92,7 @@
             border-radius: 9999px;
             background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(12px);
-            color: var(--cream-1);
+            color: var(--cream-light);
             font-size: 12px;
             font-weight: 600;
             line-height: 16px;
@@ -135,7 +130,7 @@
             background: rgba(242, 232, 204, 0.85);
             font: inherit;
             font-size: 14px;
-            color: var(--deep-navy);
+            color: var(--ink-navy);
 
             &::placeholder {
                 color: rgba(68, 71, 76, 0.7);
@@ -154,7 +149,7 @@
         border: 0;
         border-radius: 50%;
         background: rgba(255, 249, 238, 0.1);
-        color: var(--cream-1);
+        color: var(--cream-light);
         cursor: pointer;
         transition: background-color 0.2s;
 
@@ -191,7 +186,7 @@
         h2 {
             font-size: 30px;
             line-height: 36px;
-            color: var(--deep-navy);
+            color: var(--ink-navy);
         }
     }
 
@@ -207,7 +202,7 @@
         flex: 0 0 264px;
         height: 182px;
         overflow: hidden;
-        border: 1px solid var(--cream-4);
+        border: 1px solid var(--cream);
         border-radius: 16px;
         background: var(--ink-navy);
         text-decoration: none;
@@ -258,7 +253,7 @@
         font-family: var(--font-serif);
         font-size: 18px;
         line-height: 28px;
-        color: var(--deep-navy);
+        color: var(--ink-navy);
         white-space: nowrap;
         text-overflow: ellipsis;
     }
@@ -270,9 +265,9 @@
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        background: var(--cream-5);
+        background: var(--parchment);
         font-size: 16px;
-        color: var(--deep-navy);
+        color: var(--ink-navy);
     }
 
     .home-empty {
@@ -286,15 +281,15 @@
         margin: 19px auto 0;
         padding: 12px 32px;
         border-radius: 9999px;
-        background: var(--cream-5);
+        background: var(--parchment);
         font-size: 14px;
         font-weight: 700;
-        color: var(--deep-navy);
+        color: var(--ink-navy);
         text-decoration: none;
         transition: background-color 0.2s;
 
         &:hover {
-            background: var(--cream-4);
+            background: var(--cream);
         }
     }
 }
@@ -303,7 +298,7 @@
 .home-about {
     padding: 40px 32px 56px;
     border-block: 1px solid rgba(242, 232, 204, 0.8);
-    background: var(--cream-2);
+    background: var(--cream);
 
     .home-about-head {
         margin-bottom: 40px;
@@ -312,7 +307,7 @@
         h2 {
             font-size: 30px;
             line-height: 36px;
-            color: var(--deep-navy);
+            color: var(--ink-navy);
         }
 
         p {
@@ -352,18 +347,19 @@
 
         &.home-about-card--navy {
             background: var(--ink-navy);
-            color: var(--cream-1);
+            color: var(--cream-light);
 
             p {
                 font-weight: 700;
-                color: var(--cream-5);
+                color: var(--parchment);
             }
         }
 
         &.home-about-card--cream {
-            border: 1px solid var(--cream-4);
-            background: var(--cream-5);
-            color: var(--deep-navy);
+            box-shadow: none;
+            border: 1px solid #cfc29d;
+            background: var(--parchment);
+            color: var(--ink-navy);
 
             p {
                 color: var(--muted);
@@ -371,8 +367,8 @@
         }
 
         &.home-about-card--wine {
-            background: var(--wine);
-            color: var(--cream-1);
+            background: var(--burgundy);
+            color: var(--cream-light);
 
             p {
                 color: #ffd9de;
@@ -401,7 +397,7 @@
             height: 440px;
             object-fit: cover;
             border-radius: 24px;
-            background: var(--cream-3);
+            background: var(--cream);
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
         }
     }
@@ -416,7 +412,7 @@
             font-weight: 700;
             letter-spacing: 1.2px;
             text-transform: uppercase;
-            color: var(--wine);
+            color: var(--burgundy);
         }
 
         h2 {
@@ -424,7 +420,7 @@
             font-size: 36px;
             line-height: 40px;
             letter-spacing: -0.9px;
-            color: var(--deep-navy);
+            color: var(--ink-navy);
         }
 
         p:not(.home-eyebrow) {
@@ -434,48 +430,20 @@
             color: var(--muted);
         }
     }
-
-    .home-stats {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 11px;
-        margin-top: 12px;
-        padding: 16px 21px;
-        border: 1px solid var(--cream-4);
-        border-radius: 16px;
-        background: var(--cream-3);
-        text-align: center;
-
-        strong {
-            display: block;
-            font-family: var(--font-serif);
-            font-size: 30px;
-            font-weight: 400;
-            line-height: 36px;
-            color: var(--deep-navy);
-        }
-
-        span {
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.55px;
-            color: var(--muted);
-        }
-    }
 }
 
 /* ---------- Share your photos ---------- */
 .home-cta {
     padding: 41px 32px 48px;
-    border-top: 1px solid var(--cream-5);
-    background: var(--cream-4);
+    border-top: 1px solid var(--parchment);
+    background: var(--cream);
     text-align: center;
 
     h2 {
         font-size: 36px;
         line-height: 40px;
         letter-spacing: -0.9px;
-        color: var(--deep-navy);
+        color: var(--ink-navy);
     }
 
     p {
@@ -501,13 +469,13 @@
     justify-content: center;
     gap: 8px;
     padding: 12px 28px;
-    border: 1px solid var(--cream-4);
+    border: 1px solid var(--cream);
     border-radius: 9999px;
     background: #fff;
     font-size: 14px;
     font-weight: 700;
     line-height: 20px;
-    color: var(--deep-navy);
+    color: var(--ink-navy);
     text-decoration: none;
     transition: background-color 0.2s;
 
@@ -516,12 +484,12 @@
     }
 
     &:hover {
-        background: var(--cream-1);
+        background: var(--cream-light);
     }
 
     &.home-btn--primary {
-        border-color: var(--wine);
-        background: var(--wine);
+        border-color: var(--burgundy);
+        background: var(--burgundy);
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         color: #fff;
 
@@ -533,9 +501,9 @@
 
 /* ---------- Footer ---------- */
 .home-footer {
-    padding: 48px 32px 0;
-    border-top: 1px solid var(--cream-4);
-    background: var(--cream-3);
+    padding: 48px 32px 40px;
+    border-top: 1px solid #cfc29d;
+    background: var(--cream);
     font-size: 12px;
     color: var(--muted);
 
@@ -550,7 +518,7 @@
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.6px;
-            color: var(--deep-navy);
+            color: var(--ink-navy);
         }
 
         a,
@@ -563,7 +531,7 @@
         }
 
         a:hover {
-            color: var(--wine);
+            color: var(--burgundy);
         }
     }
 
@@ -571,26 +539,16 @@
         font-family: var(--font-serif);
         font-size: 18px;
         line-height: 28px;
-        color: var(--deep-navy) !important;
-    }
-
-    .home-footer-bottom {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 8px 24px;
-        margin-top: 40px;
-        padding: 12px 0 24px;
-        border-top: 1px solid var(--cream-4);
-
-        div {
-            display: flex;
-            gap: 24px;
-        }
+        color: var(--ink-navy) !important;
     }
 }
 
+.home-footer + .site-footer {
+    background: var(--cream);
+}
+
 /* ---------- Mobile ---------- */
+
 @media (max-width: 768px) {
     .home-banner {
         height: 520px;
