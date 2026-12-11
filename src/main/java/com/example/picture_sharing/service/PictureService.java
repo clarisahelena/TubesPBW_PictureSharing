@@ -98,4 +98,6 @@ public class PictureService {
         storage.delete(picture.getImagePath());   // database sukses -> hapus file
         return true;
     }
+
+    
 }

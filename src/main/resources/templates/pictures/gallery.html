@@ -14,10 +14,14 @@
       href="../../static/css/gallery.css"
       th:href="@{/css/gallery.css}"
     />
+
+    <!-- token CSRF, dipakai favorite.js untuk request POST -->
+    <meta name="_csrf" th:content="${_csrf.token}" />
+    <meta name="_csrf_header" th:content="${_csrf.headerName}" />
   </head>
   <body>
     <header th:replace="~{fragments/layout :: layout(${myPictures == true ? 'my-pictures' : 'gallery'})}"></header>
-    
+
     <main class="gallery-page">
       <!-- pesan dari redirect (upload/edit/hapus berhasil, dll.) -->
       <div
@@ -33,6 +37,22 @@
         th:text="${errorMessage}"
       ></div>
 
+      <!-- tab khusus halaman My Pictures -->
+      <div class="tabs" th:if="${myPictures == true}">
+        <a
+          th:href="@{/my-pictures}"
+          th:classappend="${tab != 'favorites'} ? 'active'"
+          href="#"
+          >Foto Saya</a
+        >
+        <a
+          th:href="@{/my-pictures(tab='favorites')}"
+          th:classappend="${tab == 'favorites'} ? 'active'"
+          href="#"
+          >Foto Favorit</a
+        >
+      </div>
+
       <!-- filter tag. kata kunci pencarian (q) dibawa lewat input hidden -->
       <form
         class="filter-bar"
@@ -40,6 +60,13 @@
         th:action="@{${basePath != null ? basePath : '/gallery'}}"
         th:if="${!#lists.isEmpty(allTags)}"
       >
+        <!-- supaya filter tag tidak membuat tab kembali ke Foto Saya -->
+        <input
+          type="hidden"
+          name="tab"
+          value="favorites"
+          th:if="${tab == 'favorites'}"
+        />
         <input
           type="hidden"
           name="q"
@@ -62,7 +89,7 @@
           <button type="submit" class="btn-primary">Terapkan</button>
           <a
             class="btn-link"
-            th:href="@{${basePath != null ? basePath : '/gallery'}}"
+            th:href="@{${basePath != null ? basePath : '/gallery'}(tab=${tab == 'favorites' ? 'favorites' : null})}"
             >Reset</a
           >
         </div>
@@ -81,6 +108,19 @@
         th:if="${!#lists.isEmpty(pictures)}"
       >
         <div class="gallery-item" th:each="picture : ${pictures}">
+          <!-- tombol favorit, hanya untuk user yang sudah login -->
+          <button
+            type="button"
+            class="fav-btn"
+            th:if="${currentUserId != null}"
+            th:data-id="${picture.id}"
+            th:classappend="${#lists.contains(favoriteIds, picture.id)} ? 'active'"
+            th:text="${#lists.contains(favoriteIds, picture.id)} ? '♥' : '♡'"
+            aria-label="Favorit"
+          >
+            ♡
+          </button>
+
           <a th:href="@{/pictures/{id}(id=${picture.id})}" href="detail.html">
             <img src="../../../../../uploads/sample1.png" th:src="@{'/uploads/' + ${picture.imagePath}}"
               th:alt="${picture.title}"
@@ -100,12 +140,18 @@
         </div>
       </section>
 
-      <p class="gallery-empty" th:if="${#lists.isEmpty(pictures)}">Tidak ada gambar yang cocok.</p>
+      <p class="gallery-empty" th:if="${#lists.isEmpty(pictures) and tab == 'favorites'}">
+        Belum ada foto favorit.
+      </p>
+      <p class="gallery-empty" th:if="${#lists.isEmpty(pictures) and tab != 'favorites'}">
+        Tidak ada gambar yang cocok.
+      </p>
 
       <nav th:replace="~{fragments/pagination :: pagination}"></nav>
     </main>
 
     <footer th:replace="~{fragments/footer :: footer}"></footer>
 
+    <script th:src="@{/js/favorite.js}"></script>
   </body>
 </html>

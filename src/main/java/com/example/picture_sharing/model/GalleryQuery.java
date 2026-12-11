@@ -43,4 +43,14 @@ public class GalleryQuery {
     public int getSize() {
         return size;
     }
+
+    private boolean favoritesOnly;   // true = tampilkan gambar yang difavoritkan userId
+
+    public boolean isFavoritesOnly() {
+        return favoritesOnly;
+    }
+
+    public void setFavoritesOnly(boolean favoritesOnly) {
+        this.favoritesOnly = favoritesOnly;
+    }
 }
