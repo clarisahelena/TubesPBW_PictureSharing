@@ -1,96 +1,78 @@
 <!doctype html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Tags</title>
-
-    <link rel="stylesheet" th:href="@{/css/base.css}" />
-    <link rel="stylesheet" th:href="@{/css/admin.css}" />
-    <script th:src="@{/js/admin.js}" defer></script>
+    <link rel="stylesheet" href="../../static/css/base.css" th:href="@{/css/base.css}">
+    <link rel="stylesheet" href="../../static/css/admin.css" th:href="@{/css/admin.css}">
 </head>
 
 <body>
     <header th:replace="~{fragments/layout :: layout('admin-tags')}"></header>
 
     <main class="admin-page">
-        <!-- pesan dari flash (sukses / gagal) -->
-        <div class="flash flash-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
-        <div class="flash flash-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
-
         <div class="admin-head">
             <h1>Manage Tags</h1>
             <a class="btn-link" th:href="@{/admin/tags/stats}">View statistics &rarr;</a>
         </div>
 
-        <!-- tambah tag baru. server juga ngecek nama harus unik -->
-        <form class="admin-add" method="post" th:action="@{/admin/tags}">
-            <input type="text" name="name" maxlength="50" required placeholder="New tag name"
-                aria-label="New tag name" />
+        <!-- pop up -->
+        <div class="flash flash-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
+        <div class="flash flash-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+        <!-- add a tag -->
+        <form class="admin-toolbar" th:action="@{/admin/tags}" method="post">
+            <input type="text" name="name" maxlength="50" required placeholder="New tag name" aria-label="New tag name">
             <button type="submit" class="btn-primary">Add tag</button>
         </form>
 
-        <!-- cari dan urutkan (A-Z / Z-A) -->
-        <form class="admin-search" method="get" th:action="@{/admin/tags}">
-            <input type="search" name="search" placeholder="Search tags..." th:value="${keyword}"
-                aria-label="Search tags" />
-            <select name="order" aria-label="Sort order">
-                <option value="asc" th:selected="${order == 'asc'}">Name (A to Z)</option>
-                <option value="desc" th:selected="${order == 'desc'}">Name (Z to A)</option>
+        <!-- search + order -->
+        <form class="admin-toolbar" th:action="@{/admin/tags}" method="get">
+            <input type="search" name="search" th:value="${keyword}" placeholder="Search tags" aria-label="Search tags">
+            <select name="order" aria-label="Order">
+                <option value="asc" th:selected="${order == 'asc'}">A–Z</option>
+                <option value="desc" th:selected="${order == 'desc'}">Z–A</option>
             </select>
-            <button type="submit" class="btn-primary">Apply</button>
+            <button type="submit" class="btn-primary">Search</button>
             <a class="btn-link" th:href="@{/admin/tags}">Reset</a>
         </form>
 
-        <p class="admin-info"><span th:text="${totalItems}">0</span> tags found</p>
+        <!-- num tags -->
+        <p class="admin-info" th:text="${totalItems} + ' tags'">0 tags</p>
 
-        <!-- daftar tag -->
-        <div class="admin-table-wrap" th:if="${!#lists.isEmpty(tags)}">
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th>Tag</th>
-                        <th class="col-action">Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr th:each="tag : ${tags}">
-                        <td th:text="'#' + ${tag.name}">#tag</td>
-                        <td class="col-action">
-                            <!-- hapus tag cuma lepas dari gambar, gambarnya tetap ada -->
-                            <form method="post" th:action="@{/admin/tags/{id}/delete(id=${tag.id})}"
-                                data-confirm="Delete this tag? Pictures with this tag will NOT be deleted.">
-                                <button type="submit" class="btn-danger">Delete</button>
-                            </form>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+        <!-- tags table -->
+        <table class="admin-table" th:unless="${#lists.isEmpty(tags)}">
+            <thead>
+                <tr>
+                    <th>Tag</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="tag : ${tags}">
+                    <td th:text="'#' + ${tag.name}">#tag</td>
+                    <td>
+                        <!-- delete column -->
+                        <form th:action="@{/admin/tags/{id}/delete(id=${tag.id})}" method="post"
+                              onsubmit="return confirm('Delete this tag? Pictures with this tag will NOT be deleted.');">
+                            <button type="submit" class="btn-primary">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
 
-        <div class="admin-empty" th:if="${#lists.isEmpty(tags)}">
-            <p>No tags found.</p>
-        </div>
+        <p class="admin-empty" th:if="${#lists.isEmpty(tags)}">No tags found.</p>
 
         <!-- pagination -->
-        <nav class="pagination" th:if="${totalPages > 1}" aria-label="Pagination">
-            <a th:if="${hasPrevious}"
-                th:href="@{/admin/tags(page=${currentPage - 1}, search=${keyword}, order=${order})}"
-                aria-label="Previous page">
-                <span class="material-symbols-outlined">chevron_left</span>
-            </a>
-
-            <a th:each="n : ${#numbers.sequence(1, totalPages)}"
-                th:href="@{/admin/tags(page=${n}, search=${keyword}, order=${order})}" th:text="${n}"
-                th:classappend="${n == currentPage} ? 'active'">1</a>
-
-            <a th:if="${hasNext}" th:href="@{/admin/tags(page=${currentPage + 1}, search=${keyword}, order=${order})}"
-                aria-label="Next page">
-                <span class="material-symbols-outlined">chevron_right</span>
-            </a>
-        </nav>
+        <th:block th:with="basePath='/admin/tags',
+                           filterQuery=${'&order=' + order
+                                         + (#strings.isEmpty(keyword) ? '' : '&search=' + #uris.escapeQueryParam(keyword))}">
+            <nav th:replace="~{fragments/pagination :: pagination}"></nav>
+        </th:block>
     </main>
-</body>
 
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
 </html>
