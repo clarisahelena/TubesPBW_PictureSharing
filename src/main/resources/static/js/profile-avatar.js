@@ -18,9 +18,9 @@
 
       let problem = "";
       if (!ALLOWED_TYPES.includes(file.type)) {
-        problem = "File harus berupa gambar JPG, PNG, atau GIF.";
+        problem = "Choose a JPG, PNG, or GIF image.";
       } else if (file.size > MAX_SIZE) {
-        problem = "Ukuran file maksimal 5 MB.";
+        problem = "The file must be 5 MB or smaller.";
       }
 
       if (problem) {
@@ -47,13 +47,13 @@
 
       let problem = "";
       if (current === "" || next === "" || confirm === "") {
-        problem = "Semua kolom password wajib diisi.";
+        problem = "All password fields are required.";
       } else if (next.length < 8 || next.length > 20) {
-        problem = "Password baru harus 8 sampai 20 karakter.";
+        problem = "The new password must be 8 to 20 characters long.";
       } else if (next !== confirm) {
-        problem = "Konfirmasi password tidak sama.";
+        problem = "The passwords do not match.";
       } else if (next === current) {
-        problem = "Password baru harus berbeda dari password saat ini.";
+        problem = "The new password must differ from your current password.";
       }
 
       if (problem) {

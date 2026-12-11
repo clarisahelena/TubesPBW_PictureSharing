@@ -88,7 +88,7 @@ public class UserRepository {
     // ===== buat halaman profil =====
 
     private static final DateTimeFormatter JOIN_DATE =
-            DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.forLanguageTag("id-ID"));
+            DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ENGLISH);
 
     // satu query: data user + jumlah gambar yang diunggahnya
     public Optional<ProfileView> findProfileByUsername(String username) {

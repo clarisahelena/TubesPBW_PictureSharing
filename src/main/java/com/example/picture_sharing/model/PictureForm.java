@@ -9,18 +9,18 @@ import org.springframework.web.multipart.MultipartFile;
 // Menampung input form upload/edit. Validasi server ada di sini.
 public class PictureForm {
 
-    @NotBlank(message = "Judul wajib diisi")
-    @Size(max = 100, message = "Judul maksimal 100 karakter")
+    @NotBlank(message = "Title is required")
+    @Size(max = 100, message = "Title must be at most 100 characters")
     private String title;
 
-    @NotBlank(message = "Deskripsi wajib diisi")
-    @Size(max = 120, message = "Deskripsi maksimal 120 karakter")
+    @NotBlank(message = "Description is required")
+    @Size(max = 120, message = "Description must be at most 120 characters")
     private String description;
 
     // Nama tag yang diketik pengguna sendiri (tanpa tanda #).
     // Tag yang belum ada di database akan dibuat otomatis saat disimpan.
-    @NotEmpty(message = "Tambahkan minimal satu tag")
-    @Size(max = 10, message = "Maksimal 10 tag")
+    @NotEmpty(message = "Add at least one tag")
+    @Size(max = 10, message = "You can add up to 10 tags")
     private List<String> tagNames = List.of();
 
     private MultipartFile file;

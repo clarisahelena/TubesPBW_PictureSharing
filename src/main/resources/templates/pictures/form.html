@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title th:text="${editing} ? 'Edit Gambar' : 'Upload Gambar'">
-      Upload Gambar
+    <title th:text="${editing} ? 'Edit Photo' : 'Upload Photo'">
+      Upload Photo
     </title>
 
     <link
@@ -36,9 +36,9 @@
       <section class="upload-page" aria-labelledby="upload-title">
         <h1
           id="upload-title"
-          th:text="${editing} ? 'Edit Foto' : 'Upload Foto'"
+          th:text="${editing} ? 'Edit Photo' : 'Upload Photo'"
         >
-          Upload Foto
+          Upload Photo
         </h1>
 
         <div
@@ -63,7 +63,7 @@
               <img
                 id="photo-preview"
                 class="upload-preview"
-                alt="Pratinjau foto"
+                alt="Photo preview"
                 th:src="${editing} ? @{'/uploads/' + ${picture.imagePath}}"
                 th:hidden="${!editing}"
               />
@@ -71,7 +71,7 @@
                 id="photo-file"
                 name="file"
                 type="file"
-                accept="image/png,image/jpeg,image/gif"
+                accept=".jpg,.jpeg,image/jpeg"
                 th:required="${!editing}"
               />
               <label for="photo-file">
@@ -80,10 +80,10 @@
                   aria-hidden="true"
                   >add_photo_alternate</span
                 >
-                <span th:text="${editing} ? 'Ganti foto (opsional)' : 'Pilih foto'"
-                  >Pilih foto</span
+                <span th:text="${editing} ? 'Replace photo (optional)' : 'Choose a photo'"
+                  >Choose a photo</span
                 >
-                <small>JPG, PNG, atau GIF. Maksimal 5 MB.</small>
+                <small>JPG or JPEG. Maximum 10 MB.</small>
               </label>
               <p
                 class="field-error"
@@ -132,18 +132,18 @@
                     id="photo-tag"
                     type="text"
                     maxlength="50"
-                    placeholder="senja"
+                    placeholder="sunset"
                     autocomplete="off"
                   />
                 </div>
-                <button id="photo-tag-add" type="button">Tambah tag</button>
+                <button id="photo-tag-add" type="button">Add tag</button>
               </div>
 
-              <ul id="photo-tags" class="photo-tags" aria-label="Tag foto">
+              <ul id="photo-tags" class="photo-tags" aria-label="Photo tags">
                 <li th:each="name : ${form.tagNames}">
                   <span th:text="'#' + ${name}">#tag</span>
                   <input type="hidden" name="tagNames" th:value="${name}" />
-                  <button type="button" th:aria-label="'Hapus tag ' + ${name}">x</button>
+                  <button type="button" th:aria-label="'Remove tag ' + ${name}">x</button>
                 </li>
               </ul>
               <p id="photo-tag-status" class="photo-tag-status" role="status"></p>
@@ -155,8 +155,8 @@
             </div>
 
             <button id="photo-add" type="submit">
-              <span th:text="${editing} ? 'Simpan Perubahan' : 'Unggah Foto'"
-                >Unggah Foto</span
+              <span th:text="${editing} ? 'Save Changes' : 'Upload Photo'"
+                >Upload Photo</span
               >
             </button>
           </div>

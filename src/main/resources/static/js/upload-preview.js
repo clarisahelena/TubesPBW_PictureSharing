@@ -1,6 +1,5 @@
 // Pratinjau foto + validasi di sisi klien (validasi server tetap berjalan).
-const MAX_SIZE = 5 * 1024 * 1024; // 5 MB, sama dengan batas di server
-const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/gif"];
+const MAX_SIZE = 10 * 1024 * 1024;
 const MAX_DESCRIPTION = 120;
 const MAX_TITLE = 100;
 
@@ -24,11 +23,11 @@ function clearError() {
 
 // Mengembalikan pesan error untuk file, atau "" kalau file boleh dipakai.
 function checkFile(file) {
-  if (!ALLOWED_TYPES.includes(file.type)) {
-    return "File harus berupa gambar JPG, PNG, atau GIF.";
+  if (file.type !== "image/jpeg") {
+    return "Choose a JPG or JPEG image.";
   }
   if (file.size > MAX_SIZE) {
-    return "Ukuran file maksimal 5 MB.";
+    return "The file must be 10 MB or smaller.";
   }
   return "";
 }
@@ -74,30 +73,30 @@ if (form) {
 
     if (title.value.trim() === "") {
       event.preventDefault();
-      showError("Judul wajib diisi.");
+      showError("Title is required.");
       title.focus();
       return;
     }
     if (title.value.length > MAX_TITLE) {
       event.preventDefault();
-      showError("Judul maksimal 100 karakter.");
+      showError("Title must be at most 100 characters.");
       return;
     }
     if (description.value.trim() === "") {
       event.preventDefault();
-      showError("Deskripsi wajib diisi.");
+      showError("Description is required.");
       description.focus();
       return;
     }
     if (description.value.length > MAX_DESCRIPTION) {
       event.preventDefault();
-      showError("Deskripsi maksimal 120 karakter.");
+      showError("Description must be at most 120 characters.");
       return;
     }
 
     if (!form.querySelector('input[name="tagNames"]')) {
       event.preventDefault();
-      showError("Tambahkan minimal satu tag.");
+      showError("Add at least one tag.");
     }
   });
 }

@@ -31,15 +31,15 @@
     tagInput.focus();
 
     if (!name) {
-      statusBox.textContent = "Masukkan nama tag.";
+      statusBox.textContent = "Enter a tag name.";
       return false;
     }
     if (tags.has(name)) {
-      statusBox.textContent = "Tag ini sudah ditambahkan.";
+      statusBox.textContent = "This tag has already been added.";
       return false;
     }
     if (tags.size >= MAX_TAGS) {
-      statusBox.textContent = "Maksimal " + MAX_TAGS + " tag.";
+      statusBox.textContent = "You can add up to " + MAX_TAGS + " tags.";
       return false;
     }
 
@@ -56,7 +56,7 @@
     const remove = document.createElement("button");
     remove.type = "button";
     remove.textContent = "x";
-    remove.setAttribute("aria-label", "Hapus tag " + name);
+    remove.setAttribute("aria-label", "Remove tag " + name);
 
     item.append(label, hidden, remove);
     tagList.append(item);
@@ -66,7 +66,7 @@
     return true;
   }
 
-  // Hapus tag (event delegation supaya tag dari server juga bisa dihapus).
+  // Remove tag (event delegation supaya tag dari server juga bisa dihapus).
   tagList.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button) {

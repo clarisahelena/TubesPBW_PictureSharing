@@ -19,7 +19,7 @@ public class CustomUserDetailsService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         AppUser user = userRepository.findByUsername(username)
-            .orElseThrow(() -> new UsernameNotFoundException("Username tidak ditemukan"));
+            .orElseThrow(() -> new UsernameNotFoundException("Username not found"));
 
         // kalau roles() otomatis nambahin awalan ROLE_, jadi "ADMIN" dan jadi "ROLE_ADMIN"
         return org.springframework.security.core.userdetails.User

@@ -8,7 +8,7 @@
   const values = (box.dataset.values || "").split(",").filter(Boolean).map(Number);
 
   if (labels.length === 0 || labels.length !== values.length) {
-    box.textContent = "Belum ada data untuk ditampilkan.";
+    box.textContent = "No data to display yet.";
     return;
   }
 
@@ -39,7 +39,7 @@
   const svg = el("svg", {
     viewBox: "0 0 " + W + " " + H,
     role: "img",
-    "aria-label": "Grafik batang jumlah gambar yang diunggah per bulan",
+    "aria-label": "Bar chart of monthly photo uploads",
   });
 
   // garis bantu horizontal + angka sumbu Y
@@ -69,7 +69,7 @@
       x: x, y: y, width: barW, height: barH, rx: 4, class: "chart-bar",
     });
     // tooltip bawaan browser saat kursor diarahkan ke batang
-    bar.appendChild(el("title", {}, labels[i] + ": " + value + " gambar"));
+    bar.appendChild(el("title", {}, `${labels[i]}: ${value} ${value === 1 ? "photo" : "photos"}`));
     svg.appendChild(bar);
 
     // angka di atas batang (bulan dengan 0 upload tidak diberi angka supaya tidak ramai)
@@ -92,6 +92,6 @@
   const total = values.reduce((a, b) => a + b, 0);
   const summary = document.createElement("p");
   summary.className = "section-note";
-  summary.textContent = "Total 6 bulan terakhir: " + total + " gambar.";
+  summary.textContent = "Total photos in the last six months: " + total + ".";
   box.appendChild(summary);
 })();

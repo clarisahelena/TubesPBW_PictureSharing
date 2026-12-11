@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -101,7 +101,7 @@
         />
 
         <fieldset class="filter-tags">
-          <legend>Filter tag</legend>
+          <legend>Filter by tag</legend>
 
           <label class="tag-chip" th:each="tag : ${allTags}">
             <input
@@ -115,7 +115,7 @@
         </fieldset>
 
         <div class="filter-actions">
-          <button type="submit" class="btn-primary">Terapkan</button>
+          <button type="submit" class="btn-primary">Apply</button>
 
           <a
             class="btn-link"
@@ -131,7 +131,7 @@
         class="gallery-info"
         th:if="${tab != 'collections' and (!#strings.isEmpty(keyword) or !#lists.isEmpty(selectedTags))}"
       >
-        <span th:text="${totalItems}">0</span> gambar ditemukan
+        <span th:text="${totalItems}">0</span> photos found
       </p>
 
       <!-- Collections -->
@@ -160,7 +160,7 @@
       <section
         class="gallery-card-grid"
         th:classappend="${myPictures != true} ? 'public-gallery-grid' : ''"
-        aria-label="Galeri foto"
+        aria-label="Photo gallery"
         th:if="${!#lists.isEmpty(pictures) and tab != 'collections'}"
       >
         <th:block th:each="picture : ${pictures}">
@@ -183,8 +183,8 @@
         >
           <span class="material-symbols-outlined empty-icon">bookmark</span>
 
-          <h2>Belum ada foto tersimpan</h2>
-          <p>Simpan foto yang kamu sukai dari Gallery.</p>
+          <h2>No saved photos yet</h2>
+          <p>Save photos you like from the gallery.</p>
 
           <a class="btn-primary" th:href="@{/gallery}"> Explore Gallery </a>
         </div>
@@ -199,10 +199,10 @@
             photo_library
           </span>
 
-          <h2>Belum ada foto</h2>
-          <p>Mulai koleksimu dengan mengunggah foto pertama.</p>
+          <h2>No photos yet</h2>
+          <p>Upload your first photo to get started.</p>
 
-          <a class="btn-primary" th:href="@{/pictures/new}"> Upload foto </a>
+          <a class="btn-primary" th:href="@{/pictures/new}"> Upload a photo </a>
         </div>
 
         <!-- Pencarian tidak ditemukan -->
@@ -213,8 +213,8 @@
         >
           <span class="material-symbols-outlined empty-icon"> search_off </span>
 
-          <h2>Tidak ada gambar yang cocok</h2>
-          <p>Coba gunakan kata kunci atau filter tag lainnya.</p>
+          <h2>No matching photos</h2>
+          <p>Try a different search term or tag filter.</p>
         </div>
       </div>
 

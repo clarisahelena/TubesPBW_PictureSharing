@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Profil Saya</title>
+    <title>My Profile</title>
 
     <link
       rel="stylesheet"
@@ -65,8 +65,8 @@
             class="avatar"
             th:if="${profile.avatarPath() != null}"
             th:src="@{'/uploads/' + ${profile.avatarPath()}}"
-            th:alt="'Foto profil ' + ${profile.username()}"
-            alt="Foto profil"
+            th:alt="'Profile photo ' + ${profile.username()}"
+            alt="Profile photo"
           />
 
           <div
@@ -78,7 +78,7 @@
             A
           </div>
 
-          <!-- Ganti foto -->
+          <!-- Change photo -->
           <form
             id="avatar-form"
             th:action="@{/profile/avatar}"
@@ -95,11 +95,11 @@
             />
 
             <label for="avatar-file" class="btn-primary avatar-btn">
-              Ganti foto
+              Change photo
             </label>
           </form>
 
-          <!-- Hapus foto -->
+          <!-- Remove photo -->
           <form
             th:action="@{/profile/avatar/delete}"
             action="#"
@@ -107,7 +107,7 @@
             th:if="${profile.avatarPath() != null}"
           >
             <button type="submit" class="btn-link avatar-remove">
-              Hapus foto
+              Remove photo
             </button>
           </form>
 
@@ -116,7 +116,7 @@
 
         <div class="profile-info">
           <h1 id="profile-title" th:text="${profile.fullName()}">
-            Nama Lengkap
+            Full Name
           </h1>
 
           <p class="profile-username">
@@ -132,12 +132,12 @@
 
           <dl class="profile-meta">
             <div>
-              <dt>Bergabung sejak</dt>
-              <dd th:text="${profile.joinedAt()}">1 Januari 2026</dd>
+              <dt>Joined</dt>
+              <dd th:text="${profile.joinedAt()}">1 January 2026</dd>
             </div>
 
             <div>
-              <dt>Total gambar diunggah</dt>
+              <dt>Total photos uploaded</dt>
               <dd th:text="${profile.totalPictures()}">0</dd>
             </div>
           </dl>
@@ -184,10 +184,10 @@
         aria-label="My Pictures"
       >
         <div class="section-head" th:if="${profile.totalPictures() > 0}">
-          <p><span th:text="${profile.totalPictures()}">0</span> gambar</p>
+          <p><span th:text="${profile.totalPictures()}">0</span> photos</p>
 
           <a class="profile-view-all" th:href="@{/my-pictures}" href="#">
-            Lihat semua &rarr;
+            View all &rarr;
           </a>
         </div>
 
@@ -197,13 +197,13 @@
               <img
                 th:src="@{'/uploads/' + ${picture.imagePath}}"
                 th:alt="${picture.title}"
-                alt="gambar"
+                alt="Photo"
                 loading="lazy"
               />
             </a>
 
             <div class="gallery-caption">
-              <h3 class="gallery-title" th:text="${picture.title}">Judul</h3>
+              <h3 class="gallery-title" th:text="${picture.title}">Photo title</h3>
             </div>
           </div>
         </div>
@@ -214,11 +214,11 @@
             photo_library
           </span>
 
-          <h2>Belum ada foto</h2>
-          <p>Mulai koleksimu dengan mengunggah foto pertama.</p>
+          <h2>No photos yet</h2>
+          <p>Upload your first photo to get started.</p>
 
           <a class="btn-primary" th:href="@{/pictures/new}" href="#">
-            Upload foto
+            Upload a photo
           </a>
         </div>
       </section>
@@ -230,10 +230,10 @@
         aria-labelledby="stats-title"
         hidden
       >
-        <h2 id="stats-title">Statistik Upload</h2>
+        <h2 id="stats-title">Upload Statistics</h2>
 
         <p class="section-note">
-          Jumlah gambar yang kamu unggah dalam 6 bulan terakhir.
+          Photos you uploaded in the last six months.
         </p>
 
         <div
@@ -243,7 +243,7 @@
           data-labels="Jul 2026,Aug 2026,Sep 2026,Oct 2026,Nov 2026,Dec 2026"
           data-values="0,1,2,0,3,1"
         >
-          <noscript> Aktifkan JavaScript untuk melihat grafik. </noscript>
+          <noscript> Enable JavaScript to view the chart. </noscript>
         </div>
       </section>
 
@@ -251,10 +251,10 @@
       <div id="settings" class="profile-forms profile-panel" hidden>
         <!-- Edit nama -->
         <section class="profile-section" aria-labelledby="name-title">
-          <h2 id="name-title">Informasi Profil</h2>
+          <h2 id="name-title">Profile Information</h2>
 
           <p class="section-note">
-            Perbarui nama yang ditampilkan pada profilmu.
+            Update the name displayed on your profile.
           </p>
 
           <form
@@ -265,7 +265,7 @@
             novalidate
           >
             <div class="form-row">
-              <label for="fullName">Nama lengkap</label>
+              <label for="fullName">Full name</label>
 
               <input
                 type="text"
@@ -282,16 +282,16 @@
               ></p>
             </div>
 
-            <button type="submit" class="btn-primary">Simpan nama</button>
+            <button type="submit" class="btn-primary">Save name</button>
           </form>
         </section>
 
-        <!-- Ganti password -->
+        <!-- Change password -->
         <section class="profile-section" aria-labelledby="password-title">
-          <h2 id="password-title">Keamanan Akun</h2>
+          <h2 id="password-title">Account Security</h2>
 
           <p class="section-note">
-            Perbarui password untuk menjaga keamanan akunmu.
+            Update your password to keep your account secure.
           </p>
 
           <form
@@ -310,7 +310,7 @@
             ></p>
 
             <div class="form-row">
-              <label for="currentPassword">Password saat ini</label>
+              <label for="currentPassword">Current password</label>
 
               <input
                 type="password"
@@ -328,7 +328,7 @@
             </div>
 
             <div class="form-row">
-              <label for="newPassword"> Password baru (8-20 karakter) </label>
+              <label for="newPassword"> New password (8–20 characters) </label>
 
               <input
                 type="password"
@@ -348,7 +348,7 @@
             </div>
 
             <div class="form-row">
-              <label for="confirmPassword"> Ulangi password baru </label>
+              <label for="confirmPassword"> Confirm new password </label>
 
               <input
                 type="password"
@@ -365,7 +365,7 @@
               ></p>
             </div>
 
-            <button type="submit" class="btn-primary">Ganti password</button>
+            <button type="submit" class="btn-primary">Change password</button>
           </form>
         </section>
       </div>
