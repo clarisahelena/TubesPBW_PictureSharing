@@ -1,89 +1,60 @@
 <!doctype html>
 <html lang="id" xmlns:th="http://www.thymeleaf.org">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Detail Gambar</title>
-    <link
-      rel="stylesheet"
-      href="../../static/css/base.css"
-      th:href="@{/css/base.css}"
-    />
-    <link
-      rel="stylesheet"
-      href="../../static/css/detail.css"
-      th:href="@{/css/detail.css}"
-    />
-  </head>
-  <body>
-    <header th:replace="~{fragments/layout :: layout('gallery')}"></header>
-    <main class="detail-page">
-      <a class="back-link" href="gallery.html" th:href="@{/gallery}">
-        <span class="material-symbols-outlined"> arrow_back </span>
-        Back to Gallery
-      </a>
 
-      <div
-        class="flash flash-success"
-        role="status"
-        th:if="${successMessage}"
-        th:text="${successMessage}"
-      ></div>
-      <div
-        class="flash flash-error"
-        role="alert"
-        th:if="${errorMessage}"
-        th:text="${errorMessage}"
-      ></div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Gambar</title>
+  <link rel="stylesheet" href="../../static/css/base.css" th:href="@{/css/base.css}" />
+  <link rel="stylesheet" href="../../static/css/detail.css" th:href="@{/css/detail.css}" />
+</head>
 
-      <div class="detail-layout" th:if="${picture != null}">
-        <div class="detail-photo">
-          <img
-            src="../../../../../uploads/sample1.png"
-            th:src="@{'/uploads/' + ${picture.imagePath}}"
-            th:alt="${picture.title}"
-            alt="Foto"
-          />
+<body>
+  <header th:replace="~{fragments/layout :: layout('gallery')}"></header>
+  <main class="detail-page">
+    <a class="back-link" href="gallery.html" th:href="@{/gallery}">
+      <span class="material-symbols-outlined"> arrow_back </span>
+      Back to Gallery
+    </a>
+
+    <div class="flash flash-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="flash flash-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <div class="detail-layout" th:if="${picture != null}">
+      <div class="detail-photo">
+        <img src="../../../../../uploads/sample1.png" th:src="@{'/uploads/' + ${picture.imagePath}}"
+          th:alt="${picture.title}" alt="Foto" />
+      </div>
+      <div class="detail-info">
+        <h1 th:text="${picture.title}">Judul foto</h1>
+        <p class="detail-description" th:text="${picture.description}">Deskripsi gambar</p>
+        <p class="detail-author">
+          Uploaded by <span th:text="${picture.username}">anna</span> &middot;
+          <span th:text="${picture.createdAt}">2026-01-01 10:00</span>
+        </p>
+
+        <div class="detail-tags" th:if="${!#lists.isEmpty(picture.tags)}">
+          <a th:each="tag : ${picture.tags}" th:href="@{/gallery(tags=${tag.id})}" th:text="'#' + ${tag.name}">#tag</a>
         </div>
-        <div class="detail-info">
-          <h1 th:text="${picture.title}">Judul foto</h1>
-          <p class="detail-description" th:text="${picture.description}">Deskripsi gambar</p>
-          <p class="detail-author">
-            Uploaded by <span th:text="${picture.username}">anna</span> &middot;
-            <span th:text="${picture.createdAt}">2026-01-01 10:00</span>
-          </p>
 
-          <div class="detail-tags" th:if="${!#lists.isEmpty(picture.tags)}">
-            <a
-              th:each="tag : ${picture.tags}"
-              th:href="@{/gallery(tags=${tag.id})}"
-              th:text="'#' + ${tag.name}"
-              >#tag</a
-            >
-          </div>
-
-          <!-- tombol hanya muncul untuk pemilik gambar -->
-          <div
-            class="detail-actions"
-            th:if="${picture.userId == currentUserId}"
-          >
-            <a
-              class="btn-primary"
-              th:href="@{/pictures/{id}/edit(id=${picture.id})}"
-              >Edit</a
-            >
-            <form
-              th:action="@{/pictures/{id}/delete(id=${picture.id})}"
-              method="post"
-              onsubmit="return confirm('Hapus gambar ini?');"
-            >
-              <button type="submit" class="btn-danger">Hapus</button>
-            </form>
-          </div>
+        <!-- tombol hanya muncul untuk pemilik gambar -->
+        <div class="detail-actions" th:if="${picture.userId == currentUserId}">
+          <a class="btn-primary" th:href="@{/pictures/{id}/edit(id=${picture.id})}">Edit</a>
+          <form th:action="@{/pictures/{id}/delete(id=${picture.id})}" method="post"
+            onsubmit="return confirm('Hapus gambar ini?');">
+            <button type="submit" class="btn-danger">Hapus</button>
+          </form>
         </div>
       </div>
-    </main>
+    </div>
 
-    <footer th:replace="~{fragments/footer :: footer}"></footer>
-  </body>
+    <form sec:authorize="hasRole('ADMIN')" method="post" th:action="@{/admin/pictures/{id}/delete(id=${picture.id})}"
+      data-confirm="Delete this picture? This cannot be undone.">
+      <button type="submit" class="btn-danger">Delete (admin)</button>
+    </form>
+  </main>
+
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+
 </html>

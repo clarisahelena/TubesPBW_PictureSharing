@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<html lang="id" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
   <head>
     <meta charset="UTF-8" />
     <title>Fragment picture-card</title>
@@ -44,6 +44,15 @@
             #tag
           </li>
         </ul>
+
+        <form
+          sec:authorize="hasRole('ADMIN')"
+          method="post"
+          th:action="@{/admin/pictures/{id}/delete(id=${picture.id})}"
+          data-confirm="Delete this picture? This cannot be undone."
+        >
+          <button type="submit" class="btn-danger">Delete (admin)</button>
+        </form>
 
         <!-- Add to Collection -->
         <button
