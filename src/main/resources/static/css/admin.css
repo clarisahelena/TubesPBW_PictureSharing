@@ -1,12 +1,24 @@
 .admin-page {
     max-width: 100%;
     margin: 0 auto;
-    padding: 12px 24px;
+    padding: 2.5rem 24px;
 
     h1 {
-        margin-bottom: 12px;
-        font-size: 1.6rem;
-        color: var(--ink-navy);
+        margin-bottom: 1.25rem;
+        color: var(--burgundy);
+    }
+
+    .admin-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 1.25rem;
+
+        h1 {
+            margin-bottom: 0;
+        }
     }
 
     .admin-toolbar {
@@ -70,6 +82,47 @@
         text-align: center;
         color: #4a586a;
     }
+
+    .stat-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+        list-style: none;
+        border: 1px solid #cfc29d;
+        background: #f8f3e4;
+    }
+
+    .stat-row {
+        display: grid;
+        grid-template-columns: 140px 1fr 60px;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .stat-name {
+        overflow: hidden;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .stat-bar {
+        height: 14px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #dfd2ae;
+    }
+
+    .stat-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: var(--burgundy);
+    }
+
+    .stat-count {
+        text-align: right;
+    }
 }
 
 @media (max-width: 600px) {
@@ -81,6 +134,15 @@
             td {
                 padding: 8px;
             }
+        }
+
+        .stat-row {
+            grid-template-columns: 1fr 48px;
+        }
+
+        .stat-bar {
+            grid-column: 1 / -1;
+            order: 3;
         }
     }
 }

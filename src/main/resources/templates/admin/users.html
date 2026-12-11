@@ -12,7 +12,7 @@
     <header th:replace="~{fragments/layout :: layout('admin-users')}"></header>
 
     <main class="admin-page">
-        <h1>Users</h1>
+        <h1>Manage Users</h1>
 
         <!-- messages after deleting (styles from base.css) -->
         <div class="flash flash-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
@@ -53,7 +53,7 @@
                         <!-- POST form, so Spring adds the CSRF token -->
                         <form th:action="@{/admin/users/{id}/delete(id=${u.id})}" method="post"
                               onsubmit="return confirm('Delete this user and all their pictures?');">
-                            <button type="submit" class="btn-danger">Delete</button>
+                            <button type="submit" class="btn-primary">Delete</button>
                         </form>
                     </td>
                 </tr>
@@ -69,5 +69,7 @@
             <nav th:replace="~{fragments/pagination :: pagination}"></nav>
         </th:block>
     </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
 </html>
