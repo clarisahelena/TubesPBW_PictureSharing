@@ -18,7 +18,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @Controller
 public class PictureController {
 
-    private static final int PAGE_SIZE = 6;
+    private static final int PAGE_SIZE = 15;
 
     private final PictureService service;
     private final UserRepository userRepository;
