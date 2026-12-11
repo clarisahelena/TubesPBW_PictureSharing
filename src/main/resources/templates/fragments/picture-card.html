@@ -1,11 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>Fragment picture-card</title>
-</head>
-<body>
-    <article th:fragment="picture-card">
+  </head>
+  <body>
+    <article class="gallery-item" th:fragment="picture-card(picture)">
+      <!-- Foto -->
+      <a th:href="@{/pictures/{id}(id=${picture.id})}" href="detail.html">
+        <img
+          src="../../../../../uploads/sample1.png"
+          th:src="@{'/uploads/' + ${picture.imagePath}}"
+          th:alt="${picture.title}"
+          alt="sample foto"
+          loading="lazy"
+        />
+      </a>
+
+      <div class="gallery-caption">
+        <!-- Judul dan bookmark -->
+        <div class="gallery-card-header">
+          <h3 class="gallery-title" th:text="${picture.title}">Judul foto</h3>
+
+          <button
+            type="button"
+            class="fav-btn bookmark-btn"
+            th:if="${currentUserId != null}"
+            th:data-id="${picture.id}"
+            th:classappend="${#lists.contains(favoriteIds, picture.id)} ? 'active' : ''"
+            th:attr="aria-pressed=${#lists.contains(favoriteIds, picture.id)}"
+            aria-label="Simpan foto"
+          >
+            <span class="material-symbols-outlined"> bookmark </span>
+          </button>
+        </div>
+
+        <!-- Deskripsi -->
+        <p th:text="${picture.description}">Deskripsi gambar</p>
+
+        <!-- Tags -->
+        <ul class="gallery-tags" th:if="${!#lists.isEmpty(picture.tags)}">
+          <li th:each="tag : ${picture.tags}" th:text="'#' + ${tag.name}">
+            #tag
+          </li>
+        </ul>
+      </div>
     </article>
-</body>
+  </body>
 </html>
