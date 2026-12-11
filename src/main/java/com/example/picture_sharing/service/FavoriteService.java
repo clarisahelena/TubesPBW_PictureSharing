@@ -26,4 +26,9 @@ public class FavoriteService {
     public List<String> getFavoriteIds(String userId) {
         return favoriteRepository.findPictureIdsByUser(userId);
     }
+
+    // dipakai halaman detail: apakah gambar ini sudah difavoritkan user
+    public boolean isFavorite(String userId, String pictureId) {
+        return favoriteRepository.exists(userId, pictureId);
+    }
 }

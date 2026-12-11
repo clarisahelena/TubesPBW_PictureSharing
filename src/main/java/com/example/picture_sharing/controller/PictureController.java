@@ -136,15 +136,17 @@ public class PictureController {
             return "redirect:/gallery";
         }
 
+        String userId = currentUserId(principal);
+
         model.addAttribute("picture", picture);
         // guest dapet null di sini, jadi template harus ngecek dulu sebelum nampilin
-        // tombol edit/hapus
-        model.addAttribute("currentUserId", currentUserId(principal));
+        // tombol edit/hapus/favorit
+        model.addAttribute("currentUserId", userId);
+        model.addAttribute("favorited", userId != null && favoriteService.isFavorite(userId, id));
         return "pictures/detail";
     }
 
     // upload
-
     @GetMapping("/pictures/new")
     public String newForm(Model model) {
         model.addAttribute("form", new PictureForm());
