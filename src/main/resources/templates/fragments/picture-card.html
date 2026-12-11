@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<html lang="id" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
   <head>
     <meta charset="UTF-8" />
     <title>Fragment picture-card</title>
@@ -31,7 +31,7 @@
             th:attr="aria-pressed=${#lists.contains(favoriteIds, picture.id)}"
             aria-label="Simpan foto"
           >
-            <span class="material-symbols-outlined"> bookmark </span>
+            <span class="material-symbols-outlined">bookmark</span>
           </button>
         </div>
 
@@ -44,6 +44,28 @@
             #tag
           </li>
         </ul>
+
+        <form
+          sec:authorize="hasRole('ADMIN')"
+          method="post"
+          th:action="@{/admin/pictures/{id}/delete(id=${picture.id})}"
+          data-confirm="Delete this picture? This cannot be undone."
+        >
+          <button type="submit" class="btn-danger">Delete (admin)</button>
+        </form>
+
+        <!-- Add to Collection -->
+        <button
+          type="button"
+          class="add-to-collection-btn"
+          th:if="${myPictures == true and tab == 'favorites'}"
+          th:data-id="${picture.id}"
+          th:data-title="${picture.title}"
+          th:data-image="@{'/uploads/' + ${picture.imagePath}}"
+        >
+          <span class="material-symbols-outlined"> create_new_folder </span>
+          Add to collection
+        </button>
       </div>
     </article>
   </body>
