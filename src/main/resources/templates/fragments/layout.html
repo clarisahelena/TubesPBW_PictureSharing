@@ -1,6 +1,6 @@
 <!doctype html>
 <html
-  lang="id"
+  lang="en"
   xmlns:th="http://www.thymeleaf.org"
   xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
 >
@@ -85,7 +85,7 @@
             <input
               type="search"
               name="q"
-              placeholder="Cari deskripsi gambar..."
+              placeholder="Search photo descriptions…"
               aria-label="Search"
               th:value="${keyword}"
             />
@@ -113,8 +113,8 @@
               th:href="@{/profile}"
               th:classappend="${activeMenu == 'profile'} ? 'active'"
               href="#"
-              aria-label="Profil saya"
-              title="Lihat profil"
+              aria-label="My profile"
+              title="View profile"
             >
               <!-- punya foto: tampilkan foto -->
               <img

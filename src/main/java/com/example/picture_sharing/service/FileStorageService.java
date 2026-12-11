@@ -25,10 +25,10 @@ public class FileStorageService {
     //Melempar IllegalArgumentException (pesannya untuk user) kalau file tidak valid.
     public String save(MultipartFile file) {
         if (file == null || file.isEmpty()) {
-            throw new IllegalArgumentException("File gambar wajib dipilih");
+            throw new IllegalArgumentException("Choose an image file");
         }
         if (file.getSize() > 5 * 1024 * 1024) {
-            throw new IllegalArgumentException("Ukuran file maksimal 5 MB");
+            throw new IllegalArgumentException("The file must be 5 MB or smaller");
         }
 
         // ekstensi ditentukan dari tipe file, bukan dari nama aslinya (lebih aman)
@@ -41,16 +41,16 @@ public class FileStorageService {
         } else if ("image/gif".equals(type)) {
             ext = ".gif";
         } else {
-            throw new IllegalArgumentException("File harus berupa gambar JPG, PNG, atau GIF");
+            throw new IllegalArgumentException("Choose a JPG, PNG, or GIF image");
         }
 
         // pastikan isinya benar-benar gambar (Content-Type dari browser bisa dipalsukan)
         try (InputStream in = file.getInputStream()) {
             if (ImageIO.read(in) == null) {
-                throw new IllegalArgumentException("File bukan gambar yang valid");
+                throw new IllegalArgumentException("The file is not a valid image");
             }
         } catch (IOException e) {
-            throw new IllegalArgumentException("File gambar tidak dapat dibaca");
+            throw new IllegalArgumentException("Could not read the image file");
         }
 
         folder.mkdirs();   // buat folder uploads kalau belum ada
@@ -66,7 +66,7 @@ public class FileStorageService {
         try {
             file.transferTo(target);
         } catch (Exception e) {
-            throw new IllegalStateException("Gagal menyimpan file", e);
+            throw new IllegalStateException("Could not save the file", e);
         }
         return filename;
     }

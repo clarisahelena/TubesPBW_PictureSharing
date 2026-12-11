@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Detail Gambar</title>
+  <title>Photo Details</title>
   <link rel="stylesheet" href="../../static/css/base.css" th:href="@{/css/base.css}" />
   <link rel="stylesheet" href="../../static/css/detail.css" th:href="@{/css/detail.css}" />
 </head>
@@ -23,11 +23,11 @@
     <div class="detail-layout" th:if="${picture != null}">
       <div class="detail-photo">
         <img src="../../../../../uploads/sample1.png" th:src="@{'/uploads/' + ${picture.imagePath}}"
-          th:alt="${picture.title}" alt="Foto" />
+          th:alt="${picture.title}" alt="Photo" />
       </div>
       <div class="detail-info">
-        <h1 th:text="${picture.title}">Judul foto</h1>
-        <p class="detail-description" th:text="${picture.description}">Deskripsi gambar</p>
+        <h1 th:text="${picture.title}">Photo title</h1>
+        <p class="detail-description" th:text="${picture.description}">Photo description</p>
         <p class="detail-author">
           Uploaded by <span th:text="${picture.username}">anna</span> &middot;
           <span th:text="${picture.createdAt}">2026-01-01 10:00</span>
@@ -41,8 +41,8 @@
         <div class="detail-actions" th:if="${picture.userId == currentUserId}">
           <a class="btn-primary" th:href="@{/pictures/{id}/edit(id=${picture.id})}">Edit</a>
           <form th:action="@{/pictures/{id}/delete(id=${picture.id})}" method="post"
-            onsubmit="return confirm('Hapus gambar ini?');">
-            <button type="submit" class="btn-danger">Hapus</button>
+            onsubmit="return confirm('Delete this photo?');">
+            <button type="submit" class="btn-danger">Delete</button>
           </form>
         </div>
       </div>

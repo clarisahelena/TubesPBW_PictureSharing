@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
   <head>
     <meta charset="UTF-8" />
     <title>Fragment picture-card</title>
@@ -12,7 +12,7 @@
           src="../../../../../uploads/sample1.png"
           th:src="@{'/uploads/' + ${picture.imagePath}}"
           th:alt="${picture.title}"
-          alt="sample foto"
+          alt="Sample photo"
           loading="lazy"
         />
       </a>
@@ -20,7 +20,7 @@
       <div class="gallery-caption">
         <!-- Judul dan bookmark -->
         <div class="gallery-card-header">
-          <h3 class="gallery-title" th:text="${picture.title}">Judul foto</h3>
+          <h3 class="gallery-title" th:text="${picture.title}">Photo title</h3>
 
           <button
             type="button"
@@ -29,14 +29,14 @@
             th:data-id="${picture.id}"
             th:classappend="${#lists.contains(favoriteIds, picture.id)} ? 'active' : ''"
             th:attr="aria-pressed=${#lists.contains(favoriteIds, picture.id)}"
-            aria-label="Simpan foto"
+            aria-label="Save photo"
           >
             <span class="material-symbols-outlined">bookmark</span>
           </button>
         </div>
 
         <!-- Deskripsi -->
-        <p th:text="${picture.description}">Deskripsi gambar</p>
+        <p th:text="${picture.description}">Photo description</p>
 
         <!-- Tags -->
         <ul class="gallery-tags" th:if="${!#lists.isEmpty(picture.tags)}">

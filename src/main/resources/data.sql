@@ -22,12 +22,12 @@ ON CONFLICT DO NOTHING;
 INSERT INTO pictures (user_id, image_path, description)
 SELECT u.id, v.image_path, v.description
 FROM (VALUES
-    ('anna',   'sample1.png', 'Matahari terbenam di pantai'),
-    ('anna',   'sample2.png', 'Liburan akhir pekan di pantai'),
-    ('sheryl', 'sample3.png', 'Pemandangan gunung saat pagi'),
-    ('sheryl', 'sample4.png', 'Lampu kota di malam hari'),
-    ('ejan',   'sample5.png', 'Makan malam bersama teman'),
-    ('sasa',   'sample6.png', 'Kucing tidur di sofa')
+    ('anna',   'sample1.png', 'Sunset at the beach'),
+    ('anna',   'sample2.png', 'Weekend getaway at the beach'),
+    ('sheryl', 'sample3.png', 'Mountain view in the morning'),
+    ('sheryl', 'sample4.png', 'City lights at night'),
+    ('ejan',   'sample5.png', 'Dinner with friends'),
+    ('sasa',   'sample6.png', 'Cat sleeping on the sofa')
 ) AS v (username, image_path, description)
 JOIN users u ON u.username = v.username
 WHERE NOT EXISTS (

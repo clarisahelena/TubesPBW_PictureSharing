@@ -46,7 +46,7 @@ public class TagService {
                 continue;
             }
             if (name.length() > MAX_NAME_LENGTH) {
-                throw new IllegalArgumentException("Nama tag maksimal 50 karakter.");
+                throw new IllegalArgumentException("Tag name must be at most 50 characters.");
             }
 
             String id = repo.findIdByNameIgnoreCase(name);
@@ -58,7 +58,7 @@ public class TagService {
         }
 
         if (ids.isEmpty()) {
-            throw new IllegalArgumentException("Tambahkan minimal satu tag.");
+            throw new IllegalArgumentException("Add at least one tag.");
         }
         return ids;
     }

@@ -39,12 +39,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         button.setAttribute("aria-pressed", String(data.favorited));
       } catch (error) {
-        console.error("Gagal menyimpan favorite:", error);
+        console.error("Failed to save favorite:", error);
 
         // Kembalikan status sebelumnya jika gagal
         button.classList.toggle("active", previousState);
 
-        alert("Gagal menyimpan foto. Silakan coba lagi.");
+        alert("Could not save the photo. Please try again.");
       } finally {
         button.disabled = false;
       }

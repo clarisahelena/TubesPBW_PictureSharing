@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
   <head>
     <meta charset="UTF-8" />
     <title>Fragment pagination</title>
@@ -20,7 +20,7 @@
         th:if="${hasPrevious}"
         th:href="@{${basePath} + '?page=' + ${currentPage - 1} + ${filterQuery}}"
         href="#"
-        aria-label="Halaman sebelumnya"
+        aria-label="Previous page"
       >
         <span class="material-symbols-outlined">chevron_left</span>
       </a>
@@ -60,7 +60,7 @@
         th:if="${hasNext}"
         th:href="@{${basePath} + '?page=' + ${currentPage + 1} + ${filterQuery}}"
         href="#"
-        aria-label="Halaman berikutnya"
+        aria-label="Next page"
       >
         <span class="material-symbols-outlined">chevron_right</span>
       </a>
