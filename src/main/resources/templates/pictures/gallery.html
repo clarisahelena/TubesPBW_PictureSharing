@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gallery</title>
+
     <link
       rel="stylesheet"
       href="../../static/css/base.css"
@@ -15,21 +16,30 @@
       th:href="@{/css/gallery.css}"
     />
 
-    <!-- token CSRF, dipakai favorite.js untuk request POST -->
+    <script
+      src="../../static/js/favorite.js"
+      th:src="@{/js/favorite.js}"
+      defer
+    ></script>
+
     <meta name="_csrf" th:content="${_csrf.token}" />
     <meta name="_csrf_header" th:content="${_csrf.headerName}" />
   </head>
+
   <body>
-    <header th:replace="~{fragments/layout :: layout(${myPictures == true ? 'my-pictures' : 'gallery'})}"></header>
+    <header
+      th:replace="~{fragments/layout :: layout(${myPictures == true ? 'my-pictures' : 'gallery'})}"
+    ></header>
 
     <main class="gallery-page">
-      <!-- pesan dari redirect (upload/edit/hapus berhasil, dll.) -->
+      <!-- Notifikasi -->
       <div
         class="flash flash-success"
         role="status"
         th:if="${successMessage}"
         th:text="${successMessage}"
       ></div>
+
       <div
         class="flash flash-error"
         role="alert"
@@ -37,44 +47,49 @@
         th:text="${errorMessage}"
       ></div>
 
-      <!-- tab khusus halaman My Pictures -->
-      <div class="tabs" th:if="${myPictures == true}">
+      <!-- Tab khusus My Pictures -->
+      <div class="picture-tabs" th:if="${myPictures == true}">
         <a
-          th:href="@{/my-pictures}"
-          th:classappend="${tab != 'favorites'} ? 'active'"
+          th:href="@{/my-pictures(tab='uploads')}"
+          th:classappend="${tab != 'favorites'} ? 'active' : ''"
           href="#"
-          >Foto Saya</a
         >
+          Uploads
+        </a>
+
         <a
           th:href="@{/my-pictures(tab='favorites')}"
-          th:classappend="${tab == 'favorites'} ? 'active'"
+          th:classappend="${tab == 'favorites'} ? 'active' : ''"
           href="#"
-          >Foto Favorit</a
         >
+          Saved
+        </a>
       </div>
 
-      <!-- filter tag. kata kunci pencarian (q) dibawa lewat input hidden -->
+      <!-- Filter tag -->
       <form
         class="filter-bar"
         method="get"
         th:action="@{${basePath != null ? basePath : '/gallery'}}"
         th:if="${!#lists.isEmpty(allTags)}"
       >
-        <!-- supaya filter tag tidak membuat tab kembali ke Foto Saya -->
         <input
           type="hidden"
           name="tab"
           value="favorites"
           th:if="${tab == 'favorites'}"
         />
+
         <input
           type="hidden"
           name="q"
           th:if="${!#strings.isEmpty(keyword)}"
           th:value="${keyword}"
         />
+
         <fieldset class="filter-tags">
           <legend>Filter tag</legend>
+
           <label class="tag-chip" th:each="tag : ${allTags}">
             <input
               type="checkbox"
@@ -85,16 +100,20 @@
             <span th:text="'#' + ${tag.name}">#tag</span>
           </label>
         </fieldset>
+
         <div class="filter-actions">
           <button type="submit" class="btn-primary">Terapkan</button>
+
           <a
             class="btn-link"
             th:href="@{${basePath != null ? basePath : '/gallery'}(tab=${tab == 'favorites' ? 'favorites' : null})}"
-            >Reset</a
           >
+            Reset
+          </a>
         </div>
       </form>
 
+      <!-- Jumlah hasil pencarian -->
       <p
         class="gallery-info"
         th:if="${!#strings.isEmpty(keyword) or !#lists.isEmpty(selectedTags)}"
@@ -102,56 +121,68 @@
         <span th:text="${totalItems}">0</span> gambar ditemukan
       </p>
 
+      <!-- Gallery -->
       <section
         class="gallery-masonry"
         aria-label="Galeri foto"
         th:if="${!#lists.isEmpty(pictures)}"
       >
-        <div class="gallery-item" th:each="picture : ${pictures}">
-          <!-- tombol favorit, hanya untuk user yang sudah login -->
-          <button
-            type="button"
-            class="fav-btn"
-            th:if="${currentUserId != null}"
-            th:data-id="${picture.id}"
-            th:classappend="${#lists.contains(favoriteIds, picture.id)} ? 'active'"
-            th:text="${#lists.contains(favoriteIds, picture.id)} ? '♥' : '♡'"
-            aria-label="Favorit"
-          >
-            ♡
-          </button>
-
-          <a th:href="@{/pictures/{id}(id=${picture.id})}" href="detail.html">
-            <img src="../../../../../uploads/sample1.png" th:src="@{'/uploads/' + ${picture.imagePath}}"
-              th:alt="${picture.title}"
-              alt="sample foto"
-              loading="lazy"
-            />
-          </a>
-          <div class="gallery-caption">
-            <h3 class="gallery-title" th:text="${picture.title}">Judul foto</h3>
-            <p th:text="${picture.description}">Deskripsi gambar</p>
-            <ul class="gallery-tags" th:if="${!#lists.isEmpty(picture.tags)}">
-              <li th:each="tag : ${picture.tags}" th:text="'#' + ${tag.name}">
-                #tag
-              </li>
-            </ul>
-          </div>
-        </div>
+        <th:block th:each="picture : ${pictures}">
+          <article
+            th:replace="~{fragments/picture-card :: picture-card(${picture})}"
+          ></article>
+        </th:block>
       </section>
 
-      <p class="gallery-empty" th:if="${#lists.isEmpty(pictures) and tab == 'favorites'}">
-        Belum ada foto favorit.
-      </p>
-      <p class="gallery-empty" th:if="${#lists.isEmpty(pictures) and tab != 'favorites'}">
-        Tidak ada gambar yang cocok.
-      </p>
+      <!-- Empty state -->
+      <div class="gallery-empty" th:if="${#lists.isEmpty(pictures)}">
+        <!-- Saved -->
+        <div
+          class="picture-empty"
+          th:if="${myPictures == true and tab == 'favorites'
+       and #strings.isEmpty(keyword) and #lists.isEmpty(selectedTags)}"
+        >
+          <span class="material-symbols-outlined empty-icon"> bookmark </span>
 
+          <h2>Belum ada foto tersimpan</h2>
+          <p>Simpan foto yang kamu sukai dari Gallery.</p>
+
+          <a class="btn-primary" th:href="@{/gallery}"> Explore Gallery </a>
+        </div>
+
+        <!-- Uploads -->
+        <div
+          class="picture-empty"
+          th:if="${myPictures == true and tab != 'favorites'
+       and #strings.isEmpty(keyword) and #lists.isEmpty(selectedTags)}"
+        >
+          <span class="material-symbols-outlined empty-icon">
+            photo_library
+          </span>
+
+          <h2>Belum ada foto</h2>
+          <p>Mulai koleksimu dengan mengunggah foto pertama.</p>
+
+          <a class="btn-primary" th:href="@{/pictures/new}"> Upload foto </a>
+        </div>
+
+        <!-- Pencarian tidak ditemukan -->
+        <div
+          class="picture-empty"
+          th:if="${myPictures != true or !#strings.isEmpty(keyword)
+       or !#lists.isEmpty(selectedTags)}"
+        >
+          <span class="material-symbols-outlined empty-icon"> search_off </span>
+
+          <h2>Tidak ada gambar yang cocok</h2>
+          <p>Coba gunakan kata kunci atau filter tag lainnya.</p>
+        </div>
+      </div>
+
+      <!-- Pagination -->
       <nav th:replace="~{fragments/pagination :: pagination}"></nav>
     </main>
 
     <footer th:replace="~{fragments/footer :: footer}"></footer>
-
-    <script th:src="@{/js/favorite.js}"></script>
   </body>
 </html>
