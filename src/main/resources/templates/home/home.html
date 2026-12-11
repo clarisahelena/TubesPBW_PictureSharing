@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Picture Sharing</title>
+        <link
+            rel="stylesheet"
+            href="../../static/css/base.css"
+            th:href="@{/css/base.css}"
+        />
+        <link
+            rel="stylesheet"
+            href="../../static/css/home.css"
+            th:href="@{/css/home.css}"
+        />
+        <script
+            src="../../static/js/home.js"
+            th:src="@{/js/home.js}"
+            defer>
+        </script>
+    </head>
+    <body class="home-body">
+        <!-- Header -->
+        <header th:replace="~{fragments/layout :: layout('home')}"></header>
+
+        <main class="home-page">
+            <!-- Banner 4 fixed slides  -->
+            <section class="home-banner" aria-roledescription="carousel" aria-label="Featured pictures">
+                <div class="banner-slides">
+                    <img class="banner-slide is-active" th:src="@{/uploads/sample1.png}" src="../../../../uploads/sample1.png"
+                         alt="Sun setting over the sea at the beach"
+                         data-category="Sunset" data-tags="sunset,beach,goldenhour">
+                    <img class="banner-slide" th:src="@{/uploads/sample2.png}" src="../../../../uploads/sample2.png"
+                         alt="A weekend at the beach"
+                         data-category="Vacation" data-tags="vacation,beach,weekend">
+                    <img class="banner-slide" th:src="@{/uploads/sample3.png}" src="../../../../uploads/sample3.png"
+                         alt="Mountains in the morning"
+                         data-category="Mountain" data-tags="mountain,morning,hiking">
+                    <img class="banner-slide" th:src="@{/uploads/sample4.png}" src="../../../../uploads/sample4.png"
+                         alt="City lights at night"
+                         data-category="City" data-tags="city,night,lights">
+                </div>
+                <div class="banner-scrim"></div>
+
+                <div class="banner-content">
+                    <h1>
+                        Every <span class="banner-category">Sunset</span> Picture Has a Story.<br>
+                        Why not share it with others?
+                    </h1>
+                    <p class="banner-subtitle">Capture your favorite moments, upload your best photos, and share your unique perspective with the world.</p>
+
+                    <!-- Tags -->
+                    <div class="home-tags" aria-live="polite">
+                        <a class="tags" th:href="@{/gallery}">#sunset</a>
+                        <a class="tags" th:href="@{/gallery}">#beach</a>
+                        <a class="tags" th:href="@{/gallery}">#goldenhour</a>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <form class="banner-search" th:action="@{/gallery}" method="get" role="search">
+                        <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                        <input type="search" name="q" placeholder="Search photos or descriptions..." aria-label="Search pictures">
+                    </form>
+                </div>
+
+                <!-- Arrow -->
+                <button type="button" class="banner-arrow banner-prev" aria-label="Previous picture">
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                </button>
+                <button type="button" class="banner-arrow banner-next" aria-label="Next picture">
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </button>
+            </section>
+
+            <!-- Categories -->
+            <section class="home-categories">
+                <div class="home-section-inner">
+                    <div class="home-categories-head">
+                        <p>Fresh visual inspiration from the photography community</p>
+                        <h2>Customize Your Categories</h2>
+                    </div>
+
+                    <div class="home-cards" th:unless="${#lists.isEmpty(categories)}">
+                        <a class="home-card" th:each="c : ${categories}" th:href="@{/gallery(tags=${c.id})}">
+                            <img th:if="${c.imagePath != null}" th:src="@{/uploads/{f}(f=${c.imagePath})}" alt="" loading="lazy">
+                            <span class="home-card-count" th:text="${c.total} + (${c.total == 1} ? ' work' : ' works')">0 works</span>
+                            <span class="home-card-label">
+                                <span class="home-card-name" th:text="'#' + ${c.name}">#tag</span>
+                                <span class="home-card-arrow material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                            </span>
+                        </a>
+                    </div>
+                    <p class="home-empty" th:if="${#lists.isEmpty(categories)}">
+                        No categories yet. Upload a picture with tags to start one.
+                    </p>
+
+                    <a class="home-more" th:href="@{/gallery}">Browse the full gallery</a>
+                </div>
+            </section>
+
+            <!-- About us -->
+            <section class="home-about" id="about-us">
+                <div class="home-section-inner">
+                    <div class="home-about-head">
+                        <h2>About Us</h2>
+                        <p>More Than Just Pictures. A Place Where Stories Come Alive.</p>
+                    </div>
+                    <div class="home-card-container">
+                        <article class="home-about-card home-about-card--navy">
+                            <h3>Who We Are</h3>
+                            <p>Picture Sharing connects lovers of photography and creativity in a shared visual space. A place for everyone to discover, capture, and share stories through images.</p>
+                        </article>
+                        <article class="home-about-card home-about-card--cream">
+                            <h3>Our Values</h3>
+                            <p>We aim to create a digital space where everyone can express themselves through images. Connecting perspectives, expanding inspiration, and making visual stories easier to discover.</p>
+                        </article>
+                        <article class="home-about-card home-about-card--wine">
+                            <h3>What We Can Do</h3>
+                            <p>We believe every work has value and everyone has a unique perspective. Creativity, freedom of expression, and appreciation are the foundation of a visual sharing space open to all.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Our story -->
+            <section class="home-story" id="our-story">
+                <div class="home-section-inner home-story-inner">
+                    <div class="home-story-photo">
+                        <img th:src="@{/images/story.jpg}" src="../../static/images/story.jpg"
+                             alt="A photographer looking through a rangefinder camera in a darkroom studio" loading="lazy">
+                    </div>
+
+                    <div class="home-story-text">
+                        <p class="home-eyebrow">Our story & vision</p>
+                        <h2>A Home for Visual Storytellers,<br>From Beginners to Experts</h2>
+                        <p>
+                            Picture Sharing began with a simple wish: to restore a space for thoughtful appreciation of photography.
+                            In an age when images disappear in seconds on ordinary social media, we bring together interactive
+                            pin discovery and carefully organized tag curation.
+                        </p>
+                        <p>
+                            Here, you can explore freely, learn techniques from one another, and discover fresh perspectives
+                            on the world’s beauty, without the distraction of noisy algorithms.
+                        </p>
+                        <div class="home-stats">
+                            <div>
+                                <strong th:text="${totalPictures}">0</strong>
+                                <span>Pictures shared</span>
+                            </div>
+                            <div>
+                                <strong th:text="${totalTags}">0</strong>
+                                <span>Tags</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Share your photos -->
+            <section class="home-cta">
+                <div class="home-section-inner">
+                    <h2>Share your Photos with Us</h2>
+                    <p>Everyone has a story to share. Start your visual journey with us and find inspiration in diverse perspectives.</p>
+                    <div class="home-cta-buttons" sec:authorize="isAnonymous()">
+                        <a class="home-btn home-btn--primary" th:href="@{/register}"><span class="material-symbols-outlined" aria-hidden="true">person_add</span>Create an account</a>
+                        <a class="home-btn" th:href="@{/login}"><span class="material-symbols-outlined" aria-hidden="true">login</span>Log in to your account</a>
+                    </div>
+                    <div class="home-cta-buttons" sec:authorize="isAuthenticated()">
+                        <a class="home-btn home-btn--primary" th:href="@{/pictures/new}"><span class="material-symbols-outlined" aria-hidden="true">add_photo_alternate</span>Upload a picture</a>
+                        <a class="home-btn" th:href="@{/gallery}"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>Open the gallery</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="home-footer">
+            <div class="home-section-inner">
+                <div class="home-footer-grid">
+                    <div>
+                        <p class="home-footer-brand">Picture Sharing</p>
+                        <p>
+                            A space to discover, share, and inspire through visual stories.
+                            Find inspiration and share your story through images.
+                        </p>
+                    </div>
+                    <div>
+                        <h4>Explore</h4>
+                        <a th:href="@{/gallery}">Gallery</a>
+                        <a th:href="@{/pictures/new}">Upload</a>
+                    </div>
+                    <div>
+                        <h4>Your account</h4>
+                        <a th:href="@{/register}">Create account</a>
+                        <a th:href="@{/login}">Log in</a>
+                        <a th:href="@{/my-pictures}">My pictures</a>
+                        <a th:href="@{/profile}">Profile</a>
+                    </div>
+                    <div>
+                        <h4>About us</h4>
+                        <a href="#our-story">Who we are</a>
+                        <a href="#about-us">Our values</a>
+                    </div>
+                </div>
+                <div class="home-footer-bottom">
+                    <p>© 2026 Picture Sharing. All rights reserved.</p>
+                    <div><p>Privacy Policy</p><p>Terms of Service</p></div>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

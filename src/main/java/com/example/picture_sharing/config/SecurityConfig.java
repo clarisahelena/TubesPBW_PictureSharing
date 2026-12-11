@@ -17,7 +17,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // bisa dibuka tanpa login: homepage, login, register, cek username, css, js, gambar
                         .requestMatchers("/", "/login", "/register", "/register/check-username",
-                                "/css/**", "/js/**", "/uploads/**")
+                                "/css/**", "/js/**", "/images/**", "/uploads/**")
                         .permitAll()
 
                         // khusus admin
