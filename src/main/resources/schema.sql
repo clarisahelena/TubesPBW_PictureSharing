@@ -24,8 +24,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_tags_name_lower ON tags (LOWER(name));
 CREATE TABLE IF NOT EXISTS pictures (
     id          BIGSERIAL    PRIMARY KEY,
     user_id     BIGINT       NOT NULL REFERENCES users (id) ON DELETE CASCADE,
-    image_path  VARCHAR(255) NOT NULL UNIQUE,               
-    description VARCHAR(120) NOT NULL,               
+    image_path  VARCHAR(255) NOT NULL UNIQUE,
+    description VARCHAR(120) NOT NULL,
     created_at  TIMESTAMP    NOT NULL DEFAULT NOW(),
     updated_at  TIMESTAMP    NOT NULL DEFAULT NOW()
 );
@@ -38,8 +38,8 @@ CREATE INDEX IF NOT EXISTS ix_pictures_created_at ON pictures (created_at DESC);
 
 -- tabel favorite
 CREATE TABLE IF NOT EXISTS favorites (
-    user_id    INT NOT NULL REFERENCES users(id)    ON DELETE CASCADE,
-    picture_id INT NOT NULL REFERENCES pictures(id) ON DELETE CASCADE,
+    user_id    BIGINT NOT NULL REFERENCES users(id)    ON DELETE CASCADE,
+    picture_id BIGINT NOT NULL REFERENCES pictures(id) ON DELETE CASCADE,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (user_id, picture_id)
 );
