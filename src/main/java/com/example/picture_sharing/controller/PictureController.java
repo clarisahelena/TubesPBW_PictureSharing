@@ -2,14 +2,13 @@ package com.example.picture_sharing.controller;
 
 import com.example.picture_sharing.model.*;
 import com.example.picture_sharing.repository.UserRepository;
-import com.example.picture_sharing.service.FavoriteService;
 import com.example.picture_sharing.service.PictureService;
+import com.example.picture_sharing.service.TagService;
 import jakarta.validation.Valid;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.security.Principal;
 import java.util.*;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -23,17 +22,16 @@ public class PictureController {
 
     private final PictureService service;
     private final UserRepository userRepository;
-    private final FavoriteService favoriteService;
+    private final TagService tagService;
 
-    public PictureController(PictureService service, UserRepository userRepository,
-            FavoriteService favoriteService) {
+    public PictureController(PictureService service, UserRepository userRepository, TagService tagService) {
         this.service = service;
         this.userRepository = userRepository;
-        this.favoriteService = favoriteService;
+        this.tagService = tagService;
     }
 
     // ngambil id user yang lagi login dari username-nya.
-    // kalau guest (belum login), principal-nya null, jadi balikin null aja.
+    // kalau tamu (belum login), principal-nya null, jadi balikin null aja.
     private String currentUserId(Principal principal) {
         if (principal == null) {
             return null;
@@ -44,13 +42,13 @@ public class PictureController {
     }
 
     // ngecek apakah gambar ini punya user yang lagi login.
-    // kalau userId null (guest), langsung false, jadi guest ga bisa edit atau hapus.
+    // kalau userId null (tamu), langsung false, jadi tamu ga bisa edit atau hapus.
     private boolean isOwner(PictureView picture, String userId) {
         return picture != null && userId != null && picture.getUserId().equals(userId);
     }
 
     // nentuin field mana yang nampilin error.
-    // kalau pesannya nyebut tag, errornya ditaruh di field tag. selain itu di field file
+    // kalau pesannya nyebut tag, errornya ditaruh di field tag. selain itu di field file.
     private String errorFieldFor(IllegalArgumentException e) {
         String message = e.getMessage() == null ? "" : e.getMessage().toLowerCase();
         return message.contains("tag") ? "tagNames" : "file";
@@ -58,6 +56,7 @@ public class PictureController {
 
     // gallery, my pictures, detail
 
+    // gallery publik: filter tag pake semua tag yang ada
     @GetMapping("/gallery")
     public String gallery(@RequestParam(required = false) String q,
             @RequestParam(name = "tags", required = false) List<String> tags,
@@ -65,32 +64,36 @@ public class PictureController {
             Model model, Principal principal) {
         String userId = currentUserId(principal);
         GalleryQuery query = new GalleryQuery(q, tags, page, PAGE_SIZE);
-        fillGalleryModel(model, query, userId);
+        fillGalleryModel(model, query, userId, service.getAllTags());
         model.addAttribute("basePath", "/gallery");
         model.addAttribute("myPictures", false);
         return "pictures/gallery";
     }
 
+    // my pictures: filter tag cuma nampilin tag yang dipake gambar user ini,
+    // biar user ga milih tag yang pasti hasilnya kosong
     @GetMapping("/my-pictures")
     public String myPictures(@RequestParam(required = false) String q,
             @RequestParam(name = "tags", required = false) List<String> tags,
-            @RequestParam(defaultValue = "uploads") String tab,
             @RequestParam(defaultValue = "1") int page,
             Model model, Principal principal) {
         String userId = currentUserId(principal);
         GalleryQuery query = new GalleryQuery(q, tags, userId, page, PAGE_SIZE);
-        // tab "favorites" = gambar yang difavoritkan, selain itu = gambar yang diupload sendiri
-        query.setFavoritesOnly(tab.equals("favorites"));
-        fillGalleryModel(model, query, userId);
+
+        // my-pictures udah wajib login (lihat SecurityConfig), jadi userId pasti ada
+        List<Tag> myTags = tagService.findByUserId(Long.parseLong(userId));
+
+        fillGalleryModel(model, query, userId, myTags);
         model.addAttribute("basePath", "/my-pictures");
         model.addAttribute("myPictures", true);
-        model.addAttribute("tab", tab);
-        // pakai template yang sama kayak gallery
+        // pake template yang sama kayak gallery
         return "pictures/gallery";
     }
 
     // isi model yang sama buat /gallery dan /my-pictures.
-    private void fillGalleryModel(Model model, GalleryQuery query, String userId) {
+    // tagOptions = daftar tag yang ditampilin sebagai filter (beda antara gallery
+    // dan my-pictures)
+    private void fillGalleryModel(Model model, GalleryQuery query, String userId, List<Tag> tagOptions) {
         PageResult<PictureView> result = service.getGallery(query);
 
         model.addAttribute("pictures", result.getItems());
@@ -102,14 +105,10 @@ public class PictureController {
         model.addAttribute("hasNext", result.isHasNext());
         model.addAttribute("keyword", query.getQ());
         model.addAttribute("selectedTags", query.getTagIds());
-        model.addAttribute("allTags", service.getAllTags());
+        model.addAttribute("allTags", tagOptions);
         model.addAttribute("currentUserId", userId);
 
-        // id gambar yang difavoritkan user ini (guest = kosong), buat ikon hati
-        model.addAttribute("favoriteIds",
-                userId == null ? List.of() : favoriteService.getFavoriteIds(userId));
-
-        // q & tags yang udah di-encode, dipakai buat link paginasi
+        // q & tags yang udah di-encode, dipake buat link paginasi
         String filter = "";
 
         if (query.getQ() != null && !query.getQ().isBlank()) {
@@ -118,11 +117,6 @@ public class PictureController {
 
         for (String tagId : query.getTagIds()) {
             filter += "&tags=" + URLEncoder.encode(tagId, StandardCharsets.UTF_8);
-        }
-
-        // supaya pindah halaman tetap di tab favorit
-        if (query.isFavoritesOnly()) {
-            filter += "&tab=favorites";
         }
 
         model.addAttribute("filterQuery", filter);
@@ -137,31 +131,15 @@ public class PictureController {
             return "redirect:/gallery";
         }
 
-        String userId = currentUserId(principal);
-
         model.addAttribute("picture", picture);
-        // guest dapet null di sini, jadi template harus ngecek dulu sebelum nampilin
-        // tombol edit/hapus/favorit
-        model.addAttribute("currentUserId", userId);
-        model.addAttribute("favorited", userId != null && favoriteService.isFavorite(userId, id));
+        // tamu dapet null di sini, jadi template harus ngecek dulu sebelum nampilin
+        // tombol edit/hapus
+        model.addAttribute("currentUserId", currentUserId(principal));
         return "pictures/detail";
     }
 
-    @GetMapping("/pictures/{id}/metadata")
-    @ResponseBody
-    public ResponseEntity<PictureMetadata> pictureMetadata(@PathVariable String id) {
-        PictureView picture = service.getDetail(id);
-        if (picture == null) {
-            return ResponseEntity.notFound().build();
-        }
-
-        List<String> tags = picture.getTags().stream().map(Tag::getName).toList();
-        return ResponseEntity.ok(new PictureMetadata(picture.getDescription(), tags));
-    }
-
-    public record PictureMetadata(String description, List<String> tags) {}
-
     // upload
+
     @GetMapping("/pictures/new")
     public String newForm(Model model) {
         model.addAttribute("form", new PictureForm());

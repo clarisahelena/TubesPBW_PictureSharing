@@ -30,7 +30,8 @@ public class TagService {
     }
 
     // Mengubah nama tag yang diketik pengguna menjadi daftar id.
-    // Tag yang belum ada dibuat otomatis. Duplikat (tanpa membedakan huruf besar/kecil) digabung.
+    // Tag yang belum ada dibuat otomatis. Duplikat (tanpa membedakan huruf
+    // besar/kecil) digabung.
     @Transactional
     public List<String> resolveNames(List<String> rawNames) {
         List<String> ids = new ArrayList<>();
@@ -113,5 +114,10 @@ public class TagService {
 
     public List<TagStat> getStats() {
         return repo.findUsageStats();
+    }
+
+    // tag milik user tertentu, buat filter di halaman My Pictures
+    public List<Tag> findByUserId(long userId) {
+        return repo.findByUserId(userId);
     }
 }

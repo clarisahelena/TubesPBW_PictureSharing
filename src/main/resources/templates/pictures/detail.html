@@ -1,59 +1,78 @@
 <!doctype html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Photo Details</title>
-  <link rel="stylesheet" href="../../static/css/base.css" th:href="@{/css/base.css}" />
-  <link rel="stylesheet" href="../../static/css/detail.css" th:href="@{/css/detail.css}" />
+
+  <link rel="stylesheet" th:href="@{/css/base.css}" />
+  <link rel="stylesheet" th:href="@{/css/detail.css}" />
   <link rel="stylesheet" th:href="@{/css/admin-actions.css}" />
   <script th:src="@{/js/admin.js}" defer></script>
 </head>
 
 <body>
   <header th:replace="~{fragments/layout :: layout('gallery')}"></header>
+
   <main class="detail-page">
-    <a class="back-link" href="gallery.html" th:href="@{/gallery}">
-      <span class="material-symbols-outlined"> arrow_back </span>
+    <a class="back-link" th:href="@{/gallery}">
+      <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
       Back to Gallery
     </a>
 
+    <!-- pesan dari flash (sukses / gagal), misalnya habis edit atau hapus -->
     <div class="flash flash-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
     <div class="flash flash-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
 
     <div class="detail-layout" th:if="${picture != null}">
+
+      <!-- foto -->
       <div class="detail-photo">
-        <img src="../../../../../uploads/sample1.png" th:src="@{'/uploads/' + ${picture.imagePath}}"
-          th:alt="${picture.title}" alt="Photo" />
+        <img th:src="@{'/uploads/' + ${picture.imagePath}}" th:alt="${picture.title}" alt="Photo" />
       </div>
+
+      <!-- info di sebelah kanan -->
       <div class="detail-info">
-        <h1 th:text="${picture.title}">Photo title</h1>
+
+        <!-- judul + tombol hapus admin (ikon kecil di sebelahnya) -->
+        <div class="detail-title-row">
+          <h1 th:text="${picture.title}">Photo title</h1>
+
+          <!-- admin bisa hapus gambar siapa aja, tapi kalau gambarnya punya dia sendiri, cukup tombol Delete di bawah -->
+          <form sec:authorize="hasRole('ADMIN')" th:unless="${picture.userId == currentUserId}" method="post"
+            th:action="@{/admin/pictures/{id}/delete(id=${picture.id})}" class="admin-delete"
+            data-confirm="Delete this picture? This cannot be undone." data-label="Picture will be deleted">
+            <button type="submit" class="admin-delete-btn" aria-label="Delete picture (admin)" title="Delete picture">
+              <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+            </button>
+          </form>
+        </div>
+
         <p class="detail-description" th:text="${picture.description}">Photo description</p>
+
         <p class="detail-author">
           Uploaded by <span th:text="${picture.username}">anna</span> &middot;
           <span th:text="${picture.createdAt}">2026-01-01 10:00</span>
         </p>
 
+        <!-- tag: klik tag buat filter gallery -->
         <div class="detail-tags" th:if="${!#lists.isEmpty(picture.tags)}">
           <a th:each="tag : ${picture.tags}" th:href="@{/gallery(tags=${tag.id})}" th:text="'#' + ${tag.name}">#tag</a>
         </div>
 
-        <!-- tombol hanya muncul untuk pemilik gambar -->
+        <!-- tombol edit dan hapus, cuma buat pemilik gambar -->
         <div class="detail-actions" th:if="${picture.userId == currentUserId}">
           <a class="btn-primary" th:href="@{/pictures/{id}/edit(id=${picture.id})}">Edit</a>
-          <form th:action="@{/pictures/{id}/delete(id=${picture.id})}" method="post"
-            onsubmit="return confirm('Delete this photo?');">
+
+          <form method="post" th:action="@{/pictures/{id}/delete(id=${picture.id})}"
+            data-confirm="Delete this photo? This cannot be undone." data-label="Photo will be deleted">
             <button type="submit" class="btn-danger">Delete</button>
           </form>
         </div>
+
       </div>
     </div>
-
-    <form sec:authorize="hasRole('ADMIN')" method="post" th:action="@{/admin/pictures/{id}/delete(id=${picture.id})}"
-      data-confirm="Delete this picture? This cannot be undone.">
-      <button type="submit" class="btn-danger">Delete (admin)</button>
-    </form>
   </main>
 
   <footer th:replace="~{fragments/footer :: footer}"></footer>
