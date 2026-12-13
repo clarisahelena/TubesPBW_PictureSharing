@@ -2,6 +2,7 @@ package com.example.picture_sharing.controller;
 
 import com.example.picture_sharing.model.*;
 import com.example.picture_sharing.repository.UserRepository;
+import com.example.picture_sharing.service.FavoriteService;
 import com.example.picture_sharing.service.PictureService;
 import com.example.picture_sharing.service.TagService;
 import jakarta.validation.Valid;
@@ -23,11 +24,14 @@ public class PictureController {
     private final PictureService service;
     private final UserRepository userRepository;
     private final TagService tagService;
+    private final FavoriteService favoriteService;
 
-    public PictureController(PictureService service, UserRepository userRepository, TagService tagService) {
+    public PictureController(PictureService service, UserRepository userRepository, TagService tagService,
+            FavoriteService favoriteService) {
         this.service = service;
         this.userRepository = userRepository;
         this.tagService = tagService;
+        this.favoriteService = favoriteService;
     }
 
     // ngambil id user yang lagi login dari username-nya.
@@ -48,7 +52,8 @@ public class PictureController {
     }
 
     // nentuin field mana yang nampilin error.
-    // kalau pesannya nyebut tag, errornya ditaruh di field tag. selain itu di field file.
+    // kalau pesannya nyebut tag, errornya ditaruh di field tag. selain itu di field
+    // file.
     private String errorFieldFor(IllegalArgumentException e) {
         String message = e.getMessage() == null ? "" : e.getMessage().toLowerCase();
         return message.contains("tag") ? "tagNames" : "file";
@@ -64,7 +69,7 @@ public class PictureController {
             Model model, Principal principal) {
         String userId = currentUserId(principal);
         GalleryQuery query = new GalleryQuery(q, tags, page, PAGE_SIZE);
-        fillGalleryModel(model, query, userId, service.getAllTags());
+        fillGalleryModel(model, query, userId, service.getAllTags(), null);
         model.addAttribute("basePath", "/gallery");
         model.addAttribute("myPictures", false);
         return "pictures/gallery";
@@ -76,15 +81,26 @@ public class PictureController {
     public String myPictures(@RequestParam(required = false) String q,
             @RequestParam(name = "tags", required = false) List<String> tags,
             @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "uploads") String tab,
             Model model, Principal principal) {
         String userId = currentUserId(principal);
         GalleryQuery query = new GalleryQuery(q, tags, userId, page, PAGE_SIZE);
 
-        // my-pictures udah wajib login (lihat SecurityConfig), jadi userId pasti ada
-        List<Tag> myTags = tagService.findByUserId(Long.parseLong(userId));
+        // tab "favorites" = gambar yang disimpan user, tab lain = gambar milik user
+        boolean favoritesTab = "favorites".equals(tab);
+        if (favoritesTab) {
+            query.setFavoritesOnly(true);
+        }
 
-        fillGalleryModel(model, query, userId, myTags);
+        // my-pictures udah wajib login (lihat SecurityConfig), jadi userId pasti ada.
+        // tab Saved cuma nampilin tag dari foto yang disimpan user itu sendiri.
+        List<Tag> myTags = favoritesTab
+                ? tagService.findByFavoriteUserId(Long.parseLong(userId))
+                : tagService.findByUserId(Long.parseLong(userId));
+
+        fillGalleryModel(model, query, userId, myTags, tab);
         model.addAttribute("basePath", "/my-pictures");
+        model.addAttribute("tab", tab);
         model.addAttribute("myPictures", true);
         // pake template yang sama kayak gallery
         return "pictures/gallery";
@@ -93,7 +109,7 @@ public class PictureController {
     // isi model yang sama buat /gallery dan /my-pictures.
     // tagOptions = daftar tag yang ditampilin sebagai filter (beda antara gallery
     // dan my-pictures)
-    private void fillGalleryModel(Model model, GalleryQuery query, String userId, List<Tag> tagOptions) {
+    private void fillGalleryModel(Model model, GalleryQuery query, String userId, List<Tag> tagOptions, String tab) {
         PageResult<PictureView> result = service.getGallery(query);
 
         model.addAttribute("pictures", result.getItems());
@@ -107,6 +123,12 @@ public class PictureController {
         model.addAttribute("selectedTags", query.getTagIds());
         model.addAttribute("allTags", tagOptions);
         model.addAttribute("currentUserId", userId);
+        model.addAttribute("tab", tab);
+
+        // id gambar yang sudah disimpan user -> dipakai buat ngewarnain ikon bookmark.
+        // kalau tamu (userId null), kasih list kosong biar template ga error.
+        model.addAttribute("favoriteIds",
+                userId == null ? List.of() : favoriteService.getFavoriteIds(userId));
 
         // q & tags yang udah di-encode, dipake buat link paginasi
         String filter = "";
@@ -117,6 +139,11 @@ public class PictureController {
 
         for (String tagId : query.getTagIds()) {
             filter += "&tags=" + URLEncoder.encode(tagId, StandardCharsets.UTF_8);
+        }
+
+        // supaya paginasi tetap di tab yang sama (Uploads / Saved)
+        if ("favorites".equals(tab)) {
+            filter += "&tab=favorites";
         }
 
         model.addAttribute("filterQuery", filter);

@@ -120,4 +120,9 @@ public class TagService {
     public List<Tag> findByUserId(long userId) {
         return repo.findByUserId(userId);
     }
+
+    // tag dari gambar yang disimpan user, buat filter di tab Saved
+    public List<Tag> findByFavoriteUserId(long userId) {
+        return repo.findByFavoriteUserId(userId);
+    }
 }
