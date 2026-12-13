@@ -62,17 +62,17 @@
 
                     <!-- Search Bar -->
                     <form class="banner-search" th:action="@{/gallery}" method="get" role="search">
-                        <span class="material-symbols-outlined icon-search" aria-hidden="true"></span>
+                        <span class="icons icon-search" aria-hidden="true"></span>
                         <input type="search" name="q" placeholder="Search photos or descriptions..." aria-label="Search pictures">
                     </form>
                 </div>
 
                 <!-- Arrow -->
                 <button type="button" class="banner-arrow banner-prev" aria-label="Previous picture">
-                    <span class="material-symbols-outlined icon-arrow-back" aria-hidden="true"></span>
+                    <span class="icons icon-arrow-back" aria-hidden="true"></span>
                 </button>
                 <button type="button" class="banner-arrow banner-next" aria-label="Next picture">
-                    <span class="material-symbols-outlined icon-arrow-forward" aria-hidden="true"></span>
+                    <span class="icons icon-arrow-forward" aria-hidden="true"></span>
                 </button>
             </section>
 
@@ -89,56 +89,56 @@
                             <img th:src="@{/uploads/sample1.png}" src="../../../../uploads/sample1.png" alt="" loading="lazy">
                             <span class="home-card-label">
                                 <span class="home-card-name">#sunset</span>
-                                <span class="home-card-arrow material-symbols-outlined icon-arrow-forward" aria-hidden="true"></span>
+                                <span class="home-card-arrow icons icon-arrow-forward" aria-hidden="true"></span>
                             </span>
                         </a>
                         <a class="home-card" th:href="${tagIds['beach'] != null} ? @{/gallery(tags=${tagIds['beach']})} : @{/gallery}" href="#">
                             <img th:src="@{/uploads/sample2.png}" src="../../../../uploads/sample2.png" alt="" loading="lazy">
                             <span class="home-card-label">
                                 <span class="home-card-name">#beach</span>
-                                <span class="home-card-arrow material-symbols-outlined icon-arrow-forward" aria-hidden="true"></span>
+                                <span class="home-card-arrow icons icon-arrow-forward" aria-hidden="true"></span>
                             </span>
                         </a>
                         <a class="home-card" th:href="${tagIds['mountain'] != null} ? @{/gallery(tags=${tagIds['mountain']})} : @{/gallery}" href="#">
                             <img th:src="@{/uploads/sample3.png}" src="../../../../uploads/sample3.png" alt="" loading="lazy">
                             <span class="home-card-label">
                                 <span class="home-card-name">#mountain</span>
-                                <span class="home-card-arrow material-symbols-outlined icon-arrow-forward" aria-hidden="true"></span>
+                                <span class="home-card-arrow icons icon-arrow-forward" aria-hidden="true"></span>
                             </span>
                         </a>
                         <a class="home-card" th:href="${tagIds['city'] != null} ? @{/gallery(tags=${tagIds['city']})} : @{/gallery}" href="#">
                             <img th:src="@{/uploads/sample4.png}" src="../../../../uploads/sample4.png" alt="" loading="lazy">
                             <span class="home-card-label">
                                 <span class="home-card-name">#city</span>
-                                <span class="home-card-arrow material-symbols-outlined icon-arrow-forward" aria-hidden="true"></span>
+                                <span class="home-card-arrow icons icon-arrow-forward" aria-hidden="true"></span>
                             </span>
                         </a>
                         <a class="home-card" th:href="${tagIds['food'] != null} ? @{/gallery(tags=${tagIds['food']})} : @{/gallery}" href="#">
                             <img th:src="@{/uploads/sample5.png}" src="../../../../uploads/sample5.png" alt="" loading="lazy">
                             <span class="home-card-label">
                                 <span class="home-card-name">#food</span>
-                                <span class="home-card-arrow material-symbols-outlined icon-arrow-forward" aria-hidden="true"></span>
+                                <span class="home-card-arrow icons icon-arrow-forward" aria-hidden="true"></span>
                             </span>
                         </a>
                         <a class="home-card" th:href="${tagIds['cat'] != null} ? @{/gallery(tags=${tagIds['cat']})} : @{/gallery}" href="#">
                             <img th:src="@{/uploads/sample6.png}" src="../../../../uploads/sample6.png" alt="" loading="lazy">
                             <span class="home-card-label">
                                 <span class="home-card-name">#cat</span>
-                                <span class="home-card-arrow material-symbols-outlined icon-arrow-forward" aria-hidden="true"></span>
+                                <span class="home-card-arrow icons icon-arrow-forward" aria-hidden="true"></span>
                             </span>
                         </a>
                         <a class="home-card" th:href="${tagIds['nature'] != null} ? @{/gallery(tags=${tagIds['nature']})} : @{/gallery}" href="#">
                             <img th:src="@{/uploads/sample7.jpg}" src="../../../../uploads/sample7.jpg" alt="" loading="lazy">
                             <span class="home-card-label">
                                 <span class="home-card-name">#nature</span>
-                                <span class="home-card-arrow material-symbols-outlined icon-arrow-forward" aria-hidden="true"></span>
+                                <span class="home-card-arrow icons icon-arrow-forward" aria-hidden="true"></span>
                             </span>
                         </a>
                         <a class="home-card" th:href="${tagIds['street'] != null} ? @{/gallery(tags=${tagIds['street']})} : @{/gallery}" href="#">
                             <img th:src="@{/uploads/sample8.jpg}" src="../../../../uploads/sample8.jpg" alt="" loading="lazy">
                             <span class="home-card-label">
                                 <span class="home-card-name">#street</span>
-                                <span class="home-card-arrow material-symbols-outlined icon-arrow-forward" aria-hidden="true"></span>
+                                <span class="home-card-arrow icons icon-arrow-forward" aria-hidden="true"></span>
                             </span>
                         </a>
                     </div>
@@ -201,12 +201,12 @@
                     <h2>Share your Photos with Us</h2>
                     <p>Everyone has a story to share. Start your visual journey with us and find inspiration in diverse perspectives.</p>
                     <div class="home-cta-buttons" sec:authorize="isAnonymous()">
-                        <a class="home-btn home-btn--primary" th:href="@{/register}"><span class="material-symbols-outlined icon-person-add" aria-hidden="true"></span>Create an account</a>
-                        <a class="home-btn" th:href="@{/login}"><span class="material-symbols-outlined icon-login" aria-hidden="true"></span>Log in to your account</a>
+                        <a class="home-btn home-btn--primary" th:href="@{/register}"><span class="icons icon-person-add" aria-hidden="true"></span>Create an account</a>
+                        <a class="home-btn" th:href="@{/login}"><span class="icons icon-login" aria-hidden="true"></span>Log in to your account</a>
                     </div>
                     <div class="home-cta-buttons" sec:authorize="isAuthenticated()">
-                        <a class="home-btn home-btn--primary" th:href="@{/pictures/new}"><span class="material-symbols-outlined icon-add-photo-alternate" aria-hidden="true"></span>Upload a picture</a>
-                        <a class="home-btn" th:href="@{/gallery}"><span class="material-symbols-outlined icon-photo-library" aria-hidden="true"></span>Open the gallery</a>
+                        <a class="home-btn home-btn--primary" th:href="@{/pictures/new}"><span class="icons icon-add-photo-alternate" aria-hidden="true"></span>Upload a picture</a>
+                        <a class="home-btn" th:href="@{/gallery}"><span class="icons icon-photo-library" aria-hidden="true"></span>Open the gallery</a>
                     </div>
                 </div>
             </section>

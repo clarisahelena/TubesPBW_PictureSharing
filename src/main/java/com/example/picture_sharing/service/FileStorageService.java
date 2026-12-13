@@ -27,8 +27,8 @@ public class FileStorageService {
         if (file == null || file.isEmpty()) {
             throw new IllegalArgumentException("Choose an image file");
         }
-        if (file.getSize() > 5 * 1024 * 1024) {
-            throw new IllegalArgumentException("The file must be 5 MB or smaller");
+        if (file.getSize() > 10 * 1024 * 1024) {
+            throw new IllegalArgumentException("The file must be 10 MB or smaller");
         }
 
         // ekstensi ditentukan dari tipe file, bukan dari nama aslinya (lebih aman)
@@ -38,10 +38,8 @@ public class FileStorageService {
             ext = ".png";
         } else if ("image/jpeg".equals(type)) {
             ext = ".jpg";
-        } else if ("image/gif".equals(type)) {
-            ext = ".gif";
         } else {
-            throw new IllegalArgumentException("Choose a JPG, PNG, or GIF image");
+            throw new IllegalArgumentException("Choose a JPG or PNG image");
         }
 
         // pastikan isinya benar-benar gambar (Content-Type dari browser bisa dipalsukan)

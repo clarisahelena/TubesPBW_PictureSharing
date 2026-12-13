@@ -1,6 +1,6 @@
 document.querySelectorAll(".password-toggle").forEach((button) => {
     const input = button.parentElement.querySelector("input");
-    const icon = button.querySelector(".material-symbols-outlined");
+    const icon = button.querySelector(".icons");
 
     button.addEventListener("click", () => {
         const show = input.type === "password";

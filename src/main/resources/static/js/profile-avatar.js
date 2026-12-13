@@ -1,7 +1,7 @@
 // Foto profil + validasi password di sisi klien (validasi server tetap berjalan).
 (function () {
-  const MAX_SIZE = 5 * 1024 * 1024; // 5 MB, sama dengan batas di FileStorageService
-  const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/gif"];
+  const MAX_SIZE = 10 * 1024 * 1024; // 10 MB, sama dengan batas di FileStorageService
+  const ALLOWED_TYPES = ["image/jpeg", "image/png"];
 
   //ganti foto profil
   const avatarForm = document.getElementById("avatar-form");
@@ -18,9 +18,9 @@
 
       let problem = "";
       if (!ALLOWED_TYPES.includes(file.type)) {
-        problem = "Choose a JPG, PNG, or GIF image.";
+        problem = "Choose a JPG or PNG image.";
       } else if (file.size > MAX_SIZE) {
-        problem = "The file must be 5 MB or smaller.";
+        problem = "The file must be 10 MB or smaller.";
       }
 
       if (problem) {
