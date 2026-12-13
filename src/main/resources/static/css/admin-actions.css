@@ -1,0 +1,146 @@
+/* tombol hapus khusus admin di kartu gambar. dibuat kecil biar nggak ganggu tampilan */
+
+.admin-delete {
+    display: inline-flex;
+}
+
+.admin-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #cfc29d;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--burgundy);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.admin-delete-btn:hover,
+.admin-delete-btn:focus-visible {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+    color: #fff;
+}
+
+.admin-delete-btn .material-symbols-outlined {
+    font-size: 20px;
+}
+
+/* dialog konfirmasi custom (gantiin confirm() bawaan browser) */
+
+.confirm-dialog {
+    border: 1px solid #cfc29d;
+    border-radius: 14px;
+    background: #faf4e4;
+    color: var(--ink-navy);
+    padding: 1.5rem;
+    width: min(380px, calc(100% - 2rem));
+    box-shadow: 0 12px 40px rgba(27, 42, 61, 0.25);
+}
+
+.confirm-dialog::backdrop {
+    background: rgba(27, 42, 61, 0.45);
+}
+
+.confirm-message {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+}
+
+.confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.confirm-cancel {
+    padding: 0.55rem 1rem;
+    border: 1px solid #cfc29d;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink-navy);
+    font: inherit;
+    cursor: pointer;
+}
+
+.confirm-cancel:hover {
+    background: #ede3c8;
+}
+
+.confirm-actions .confirm-ok {
+    padding: 0.55rem 1rem;
+}
+
+/* notif undo (muncul di bawah tengah layar) */
+
+.undo-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 280px;
+    max-width: calc(100% - 2rem);
+    padding: 0.8rem 1rem 0.95rem 1.1rem;
+    background: var(--ink-navy);
+    color: #faf4e4;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(27, 42, 61, 0.35);
+    overflow: hidden;
+}
+
+.undo-toast[hidden] {
+    display: none;
+}
+
+.undo-text {
+    flex: 1;
+    font-size: 0.95rem;
+}
+
+.undo-btn {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid #faf4e4;
+    border-radius: 8px;
+    background: transparent;
+    color: #faf4e4;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.undo-btn:hover,
+.undo-btn:focus-visible {
+    background: #faf4e4;
+    color: var(--ink-navy);
+}
+
+/* garis progress di bawah notif, nyusut selama 5 detik */
+.undo-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--burgundy);
+    transform-origin: left center;
+    animation: undo-shrink 5s linear forwards;
+}
+
+@keyframes undo-shrink {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
