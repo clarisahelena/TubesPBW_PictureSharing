@@ -18,6 +18,9 @@
 
   <link rel="stylesheet" th:href="@{/css/admin-actions.css}" />
   <script th:src="@{/js/admin.js}" defer></script>
+
+  <link rel="stylesheet" th:href="@{/css/tag-more.css}" />
+  <script th:src="@{/js/tag-filter.js}" defer></script>
 </head>
 
 <body>
@@ -52,14 +55,23 @@
 
       <input type="hidden" name="q" th:if="${!#strings.isEmpty(keyword)}" th:value="${keyword}" />
 
-      <fieldset class="filter-tags">
+      <fieldset class="filter-tags" data-tag-filter data-limit="10">
         <legend>Filter by tag</legend>
 
-        <label class="tag-chip" th:each="tag : ${allTags}">
+        <!-- kotak cari tag -->
+        <input type="search" class="tag-search" placeholder="Search tags..." aria-label="Search tags" data-tag-search />
+
+        <label class="tag-chip" th:each="tag : ${allTags}" th:data-tag-name="${#strings.toLowerCase(tag.name)}">
           <input type="checkbox" name="tags" th:value="${tag.id}"
             th:checked="${selectedTags != null and #lists.contains(selectedTags, tag.id)}" />
           <span th:text="'#' + ${tag.name}">#tag</span>
         </label>
+
+        <!-- tombol buka/tutup. muncul kalau tag lebih dari 10 -->
+        <button type="button" class="tag-toggle" data-tag-toggle hidden>Show all</button>
+
+        <!-- muncul kalau pencarian ga nemu apa-apa -->
+        <p class="tag-empty" data-tag-empty hidden>No tags match your search.</p>
       </fieldset>
 
       <div class="filter-actions">
@@ -87,7 +99,7 @@
         </div>
 
         <button type="button" id="create-collection-btn" class="btn-primary">
-          <span class="material-symbols-outlined">add</span>
+          <span class="material-symbols-outlined icon-add" aria-hidden="true"></span>
           New collection
         </button>
       </div>
@@ -110,7 +122,7 @@
       <!-- Saved -->
       <div class="picture-empty" th:if="${myPictures == true and tab == 'favorites'
        and #strings.isEmpty(keyword) and #lists.isEmpty(selectedTags)}">
-        <span class="material-symbols-outlined empty-icon">bookmark</span>
+        <span class="material-symbols-outlined icon-bookmark empty-icon" aria-hidden="true"></span>
 
         <h2>No saved photos yet</h2>
         <p>Save photos you like from the gallery.</p>
@@ -121,9 +133,7 @@
       <!-- Uploads -->
       <div class="picture-empty" th:if="${myPictures == true and tab != 'favorites'
        and #strings.isEmpty(keyword) and #lists.isEmpty(selectedTags)}">
-        <span class="material-symbols-outlined empty-icon">
-          photo_library
-        </span>
+        <span class="material-symbols-outlined icon-photo-library empty-icon" aria-hidden="true"></span>
 
         <h2>No photos yet</h2>
         <p>Upload your first photo to get started.</p>
@@ -134,7 +144,7 @@
       <!-- Pencarian tidak ditemukan -->
       <div class="picture-empty" th:if="${myPictures != true or !#strings.isEmpty(keyword)
        or !#lists.isEmpty(selectedTags)}">
-        <span class="material-symbols-outlined empty-icon"> search_off </span>
+        <span class="material-symbols-outlined icon-search-off empty-icon" aria-hidden="true"></span>
 
         <h2>No matching photos</h2>
         <p>Try a different search term or tag filter.</p>

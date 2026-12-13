@@ -17,7 +17,7 @@
 
   <main class="detail-page">
     <a class="back-link" th:href="@{/gallery}">
-      <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      <span class="material-symbols-outlined icon-arrow-back" aria-hidden="true"></span>
       Back to Gallery
     </a>
 
@@ -44,7 +44,7 @@
             th:action="@{/admin/pictures/{id}/delete(id=${picture.id})}" class="admin-delete"
             data-confirm="Delete this picture? This cannot be undone." data-label="Picture will be deleted">
             <button type="submit" class="admin-delete-btn" aria-label="Delete picture (admin)" title="Delete picture">
-              <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+              <span class="material-symbols-outlined icon-delete" aria-hidden="true"></span>
             </button>
           </form>
         </div>

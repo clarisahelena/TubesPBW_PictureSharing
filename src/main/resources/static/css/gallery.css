@@ -162,11 +162,11 @@
 
 .bookmark-btn .material-symbols-outlined {
   font-size: 24px;
-  font-variation-settings: "FILL" 0;
 }
 
-.bookmark-btn.active .material-symbols-outlined {
-  font-variation-settings: "FILL" 1;
+.bookmark-btn.active .icon-bookmark {
+  -webkit-mask-image: url("icons/bookmark-fill.svg");
+  mask-image: url("icons/bookmark-fill.svg");
 }
 
 .picture-tabs {
