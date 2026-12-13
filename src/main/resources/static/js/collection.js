@@ -56,8 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
     placeholder.setAttribute("aria-hidden", "true");
 
     const icon = document.createElement("span");
-    icon.className = "material-symbols-outlined";
-    icon.textContent = "folder";
+    icon.className = "material-symbols-outlined icon-folder";
     placeholder.appendChild(icon);
 
     return placeholder;
@@ -98,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
     createCard.type = "button";
     createCard.className = "collection-create-card";
     createCard.innerHTML = `
-      <span class="material-symbols-outlined">add</span>
+      <span class="material-symbols-outlined icon-add" aria-hidden="true"></span>
       <span>New collection</span>
     `;
     createCard.addEventListener("click", openModal);
@@ -142,9 +141,8 @@ document.addEventListener("DOMContentLoaded", () => {
     back.className = "btn-primary collection-back-btn";
 
     const backIcon = document.createElement("span");
-    backIcon.className = "material-symbols-outlined";
+    backIcon.className = "material-symbols-outlined icon-arrow-back";
     backIcon.setAttribute("aria-hidden", "true");
-    backIcon.textContent = "arrow_back";
     back.append(backIcon, "Back to collections");
     back.addEventListener("click", renderCollections);
 

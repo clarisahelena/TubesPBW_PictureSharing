@@ -1,6 +1,42 @@
 @import url("https://fonts.googleapis.com/css2?family=Amethysta&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
 
-@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0");
+.material-symbols-outlined {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  font-size: 24px;
+  line-height: 1;
+  vertical-align: middle;
+  background-color: currentColor;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.icon-add { -webkit-mask-image: url("icons/add.svg"); mask-image: url("icons/add.svg"); }
+.icon-add-photo-alternate { -webkit-mask-image: url("icons/add-photo-alternate.svg"); mask-image: url("icons/add-photo-alternate.svg"); }
+.icon-arrow-back { -webkit-mask-image: url("icons/arrow-back.svg"); mask-image: url("icons/arrow-back.svg"); }
+.icon-arrow-forward { -webkit-mask-image: url("icons/arrow-forward.svg"); mask-image: url("icons/arrow-forward.svg"); }
+.icon-bookmark { -webkit-mask-image: url("icons/bookmark.svg"); mask-image: url("icons/bookmark.svg"); }
+.icon-check-circle { -webkit-mask-image: url("icons/check-circle.svg"); mask-image: url("icons/check-circle.svg"); }
+.icon-chevron-left { -webkit-mask-image: url("icons/chevron-left.svg"); mask-image: url("icons/chevron-left.svg"); }
+.icon-chevron-right { -webkit-mask-image: url("icons/chevron-right.svg"); mask-image: url("icons/chevron-right.svg"); }
+.icon-create-new-folder { -webkit-mask-image: url("icons/create-new-folder.svg"); mask-image: url("icons/create-new-folder.svg"); }
+.icon-delete { -webkit-mask-image: url("icons/delete.svg"); mask-image: url("icons/delete.svg"); }
+.icon-error { -webkit-mask-image: url("icons/error.svg"); mask-image: url("icons/error.svg"); }
+.icon-folder { -webkit-mask-image: url("icons/folder.svg"); mask-image: url("icons/folder.svg"); }
+.icon-login { -webkit-mask-image: url("icons/login.svg"); mask-image: url("icons/login.svg"); }
+.icon-logout { -webkit-mask-image: url("icons/logout.svg"); mask-image: url("icons/logout.svg"); }
+.icon-person-add { -webkit-mask-image: url("icons/person-add.svg"); mask-image: url("icons/person-add.svg"); }
+.icon-photo-library { -webkit-mask-image: url("icons/photo-library.svg"); mask-image: url("icons/photo-library.svg"); }
+.icon-search { -webkit-mask-image: url("icons/search.svg"); mask-image: url("icons/search.svg"); }
+.icon-search-off { -webkit-mask-image: url("icons/search-off.svg"); mask-image: url("icons/search-off.svg"); }
+.icon-visibility { -webkit-mask-image: url("icons/visibility.svg"); mask-image: url("icons/visibility.svg"); }
+.icon-visibility-off { -webkit-mask-image: url("icons/visibility-off.svg"); mask-image: url("icons/visibility-off.svg"); }
 
 :root {
   --ink-navy: #1b2a3d;

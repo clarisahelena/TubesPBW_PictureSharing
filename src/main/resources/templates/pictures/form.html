@@ -35,7 +35,7 @@
             <input id="photo-file" name="file" type="file" accept=".jpg,.jpeg,.png,.gif,image/jpeg,image/png,image/gif"
               th:required="${!editing}" />
             <label for="photo-file">
-              <span class="material-symbols-outlined upload-icon" aria-hidden="true">add_photo_alternate</span>
+              <span class="material-symbols-outlined icon-add-photo-alternate upload-icon" aria-hidden="true"></span>
               <span th:text="${editing} ? 'Replace photo (optional)' : 'Choose a photo'">Choose a photo</span>
               <small>JPG, PNG, or GIF. Maximum 5 MB.</small>
             </label>
