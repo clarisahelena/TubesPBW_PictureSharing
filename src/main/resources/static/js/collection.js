@@ -6,7 +6,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const modal = document.getElementById("collection-modal");
   const openButton = document.getElementById("create-collection-btn");
   const closeButton = document.getElementById("close-collection-modal");
-  const cancelButton = document.getElementById("cancel-collection");
   const form = document.getElementById("collection-form");
   const nameInput = document.getElementById("collection-name");
   const error = document.getElementById("collection-error");
@@ -297,7 +296,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   openButton?.addEventListener("click", openModal);
   closeButton?.addEventListener("click", closeModal);
-  cancelButton?.addEventListener("click", closeModal);
 
   modal.addEventListener("click", (event) => {
     if (event.target === modal) closeModal();
