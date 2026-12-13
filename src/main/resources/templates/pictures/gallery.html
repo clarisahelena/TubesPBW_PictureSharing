@@ -1,294 +1,205 @@
 <!doctype html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gallery</title>
 
-    <link
-      rel="stylesheet"
-      href="../../static/css/base.css"
-      th:href="@{/css/base.css}"
-    />
-    <link
-      rel="stylesheet"
-      href="../../static/css/gallery.css"
-      th:href="@{/css/gallery.css}"
-    />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery</title>
 
-    <script
-      src="../../static/js/favorite.js"
-      th:src="@{/js/favorite.js}"
-      defer
-    ></script>
+  <link rel="stylesheet" href="../../static/css/base.css" th:href="@{/css/base.css}" />
+  <link rel="stylesheet" href="../../static/css/gallery.css" th:href="@{/css/gallery.css}" />
 
-    <script
-      src="../../static/js/collection.js"
-      th:src="@{/js/collection.js}"
-      defer
-    ></script>
+  <script src="../../static/js/favorite.js" th:src="@{/js/favorite.js}" defer></script>
 
-    <meta name="_csrf" th:content="${_csrf.token}" />
-    <meta name="_csrf_header" th:content="${_csrf.headerName}" />
-  </head>
+  <script src="../../static/js/collection.js" th:src="@{/js/collection.js}" defer></script>
 
-  <body>
-    <header
-      th:replace="~{fragments/layout :: layout(${myPictures == true ? 'my-pictures' : 'gallery'})}"
-    ></header>
+  <meta name="_csrf" th:content="${_csrf.token}" />
+  <meta name="_csrf_header" th:content="${_csrf.headerName}" />
 
-    <main class="gallery-page" th:data-user-id="${currentUserId}">
-      <!-- Notifikasi -->
-      <div
-        class="flash flash-success"
-        role="status"
-        th:if="${successMessage}"
-        th:text="${successMessage}"
-      ></div>
+  <link rel="stylesheet" th:href="@{/css/admin-actions.css}" />
+  <script th:src="@{/js/admin.js}" defer></script>
+</head>
 
-      <div
-        class="flash flash-error"
-        role="alert"
-        th:if="${errorMessage}"
-        th:text="${errorMessage}"
-      ></div>
+<body>
+  <header th:replace="~{fragments/layout :: layout(${myPictures == true ? 'my-pictures' : 'gallery'})}"></header>
 
-      <!-- Tab khusus My Pictures -->
-      <div class="picture-tabs" th:if="${myPictures == true}">
-        <a
-          th:href="@{/my-pictures(tab='uploads')}"
-          th:classappend="${tab == 'uploads' or tab == null} ? 'active' : ''"
-          href="#"
-        >
-          Uploads
-        </a>
+  <main class="gallery-page" th:data-user-id="${currentUserId}">
+    <!-- Notifikasi -->
+    <div class="flash flash-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
 
-        <a
-          th:href="@{/my-pictures(tab='favorites')}"
-          th:classappend="${tab == 'favorites'} ? 'active' : ''"
-          href="#"
-        >
-          Saved
-        </a>
+    <div class="flash flash-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
 
-        <a
-          th:href="@{/my-pictures(tab='collections')}"
-          th:classappend="${tab == 'collections'} ? 'active' : ''"
-        >
-          Collections
+    <!-- Tab khusus My Pictures -->
+    <div class="picture-tabs" th:if="${myPictures == true}">
+      <a th:href="@{/my-pictures(tab='uploads')}" th:classappend="${tab == 'uploads' or tab == null} ? 'active' : ''"
+        href="#">
+        Uploads
+      </a>
+
+      <a th:href="@{/my-pictures(tab='favorites')}" th:classappend="${tab == 'favorites'} ? 'active' : ''" href="#">
+        Saved
+      </a>
+
+      <a th:href="@{/my-pictures(tab='collections')}" th:classappend="${tab == 'collections'} ? 'active' : ''">
+        Collections
+      </a>
+    </div>
+
+    <!-- Filter tag -->
+    <form class="filter-bar" method="get" th:action="@{${basePath != null ? basePath : '/gallery'}}"
+      th:if="${!#lists.isEmpty(allTags) and tab != 'collections'}">
+      <input type="hidden" name="tab" value="favorites" th:if="${tab == 'favorites'}" />
+
+      <input type="hidden" name="q" th:if="${!#strings.isEmpty(keyword)}" th:value="${keyword}" />
+
+      <fieldset class="filter-tags">
+        <legend>Filter by tag</legend>
+
+        <label class="tag-chip" th:each="tag : ${allTags}">
+          <input type="checkbox" name="tags" th:value="${tag.id}"
+            th:checked="${selectedTags != null and #lists.contains(selectedTags, tag.id)}" />
+          <span th:text="'#' + ${tag.name}">#tag</span>
+        </label>
+      </fieldset>
+
+      <div class="filter-actions">
+        <button type="submit" class="btn-primary">Apply</button>
+
+        <a class="btn-link"
+          th:href="@{${basePath != null ? basePath : '/gallery'}(tab=${tab == 'favorites' ? 'favorites' : null})}">
+          Reset
         </a>
       </div>
+    </form>
 
-      <!-- Filter tag -->
-      <form
-        class="filter-bar"
-        method="get"
-        th:action="@{${basePath != null ? basePath : '/gallery'}}"
-        th:if="${!#lists.isEmpty(allTags) and tab != 'collections'}"
-      >
-        <input
-          type="hidden"
-          name="tab"
-          value="favorites"
-          th:if="${tab == 'favorites'}"
-        />
+    <!-- Jumlah hasil pencarian -->
+    <p class="gallery-info"
+      th:if="${tab != 'collections' and (!#strings.isEmpty(keyword) or !#lists.isEmpty(selectedTags))}">
+      <span th:text="${totalItems}">0</span> photos found
+    </p>
 
-        <input
-          type="hidden"
-          name="q"
-          th:if="${!#strings.isEmpty(keyword)}"
-          th:value="${keyword}"
-        />
-
-        <fieldset class="filter-tags">
-          <legend>Filter by tag</legend>
-
-          <label class="tag-chip" th:each="tag : ${allTags}">
-            <input
-              type="checkbox"
-              name="tags"
-              th:value="${tag.id}"
-              th:checked="${selectedTags != null and #lists.contains(selectedTags, tag.id)}"
-            />
-            <span th:text="'#' + ${tag.name}">#tag</span>
-          </label>
-        </fieldset>
-
-        <div class="filter-actions">
-          <button type="submit" class="btn-primary">Apply</button>
-
-          <a
-            class="btn-link"
-            th:href="@{${basePath != null ? basePath : '/gallery'}(tab=${tab == 'favorites' ? 'favorites' : null})}"
-          >
-            Reset
-          </a>
+    <!-- Collections -->
+    <section class="collections-section" th:if="${myPictures == true and tab == 'collections'}">
+      <div id="collections-header" class="collections-header">
+        <div>
+          <h2>Your collections</h2>
+          <p>Organize your favorite visual inspirations.</p>
         </div>
-      </form>
 
-      <!-- Jumlah hasil pencarian -->
-      <p
-        class="gallery-info"
-        th:if="${tab != 'collections' and (!#strings.isEmpty(keyword) or !#lists.isEmpty(selectedTags))}"
-      >
-        <span th:text="${totalItems}">0</span> photos found
-      </p>
+        <button type="button" id="create-collection-btn" class="btn-primary">
+          <span class="material-symbols-outlined">add</span>
+          New collection
+        </button>
+      </div>
 
-      <!-- Collections -->
-      <section
-        class="collections-section"
-        th:if="${myPictures == true and tab == 'collections'}"
-      >
-        <div id="collections-header" class="collections-header">
-          <div>
-            <h2>Your collections</h2>
-            <p>Organize your favorite visual inspirations.</p>
-          </div>
+      <div id="collections-grid" class="collections-grid">
+        <!-- Diisi oleh collections.js -->
+      </div>
+    </section>
 
-          <button type="button" id="create-collection-btn" class="btn-primary">
-            <span class="material-symbols-outlined">add</span>
-            New collection
+    <!-- Gallery -->
+    <section class="gallery-card-grid" th:classappend="${myPictures != true} ? 'public-gallery-grid' : ''"
+      aria-label="Photo gallery" th:if="${!#lists.isEmpty(pictures) and tab != 'collections'}">
+      <th:block th:each="picture : ${pictures}">
+        <article th:replace="~{fragments/picture-card :: picture-card(${picture})}"></article>
+      </th:block>
+    </section>
+
+    <!-- Empty state -->
+    <div class="gallery-empty" th:if="${#lists.isEmpty(pictures) and tab != 'collections'}">
+      <!-- Saved -->
+      <div class="picture-empty" th:if="${myPictures == true and tab == 'favorites'
+       and #strings.isEmpty(keyword) and #lists.isEmpty(selectedTags)}">
+        <span class="material-symbols-outlined empty-icon">bookmark</span>
+
+        <h2>No saved photos yet</h2>
+        <p>Save photos you like from the gallery.</p>
+
+        <a class="btn-primary" th:href="@{/gallery}"> Explore Gallery </a>
+      </div>
+
+      <!-- Uploads -->
+      <div class="picture-empty" th:if="${myPictures == true and tab != 'favorites'
+       and #strings.isEmpty(keyword) and #lists.isEmpty(selectedTags)}">
+        <span class="material-symbols-outlined empty-icon">
+          photo_library
+        </span>
+
+        <h2>No photos yet</h2>
+        <p>Upload your first photo to get started.</p>
+
+        <a class="btn-primary" th:href="@{/pictures/new}"> Upload a photo </a>
+      </div>
+
+      <!-- Pencarian tidak ditemukan -->
+      <div class="picture-empty" th:if="${myPictures != true or !#strings.isEmpty(keyword)
+       or !#lists.isEmpty(selectedTags)}">
+        <span class="material-symbols-outlined empty-icon"> search_off </span>
+
+        <h2>No matching photos</h2>
+        <p>Try a different search term or tag filter.</p>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <nav th:replace="~{fragments/pagination :: pagination}" th:if="${tab != 'collections'}"></nav>
+
+    <!-- Create Collection Modal -->
+    <div id="collection-modal" class="collection-modal" hidden>
+      <div class="collection-modal-content">
+        <div class="collection-modal-header">
+          <h2>Create collection</h2>
+
+          <button type="button" id="close-collection-modal" aria-label="Close">
+            &times;
           </button>
         </div>
 
-        <div id="collections-grid" class="collections-grid">
-          <!-- Diisi oleh collections.js -->
-        </div>
-      </section>
+        <p>Create a space to organize your saved pictures.</p>
 
-      <!-- Gallery -->
-      <section
-        class="gallery-card-grid"
-        th:classappend="${myPictures != true} ? 'public-gallery-grid' : ''"
-        aria-label="Photo gallery"
-        th:if="${!#lists.isEmpty(pictures) and tab != 'collections'}"
-      >
-        <th:block th:each="picture : ${pictures}">
-          <article
-            th:replace="~{fragments/picture-card :: picture-card(${picture})}"
-          ></article>
-        </th:block>
-      </section>
+        <form id="collection-form">
+          <label for="collection-name">Collection name</label>
 
-      <!-- Empty state -->
-      <div
-        class="gallery-empty"
-        th:if="${#lists.isEmpty(pictures) and tab != 'collections'}"
-      >
-        <!-- Saved -->
-        <div
-          class="picture-empty"
-          th:if="${myPictures == true and tab == 'favorites'
-       and #strings.isEmpty(keyword) and #lists.isEmpty(selectedTags)}"
-        >
-          <span class="material-symbols-outlined empty-icon">bookmark</span>
+          <input type="text" id="collection-name" maxlength="50" placeholder="e.g. Architecture, Nature..." required />
 
-          <h2>No saved photos yet</h2>
-          <p>Save photos you like from the gallery.</p>
-
-          <a class="btn-primary" th:href="@{/gallery}"> Explore Gallery </a>
-        </div>
-
-        <!-- Uploads -->
-        <div
-          class="picture-empty"
-          th:if="${myPictures == true and tab != 'favorites'
-       and #strings.isEmpty(keyword) and #lists.isEmpty(selectedTags)}"
-        >
-          <span class="material-symbols-outlined empty-icon">
-            photo_library
-          </span>
-
-          <h2>No photos yet</h2>
-          <p>Upload your first photo to get started.</p>
-
-          <a class="btn-primary" th:href="@{/pictures/new}"> Upload a photo </a>
-        </div>
-
-        <!-- Pencarian tidak ditemukan -->
-        <div
-          class="picture-empty"
-          th:if="${myPictures != true or !#strings.isEmpty(keyword)
-       or !#lists.isEmpty(selectedTags)}"
-        >
-          <span class="material-symbols-outlined empty-icon"> search_off </span>
-
-          <h2>No matching photos</h2>
-          <p>Try a different search term or tag filter.</p>
-        </div>
-      </div>
-
-      <!-- Pagination -->
-      <nav
-        th:replace="~{fragments/pagination :: pagination}"
-        th:if="${tab != 'collections'}"
-      ></nav>
-
-      <!-- Create Collection Modal -->
-      <div id="collection-modal" class="collection-modal" hidden>
-        <div class="collection-modal-content">
-          <div class="collection-modal-header">
-            <h2>Create collection</h2>
-
-            <button
-              type="button"
-              id="close-collection-modal"
-              aria-label="Close"
-            >
-              &times;
-            </button>
-          </div>
-
-          <p>Create a space to organize your saved pictures.</p>
-
-          <form id="collection-form">
-            <label for="collection-name">Collection name</label>
-
-            <input
-              type="text"
-              id="collection-name"
-              maxlength="50"
-              placeholder="e.g. Architecture, Nature..."
-              required
-            />
-
-            <p id="collection-error" role="alert"></p>
-
-            <div class="collection-modal-actions">
-              <button type="button" id="cancel-collection" class="btn-link">
-                Cancel
-              </button>
-
-              <button type="submit" class="btn-primary">
-                Create collection
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-
-      <!-- Save to Collection Modal -->
-      <div id="save-collection-modal" class="collection-modal" hidden>
-        <div class="collection-modal-content">
-          <div class="collection-modal-header">
-            <h2>Save to collection</h2>
-
-            <button type="button" id="close-save-collection" aria-label="Close">
-              &times;
-            </button>
-          </div>
-
-          <div id="collection-options"></div>
+          <p id="collection-error" role="alert"></p>
 
           <div class="collection-modal-actions">
-            <button type="button" id="done-save-collection" class="btn-primary">
-              Done
+            <button type="button" id="cancel-collection" class="btn-link">
+              Cancel
+            </button>
+
+            <button type="submit" class="btn-primary">
+              Create collection
             </button>
           </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Save to Collection Modal -->
+    <div id="save-collection-modal" class="collection-modal" hidden>
+      <div class="collection-modal-content">
+        <div class="collection-modal-header">
+          <h2>Save to collection</h2>
+
+          <button type="button" id="close-save-collection" aria-label="Close">
+            &times;
+          </button>
+        </div>
+
+        <div id="collection-options"></div>
+
+        <div class="collection-modal-actions">
+          <button type="button" id="done-save-collection" class="btn-primary">
+            Done
+          </button>
         </div>
       </div>
-    </main>
+    </div>
+  </main>
 
-    <footer th:replace="~{fragments/footer :: footer}"></footer>
-  </body>
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+
 </html>
