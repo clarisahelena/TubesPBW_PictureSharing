@@ -90,7 +90,8 @@ public class TagRepository {
         return tags;
     }
 
-    // tag yang dipakai minimal satu gambar milik user ini. dipakai buat chip filter di My Pictures
+    // tag yang dipakai minimal satu gambar milik user ini. dipakai buat chip filter
+    // di My Pictures
     public List<Tag> findByUserId(long userId) {
         return toTags(jdbc.queryForList(
                 "SELECT DISTINCT t.id, t.name "
@@ -98,6 +99,19 @@ public class TagRepository {
                         + "JOIN picture_tags pt ON pt.tag_id = t.id "
                         + "JOIN pictures p ON p.id = pt.picture_id "
                         + "WHERE p.user_id = ? "
+                        + "ORDER BY t.name",
+                userId));
+    }
+
+    // tag yang dipakai gambar-gambar yang disimpan (favorite) user ini.
+    // dipakai buat chip filter di tab Saved, biar ga nampilin semua tag sistem.
+    public List<Tag> findByFavoriteUserId(long userId) {
+        return toTags(jdbc.queryForList(
+                "SELECT DISTINCT t.id, t.name "
+                        + "FROM tags t "
+                        + "JOIN picture_tags pt ON pt.tag_id = t.id "
+                        + "JOIN favorites f ON f.picture_id = pt.picture_id "
+                        + "WHERE f.user_id = ? "
                         + "ORDER BY t.name",
                 userId));
     }
