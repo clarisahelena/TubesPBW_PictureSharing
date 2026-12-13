@@ -40,7 +40,7 @@
 
         <!-- Change photo -->
         <form id="avatar-form" th:action="@{/profile/avatar}" action="#" method="post" enctype="multipart/form-data">
-          <input type="file" id="avatar-file" name="avatar" accept="image/png,image/jpeg,image/gif" hidden />
+          <input type="file" id="avatar-file" name="avatar" accept="image/png,image/jpeg" hidden />
 
           <label for="avatar-file" class="btn-primary avatar-btn">
             Change photo
@@ -123,7 +123,7 @@
 
       <!-- Belum memiliki foto -->
       <div class="profile-empty" th:if="${#lists.isEmpty(pictures)}">
-        <span class="material-symbols-outlined icon-photo-library empty-icon" aria-hidden="true"></span>
+        <span class="icons icon-photo-library empty-icon" aria-hidden="true"></span>
 
         <h2>No photos yet</h2>
         <p>Upload your first photo to get started.</p>

@@ -22,14 +22,14 @@
         <button type="button" class="fav-btn bookmark-btn" th:if="${currentUserId != null}" th:data-id="${picture.id}"
           th:classappend="${#lists.contains(favoriteIds, picture.id)} ? 'active' : ''"
           th:attr="aria-pressed=${#lists.contains(favoriteIds, picture.id)}" aria-label="Save photo">
-          <span class="material-symbols-outlined icon-bookmark" aria-hidden="true"></span>
+          <span class="icons icon-bookmark" aria-hidden="true"></span>
         </button>
 
         <form sec:authorize="hasRole('ADMIN')" method="post"
           th:action="@{/admin/pictures/{id}/delete(id=${picture.id})}" class="admin-delete"
           data-confirm="Delete this picture? This cannot be undone.">
           <button type="submit" class="admin-delete-btn" aria-label="Delete picture (admin)" title="Delete picture">
-            <span class="material-symbols-outlined icon-delete" aria-hidden="true"></span>
+            <span class="icons icon-delete" aria-hidden="true"></span>
           </button>
         </form>
       </div>
@@ -48,7 +48,7 @@
       <button type="button" class="add-to-collection-btn" th:if="${myPictures == true and tab == 'favorites'}"
         th:data-id="${picture.id}" th:data-title="${picture.title}"
         th:data-image="@{'/uploads/' + ${picture.imagePath}}">
-        <span class="material-symbols-outlined icon-create-new-folder" aria-hidden="true"></span>
+        <span class="icons icon-create-new-folder" aria-hidden="true"></span>
         Add to collection
       </button>
     </div>

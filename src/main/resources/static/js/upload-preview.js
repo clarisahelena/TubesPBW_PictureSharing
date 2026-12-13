@@ -1,6 +1,6 @@
 // Pratinjau foto + validasi di sisi klien (validasi server tetap berjalan).
-const MAX_SIZE = 5 * 1024 * 1024;
-const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/gif"];
+const MAX_SIZE = 10 * 1024 * 1024;
+const ALLOWED_TYPES = ["image/jpeg", "image/png"];
 const MAX_DESCRIPTION = 120;
 const MAX_TITLE = 100;
 
@@ -25,10 +25,10 @@ function clearError() {
 // Mengembalikan pesan error untuk file, atau "" kalau file boleh dipakai.
 function checkFile(file) {
   if (!ALLOWED_TYPES.includes(file.type)) {
-    return "Choose a JPG, PNG, or GIF image.";
+    return "Choose a JPG or PNG image.";
   }
   if (file.size > MAX_SIZE) {
-    return "The file must be 5 MB or smaller.";
+    return "The file must be 10 MB or smaller.";
   }
   return "";
 }

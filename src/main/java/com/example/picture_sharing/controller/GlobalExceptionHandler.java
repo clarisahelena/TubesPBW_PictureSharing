@@ -12,7 +12,7 @@ public class GlobalExceptionHandler {
     // File melebihi batas multipart: kembali ke form dengan pesan, bukan halaman error.
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public String handleTooLarge(HttpServletRequest request, RedirectAttributes redirect) {
-        redirect.addFlashAttribute("errorMessage", "The file must be 5 MB or smaller");
+        redirect.addFlashAttribute("errorMessage", "The file must be 10 MB or smaller");
 
         String path = request.getServletPath();   
 

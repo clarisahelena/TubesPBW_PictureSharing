@@ -75,7 +75,7 @@ body {
         font-size: 0.85rem;
         line-height: 1.4;
 
-        .material-symbols-outlined {
+        .icons {
             font-size: 20px;
             flex-shrink: 0;
         }
@@ -177,7 +177,7 @@ body {
                         outline: 2px solid var(--burgundy);
                     }
 
-                    .material-symbols-outlined {
+                    .icons {
                         font-size: 20px;
                     }
                 }

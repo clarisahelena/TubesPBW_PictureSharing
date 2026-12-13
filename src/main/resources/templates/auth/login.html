@@ -30,15 +30,15 @@
             </div>
 
             <div class="auth-response auth-response--success" th:if="${successMessage != null}" role="status">
-                <span class="material-symbols-outlined icon-check-circle" aria-hidden="true"></span>
+                <span class="icons icon-check-circle" aria-hidden="true"></span>
                 <p th:text="${successMessage}">Account created.</p>
             </div>
             <div class="auth-response auth-response--error" th:if="${param.error != null}" role="alert">
-                <span class="material-symbols-outlined icon-error" aria-hidden="true"></span>
+                <span class="icons icon-error" aria-hidden="true"></span>
                 <p>Wrong username or password.</p>
             </div>
             <div class="auth-response auth-response--info" th:if="${param.logout != null}" role="status">
-                <span class="material-symbols-outlined icon-logout" aria-hidden="true"></span>
+                <span class="icons icon-logout" aria-hidden="true"></span>
                 <p>You have been logged out.</p>
             </div>
             
@@ -54,7 +54,7 @@
                         <input type="password" id="password" name="password" placeholder="Enter your password"
                                autocomplete="current-password" required>
                         <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false">
-                            <span class="material-symbols-outlined icon-visibility" aria-hidden="true"></span>
+                            <span class="icons icon-visibility" aria-hidden="true"></span>
                         </button>
                     </div>
                 </div>
