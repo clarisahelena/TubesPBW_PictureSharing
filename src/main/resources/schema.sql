@@ -44,6 +44,26 @@ CREATE TABLE IF NOT EXISTS favorites (
     PRIMARY KEY (user_id, picture_id)
 );
 
+-- koleksi milik user
+CREATE TABLE IF NOT EXISTS collections (
+    id         BIGSERIAL   PRIMARY KEY,
+    user_id    BIGINT      NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+    name       VARCHAR(50) NOT NULL,
+    created_at TIMESTAMP   NOT NULL DEFAULT NOW()
+);
+-- nama koleksi unik per user, huruf besar/kecil dianggap sama
+CREATE UNIQUE INDEX IF NOT EXISTS ux_collections_user_name ON collections (user_id, LOWER(name));
+
+-- isi koleksi (penghubung koleksi dan gambar)
+CREATE TABLE IF NOT EXISTS collection_pictures (
+    collection_id BIGINT    NOT NULL REFERENCES collections (id) ON DELETE CASCADE,
+    picture_id    BIGINT    NOT NULL REFERENCES pictures (id)    ON DELETE CASCADE,
+    user_id       BIGINT    NOT NULL REFERENCES users (id)       ON DELETE CASCADE,
+    added_at      TIMESTAMP NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (collection_id, picture_id),
+    UNIQUE (user_id, picture_id)
+);
+
 -- 4. picture_tags  (tabel penghubung)
 CREATE TABLE IF NOT EXISTS picture_tags (
     picture_id BIGINT NOT NULL REFERENCES pictures (id) ON DELETE CASCADE,
