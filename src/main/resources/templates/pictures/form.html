@@ -72,19 +72,19 @@
                 id="photo-file"
                 name="file"
                 type="file"
-                accept=".jpg,.jpeg,.png,.gif,image/jpeg,image/png,image/gif"
+                accept=".jpg,.jpeg,.png,image/jpeg,image/png"
                 th:required="${!editing}"
               />
               <label for="photo-file">
                 <span
-                  class="material-symbols-outlined icon-add-photo-alternate upload-icon"
+                  class="icons icon-add-photo-alternate upload-icon"
                   aria-hidden="true"
                 ></span>
                 <span
                   th:text="${editing} ? 'Replace photo (optional)' : 'Choose a photo'"
                   >Choose a photo</span
                 >
-                <small>JPG dan PNG. Maximum 10 MB.</small>
+                <small>JPG and PNG. Maximum 10 MB.</small>
               </label>
               <p
                 class="field-error"
