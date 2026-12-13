@@ -60,11 +60,13 @@ public class TagRepository {
     }
 
     public int deleteById(long id) {
-        // cuma ngehapus tag. baris di picture_tags juga ikut kehapus (CASCADE), tapi gambarnya engga
+        // cuma ngehapus tag. baris di picture_tags juga ikut kehapus (CASCADE), tapi
+        // gambarnya engga
         return jdbc.update("DELETE FROM tags WHERE id = ?", id);
     }
 
-    // ini jumlah pemakaian tiap tag. LEFT JOIN supaya tag yang belum dipakai tetep muncul dengan angka 0
+    // ini jumlah pemakaian tiap tag. LEFT JOIN supaya tag yang belum dipakai tetep
+    // muncul dengan angka 0
     public List<TagStat> findUsageStats() {
         return jdbc.query(
                 "SELECT t.name, COUNT(pt.picture_id) AS total "
@@ -86,5 +88,17 @@ public class TagRepository {
             tags.add(new Tag(row.get("id").toString(), (String) row.get("name")));
         }
         return tags;
+    }
+
+    // tag yang dipakai minimal satu gambar milik user ini. dipakai buat chip filter di My Pictures
+    public List<Tag> findByUserId(long userId) {
+        return toTags(jdbc.queryForList(
+                "SELECT DISTINCT t.id, t.name "
+                        + "FROM tags t "
+                        + "JOIN picture_tags pt ON pt.tag_id = t.id "
+                        + "JOIN pictures p ON p.id = pt.picture_id "
+                        + "WHERE p.user_id = ? "
+                        + "ORDER BY t.name",
+                userId));
     }
 }

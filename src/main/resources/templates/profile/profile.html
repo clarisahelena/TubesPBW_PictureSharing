@@ -1,376 +1,224 @@
 <!doctype html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Profile</title>
 
-    <link
-      rel="stylesheet"
-      href="../../static/css/base.css"
-      th:href="@{/css/base.css}"
-    />
-    <link
-      rel="stylesheet"
-      href="../../static/css/gallery.css"
-      th:href="@{/css/gallery.css}"
-    />
-    <link
-      rel="stylesheet"
-      href="../../static/css/profile.css"
-      th:href="@{/css/profile.css}"
-    />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile</title>
 
-    <script
-      src="../../static/js/profile-avatar.js"
-      th:src="@{/js/profile-avatar.js}"
-      defer
-    ></script>
-    <script
-      src="../../static/js/profile-chart.js"
-      th:src="@{/js/profile-chart.js}"
-      defer
-    ></script>
-    <script
-      src="../../static/js/profile-tabs.js"
-      th:src="@{/js/profile-tabs.js}"
-      defer
-    ></script>
-  </head>
+  <link rel="stylesheet" href="../../static/css/base.css" th:href="@{/css/base.css}" />
+  <link rel="stylesheet" href="../../static/css/gallery.css" th:href="@{/css/gallery.css}" />
+  <link rel="stylesheet" href="../../static/css/profile.css" th:href="@{/css/profile.css}" />
 
-  <body>
-    <header th:replace="~{fragments/layout :: layout('profile')}"></header>
+  <script src="../../static/js/profile-avatar.js" th:src="@{/js/profile-avatar.js}" defer></script>
+  <script src="../../static/js/profile-chart.js" th:src="@{/js/profile-chart.js}" defer></script>
+  <script src="../../static/js/profile-tabs.js" th:src="@{/js/profile-tabs.js}" defer></script>
+  <link rel="stylesheet" th:href="@{/css/admin-actions.css}" />
+  <script th:src="@{/js/admin.js}" defer></script>
+</head>
 
-    <main class="profile-page">
-      <!-- Notifikasi -->
-      <div
-        class="flash flash-success"
-        role="status"
-        th:if="${successMessage}"
-        th:text="${successMessage}"
-      ></div>
+<body>
+  <header th:replace="~{fragments/layout :: layout('profile')}"></header>
 
-      <div
-        class="flash flash-error"
-        role="alert"
-        th:if="${errorMessage}"
-        th:text="${errorMessage}"
-      ></div>
+  <main class="profile-page">
+    <!-- Notifikasi -->
+    <div class="flash flash-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
 
-      <!-- IDENTITAS PROFIL -->
-      <section class="profile-card" aria-labelledby="profile-title">
-        <div class="avatar-box">
-          <img
-            id="avatar-image"
-            class="avatar"
-            th:if="${profile.avatarPath() != null}"
-            th:src="@{'/uploads/' + ${profile.avatarPath()}}"
-            th:alt="'Profile photo ' + ${profile.username()}"
-            alt="Profile photo"
-          />
+    <div class="flash flash-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
 
-          <div
-            id="avatar-placeholder"
-            class="avatar avatar-placeholder"
-            th:if="${profile.avatarPath() == null}"
-            th:text="${#strings.toUpperCase(#strings.substring(profile.fullName(), 0, 1))}"
-          >
-            A
-          </div>
+    <!-- IDENTITAS PROFIL -->
+    <section class="profile-card" aria-labelledby="profile-title">
+      <div class="avatar-box">
+        <img id="avatar-image" class="avatar" th:if="${profile.avatarPath() != null}"
+          th:src="@{'/uploads/' + ${profile.avatarPath()}}" th:alt="'Profile photo ' + ${profile.username()}"
+          alt="Profile photo" />
 
-          <!-- Change photo -->
-          <form
-            id="avatar-form"
-            th:action="@{/profile/avatar}"
-            action="#"
-            method="post"
-            enctype="multipart/form-data"
-          >
-            <input
-              type="file"
-              id="avatar-file"
-              name="avatar"
-              accept="image/png,image/jpeg,image/gif"
-              hidden
-            />
-
-            <label for="avatar-file" class="btn-primary avatar-btn">
-              Change photo
-            </label>
-          </form>
-
-          <!-- Remove photo -->
-          <form
-            th:action="@{/profile/avatar/delete}"
-            action="#"
-            method="post"
-            th:if="${profile.avatarPath() != null}"
-          >
-            <button type="submit" class="btn-link avatar-remove">
-              Remove photo
-            </button>
-          </form>
-
-          <p id="avatar-error" class="field-error" role="alert" hidden></p>
+        <div id="avatar-placeholder" class="avatar avatar-placeholder" th:if="${profile.avatarPath() == null}"
+          th:text="${#strings.toUpperCase(#strings.substring(profile.fullName(), 0, 1))}">
+          A
         </div>
 
-        <div class="profile-info">
-          <h1 id="profile-title" th:text="${profile.fullName()}">
-            Full Name
-          </h1>
+        <!-- Change photo -->
+        <form id="avatar-form" th:action="@{/profile/avatar}" action="#" method="post" enctype="multipart/form-data">
+          <input type="file" id="avatar-file" name="avatar" accept="image/png,image/jpeg,image/gif" hidden />
 
-          <p class="profile-username">
-            @<span th:text="${profile.username()}">username</span>
-          </p>
+          <label for="avatar-file" class="btn-primary avatar-btn">
+            Change photo
+          </label>
+        </form>
 
-          <span
-            class="role-badge role-admin"
-            th:if="${profile.role() == 'ADMIN'}"
-          >
-            Admin
-          </span>
+        <!-- Remove photo -->
+        <form th:action="@{/profile/avatar/delete}" action="#" method="post" th:if="${profile.avatarPath() != null}">
+          <button type="submit" class="btn-link avatar-remove">
+            Remove photo
+          </button>
+        </form>
 
-          <dl class="profile-meta">
-            <div>
-              <dt>Joined</dt>
-              <dd th:text="${profile.joinedAt()}">1 January 2026</dd>
-            </div>
-
-            <div>
-              <dt>Total photos uploaded</dt>
-              <dd th:text="${profile.totalPictures()}">0</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      <!-- NAVIGASI TAB -->
-      <div class="profile-tabs">
-        <button
-          type="button"
-          class="profile-tab active"
-          data-tab="pictures"
-          aria-controls="pictures"
-          aria-pressed="true"
-        >
-          My Pictures
-        </button>
-
-        <button
-          type="button"
-          class="profile-tab"
-          data-tab="statistics"
-          aria-controls="statistics"
-          aria-pressed="false"
-        >
-          Statistics
-        </button>
-
-        <button
-          type="button"
-          class="profile-tab"
-          data-tab="settings"
-          aria-controls="settings"
-          aria-pressed="false"
-        >
-          Settings
-        </button>
+        <p id="avatar-error" class="field-error" role="alert" hidden></p>
       </div>
 
-      <!-- TAB 1: MY PICTURES -->
-      <section
-        id="pictures"
-        class="profile-section profile-gallery profile-panel"
-        aria-label="My Pictures"
-      >
-        <div class="section-head" th:if="${profile.totalPictures() > 0}">
-          <p><span th:text="${profile.totalPictures()}">0</span> photos</p>
+      <div class="profile-info">
+        <h1 id="profile-title" th:text="${profile.fullName()}">
+          Full Name
+        </h1>
 
-          <a class="profile-view-all" th:href="@{/my-pictures}" href="#">
-            View all &rarr;
-          </a>
-        </div>
-
-        <div class="gallery-masonry" th:if="${!#lists.isEmpty(pictures)}">
-          <div class="gallery-item" th:each="picture : ${pictures}">
-            <a th:href="@{/pictures/{id}(id=${picture.id})}" href="#">
-              <img
-                th:src="@{'/uploads/' + ${picture.imagePath}}"
-                th:alt="${picture.title}"
-                alt="Photo"
-                loading="lazy"
-              />
-            </a>
-
-            <div class="gallery-caption">
-              <h3 class="gallery-title" th:text="${picture.title}">Photo title</h3>
-            </div>
-          </div>
-        </div>
-
-        <!-- Belum memiliki foto -->
-        <div class="profile-empty" th:if="${#lists.isEmpty(pictures)}">
-          <span class="material-symbols-outlined empty-icon">
-            photo_library
-          </span>
-
-          <h2>No photos yet</h2>
-          <p>Upload your first photo to get started.</p>
-
-          <a class="btn-primary" th:href="@{/pictures/new}" href="#">
-            Upload a photo
-          </a>
-        </div>
-      </section>
-
-      <!-- TAB 2: STATISTICS -->
-      <section
-        id="statistics"
-        class="profile-section profile-panel"
-        aria-labelledby="stats-title"
-        hidden
-      >
-        <h2 id="stats-title">Upload Statistics</h2>
-
-        <p class="section-note">
-          Photos you uploaded in the last six months.
+        <p class="profile-username">
+          @<span th:text="${profile.username()}">username</span>
         </p>
 
-        <div
-          id="upload-chart"
-          class="chart-box"
-          th:attr="data-labels=${chartLabels},data-values=${chartValues}"
-          data-labels="Jul 2026,Aug 2026,Sep 2026,Oct 2026,Nov 2026,Dec 2026"
-          data-values="0,1,2,0,3,1"
-        >
-          <noscript> Enable JavaScript to view the chart. </noscript>
+        <span class="role-badge role-admin" th:if="${profile.role() == 'ADMIN'}">
+          Admin
+        </span>
+
+        <dl class="profile-meta">
+          <div>
+            <dt>Joined</dt>
+            <dd th:text="${profile.joinedAt()}">1 January 2026</dd>
+          </div>
+
+          <div>
+            <dt>Total photos uploaded</dt>
+            <dd th:text="${profile.totalPictures()}">0</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- NAVIGASI TAB -->
+    <div class="profile-tabs">
+      <button type="button" class="profile-tab active" data-tab="pictures" aria-controls="pictures" aria-pressed="true">
+        My Pictures
+      </button>
+
+      <button type="button" class="profile-tab" data-tab="statistics" aria-controls="statistics" aria-pressed="false">
+        Statistics
+      </button>
+
+      <button type="button" class="profile-tab" data-tab="settings" aria-controls="settings" aria-pressed="false">
+        Settings
+      </button>
+    </div>
+
+    <!-- TAB 1: MY PICTURES -->
+    <section id="pictures" class="profile-section profile-gallery profile-panel" aria-label="My Pictures">
+      <div class="section-head" th:if="${profile.totalPictures() > 0}">
+        <p><span th:text="${profile.totalPictures()}">0</span> photos</p>
+
+        <a class="profile-view-all" th:href="@{/my-pictures}" href="#">
+          View all &rarr;
+        </a>
+      </div>
+
+      <div class="gallery-masonry" th:if="${!#lists.isEmpty(pictures)}">
+        <div class="gallery-item" th:each="picture : ${pictures}">
+          <a th:href="@{/pictures/{id}(id=${picture.id})}" href="#">
+            <img th:src="@{'/uploads/' + ${picture.imagePath}}" th:alt="${picture.title}" alt="Photo" loading="lazy" />
+          </a>
+
+          <div class="gallery-caption">
+            <h3 class="gallery-title" th:text="${picture.title}">Photo title</h3>
+          </div>
         </div>
+      </div>
+
+      <!-- Belum memiliki foto -->
+      <div class="profile-empty" th:if="${#lists.isEmpty(pictures)}">
+        <span class="material-symbols-outlined empty-icon">
+          photo_library
+        </span>
+
+        <h2>No photos yet</h2>
+        <p>Upload your first photo to get started.</p>
+
+        <a class="btn-primary" th:href="@{/pictures/new}" href="#">
+          Upload a photo
+        </a>
+      </div>
+    </section>
+
+    <!-- TAB 2: STATISTICS -->
+    <section id="statistics" class="profile-section profile-panel" aria-labelledby="stats-title" hidden>
+      <h2 id="stats-title">Upload Statistics</h2>
+
+      <p class="section-note">
+        Photos you uploaded in the last six months.
+      </p>
+
+      <div id="upload-chart" class="chart-box" th:attr="data-labels=${chartLabels},data-values=${chartValues}"
+        data-labels="Jul 2026,Aug 2026,Sep 2026,Oct 2026,Nov 2026,Dec 2026" data-values="0,1,2,0,3,1">
+        <noscript> Enable JavaScript to view the chart. </noscript>
+      </div>
+    </section>
+
+    <!-- TAB 3: SETTINGS -->
+    <div id="settings" class="profile-forms profile-panel" hidden>
+      <!-- Edit nama -->
+      <section class="profile-section" aria-labelledby="name-title">
+        <h2 id="name-title">Profile Information</h2>
+
+        <p class="section-note">
+          Update the name displayed on your profile.
+        </p>
+
+        <form th:action="@{/profile/name}" th:object="${nameForm}" action="#" method="post" novalidate>
+          <div class="form-row">
+            <label for="fullName">Full name</label>
+
+            <input type="text" id="fullName" th:field="*{fullName}" maxlength="100" required />
+
+            <p class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></p>
+          </div>
+
+          <button type="submit" class="btn-primary">Save name</button>
+        </form>
       </section>
 
-      <!-- TAB 3: SETTINGS -->
-      <div id="settings" class="profile-forms profile-panel" hidden>
-        <!-- Edit nama -->
-        <section class="profile-section" aria-labelledby="name-title">
-          <h2 id="name-title">Profile Information</h2>
+      <!-- Change password -->
+      <section class="profile-section" aria-labelledby="password-title">
+        <h2 id="password-title">Account Security</h2>
 
-          <p class="section-note">
-            Update the name displayed on your profile.
-          </p>
+        <p class="section-note">
+          Update your password to keep your account secure.
+        </p>
 
-          <form
-            th:action="@{/profile/name}"
-            th:object="${nameForm}"
-            action="#"
-            method="post"
-            novalidate
-          >
-            <div class="form-row">
-              <label for="fullName">Full name</label>
+        <form id="password-form" th:action="@{/profile/password}" th:object="${passwordForm}" action="#" method="post"
+          novalidate>
+          <p id="password-client-error" class="field-error" role="alert" hidden></p>
 
-              <input
-                type="text"
-                id="fullName"
-                th:field="*{fullName}"
-                maxlength="100"
-                required
-              />
+          <div class="form-row">
+            <label for="currentPassword">Current password</label>
 
-              <p
-                class="field-error"
-                th:if="${#fields.hasErrors('fullName')}"
-                th:errors="*{fullName}"
-              ></p>
-            </div>
+            <input type="password" id="currentPassword" th:field="*{currentPassword}" autocomplete="current-password"
+              required />
 
-            <button type="submit" class="btn-primary">Save name</button>
-          </form>
-        </section>
+            <p class="field-error" th:if="${#fields.hasErrors('currentPassword')}" th:errors="*{currentPassword}"></p>
+          </div>
 
-        <!-- Change password -->
-        <section class="profile-section" aria-labelledby="password-title">
-          <h2 id="password-title">Account Security</h2>
+          <div class="form-row">
+            <label for="newPassword"> New password (8–20 characters) </label>
 
-          <p class="section-note">
-            Update your password to keep your account secure.
-          </p>
+            <input type="password" id="newPassword" th:field="*{newPassword}" minlength="8" maxlength="20"
+              autocomplete="new-password" required />
 
-          <form
-            id="password-form"
-            th:action="@{/profile/password}"
-            th:object="${passwordForm}"
-            action="#"
-            method="post"
-            novalidate
-          >
-            <p
-              id="password-client-error"
-              class="field-error"
-              role="alert"
-              hidden
-            ></p>
+            <p class="field-error" th:if="${#fields.hasErrors('newPassword')}" th:errors="*{newPassword}"></p>
+          </div>
 
-            <div class="form-row">
-              <label for="currentPassword">Current password</label>
+          <div class="form-row">
+            <label for="confirmPassword"> Confirm new password </label>
 
-              <input
-                type="password"
-                id="currentPassword"
-                th:field="*{currentPassword}"
-                autocomplete="current-password"
-                required
-              />
+            <input type="password" id="confirmPassword" th:field="*{confirmPassword}" autocomplete="new-password"
+              required />
 
-              <p
-                class="field-error"
-                th:if="${#fields.hasErrors('currentPassword')}"
-                th:errors="*{currentPassword}"
-              ></p>
-            </div>
+            <p class="field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></p>
+          </div>
 
-            <div class="form-row">
-              <label for="newPassword"> New password (8–20 characters) </label>
+          <button type="submit" class="btn-primary">Change password</button>
+        </form>
+      </section>
+    </div>
+  </main>
 
-              <input
-                type="password"
-                id="newPassword"
-                th:field="*{newPassword}"
-                minlength="8"
-                maxlength="20"
-                autocomplete="new-password"
-                required
-              />
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
 
-              <p
-                class="field-error"
-                th:if="${#fields.hasErrors('newPassword')}"
-                th:errors="*{newPassword}"
-              ></p>
-            </div>
-
-            <div class="form-row">
-              <label for="confirmPassword"> Confirm new password </label>
-
-              <input
-                type="password"
-                id="confirmPassword"
-                th:field="*{confirmPassword}"
-                autocomplete="new-password"
-                required
-              />
-
-              <p
-                class="field-error"
-                th:if="${#fields.hasErrors('confirmPassword')}"
-                th:errors="*{confirmPassword}"
-              ></p>
-            </div>
-
-            <button type="submit" class="btn-primary">Change password</button>
-          </form>
-        </section>
-      </div>
-    </main>
-
-    <footer th:replace="~{fragments/footer :: footer}"></footer>
-  </body>
 </html>
