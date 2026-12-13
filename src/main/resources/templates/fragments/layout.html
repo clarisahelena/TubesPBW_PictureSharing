@@ -7,11 +7,6 @@
   <head>
     <meta charset="UTF-8" />
     <title>Fragment layout</title>
-
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
-    />
   </head>
   <body>
     <header class="site-header" th:fragment="layout(activeMenu)">
@@ -80,7 +75,7 @@
             method="get"
             sec:authorize="isAuthenticated()"
           >
-            <span class="material-symbols-outlined icon">search</span>
+            <span class="material-symbols-outlined icon-search icon" aria-hidden="true"></span>
 
             <input
               type="search"

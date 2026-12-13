@@ -5,7 +5,8 @@ document.querySelectorAll(".password-toggle").forEach((button) => {
     button.addEventListener("click", () => {
         const show = input.type === "password";
         input.type = show ? "text" : "password";
-        icon.textContent = show ? "visibility_off" : "visibility";
+        icon.classList.toggle("icon-visibility", !show);
+        icon.classList.toggle("icon-visibility-off", show);
         button.setAttribute("aria-label", show ? "Hide password" : "Show password");
         button.setAttribute("aria-pressed", String(show));
     });
